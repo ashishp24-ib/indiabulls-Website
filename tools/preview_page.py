@@ -84,7 +84,7 @@ def build(root, site, cfg, page_file, version):
            "<script>document.documentElement.classList.add('ds-js');try{var t=localStorage.getItem('ds-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>\n"
            '<link rel="stylesheet" href="/dist/design-system.css">\n</head>\n<body class="ds-page">\n<a class="ds-skip" href="#main">Skip to main content</a>\n'
            + head.split('</a>', 1)[1] + '\n<div class="ds-wrap"><div class="ds-layout ds-layout--full" style="--sp:var(--space-6)">\n<main id="main">\n'
-           f'<section id="top" aria-label="Preview"><div class="ds-price-block"><h1 class="ds-price-block-title">{E(cfg["title"])} <span>{E(cfg.get("subtitle", ""))}</span></h1><p class="ds-price-block-lead">{E(cfg["intro"])}</p></div></section>\n'
+           f'<section class="ds-section" id="top" aria-label="Preview"><div class="ds-price-block"><h1 class="ds-price-block-title">{E(cfg["title"])} <span>{E(cfg.get("subtitle", ""))}</span></h1><p class="ds-price-block-lead">{E(cfg["intro"])}</p></div></section>\n'
            f'<section class="ds-section" id="overview"><h2 class="ds-sr-only">Overview</h2>{stats}</section>\n'
            f'<section class="ds-section" id="pages"><h2 class="ds-sr-only">All pages</h2><div class="ds-chips" data-ds-chipfilter="#preview-list" role="group" aria-label="Filter pages by area"><button type="button" aria-pressed="true" data-value="all">All <small>{shown}</small></button>{chips}</div>\n'
            f'<div id="preview-list">{table}</div>\n<p class="ds-asof" data-ds-empty hidden>No pages match this filter.</p></section>\n'
