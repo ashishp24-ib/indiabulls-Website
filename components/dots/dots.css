@@ -1,0 +1,9 @@
+/* dots v1.2.0 (dark theme: the dots are a little more visible, 80% instead of 50%). v1.1.0 (the field can reach up to the header behind the breadcrumb row: ds-dots-host--page). v1.0.0 (0.26.0, for the Pricing hero). Spec: dots.md. A field of small dots behind a block of content; with a mouse the dots near the pointer swell and move aside. Without script, on a touch screen and with reduced motion the dots are the same still pattern, drawn by CSS, so nothing depends on the script. */
+@layer ds{
+.ds-dots-host{position:relative;isolation:isolate}   /* the block the dots sit behind: its own stacking context, so the dots never cover its content */
+.ds-dots{position:absolute;inset:0;z-index:calc(var(--z-base) - 1);width:100%;height:100%;pointer-events:none;color:var(--text-muted);opacity:.5;background:radial-gradient(circle,currentColor 1px,transparent 1.5px) 0 0/12px 12px;mask-image:radial-gradient(ellipse 60% 100% at 50% 0,currentColor 0%,transparent 100%)}   /* the still pattern: a dot in the middle of each 12px cell; the field is strongest at the top centre, under the header, and fades down and out to the sides */
+.ds-dots-host--page>.ds-dots{top:calc(-1 * (var(--space-6) + var(--tap)))}   /* a block that follows the breadcrumb row: the dots start at the header's lower edge (the row's 24px of air and its 44px height above the block) */
+.ds-layout>main:has(.ds-dots-host--page)>nav[aria-label="Breadcrumb"]{position:relative;z-index:var(--z-raised)}   /* ...and the breadcrumb stays in front of them */
+:root[data-theme="dark"] .ds-dots{opacity:.8}   /* dark: muted dots on a near-black page read fainter, so a little more of them */
+.ds-dots.is-on{background:none}   /* the script is drawing the dots, so the pattern steps aside */
+}

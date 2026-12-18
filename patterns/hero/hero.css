@@ -1,0 +1,60 @@
+/* hero v1.9.0 (ds-hero--center: a centred hero with one big figure and no app art, for the Pricing page; ds-hero-price). v1.8.4 (on a tablet, 768 to 1024px, the field and the button stack, so the button no longer covers the field). v1.8.3 (the app panel is the plain neutral gradient again, no grid; the six bars are one segmented strip, the segment in view dark). v1.8.2 (the two lines under the form are gone: just the number and the button). v1.8.1 (the app panel is wider, 420px, with a faint chart grid behind the phone; the line is 20px semibold; the phone is 264px wide and the box 304px tall). v1.8.0 (first screen: a shorter lead, the form note as two short lines with icons, the key numbers in one bordered card, tighter spacing so the numbers are in view on web, the app icon beside the store links, the phone box 272px). v1.7.0 (owner: the app's six screens take turns, one at a time with a line above and six small bars, as on the onboarding sign-in page). v1.6.0 (the hero art is the app itself in place of the drawing; fixes the facts strip rule, which a stray theme selector had limited to dark). v1.5.0 (owner: minimal line drawing, so the soft disc behind it is gone). v1.4.1 (in dark the disc carries a faint brand tint). v1.4.0 (0.23.0: the drawing is for tablet and web; on a phone the words carry the hero). v1.3.0 (0.22.0: four facts, the value above its label, at --fs-xxl, all in primary text). v1.2.0 (0.22.0: open layout with no panel; display-size title; the points list gave way to the facts strip; a soft disc behind the drawing; the action is a mobile-number form). v1.0.0 (0.21.0, for the Open Demat Account page). Spec: hero.md.
+   The top of a full-width product page: the title, one sentence, the sign-up start (mobile number and one button) with a one-line note, the drawing beside them on web, and the key numbers in an open strip along the foot. The bottom bar carries the action on phones. */
+@layer ds{
+.ds-hero{display:grid;gap:var(--space-8);padding:var(--space-4) 0 var(--space-8)}
+.ds-hero-copy{display:grid;gap:var(--space-5);align-content:center}
+.ds-hero-title{margin:0;color:var(--text-primary);font:var(--fw-sb) var(--fs-display)/var(--lh-display) var(--font-sans);letter-spacing:var(--ls-h);text-wrap:balance}
+.ds-hero-title>span{color:var(--text-brand)}   /* one accent word */
+.ds-hero-lead{margin:0;max-width:52ch;color:var(--text-secondary);font-size:var(--fs-md);line-height:var(--lh-md)}
+.ds-hero-form{display:grid;gap:var(--space-3);max-width:520px;margin-top:var(--space-3)}   /* the sign-up start: mobile number (field) and the button; a note under both */
+.ds-hero-art{display:grid;justify-items:center;gap:var(--space-4);min-width:0}   /* the app: a soft panel (a line, six bars, the phone cropped at the foot) and a line to get it */
+.ds-hero-stage{display:grid;justify-items:center;gap:var(--space-2);width:100%;max-width:420px;padding:var(--space-6) var(--space-4) 0;overflow:hidden;border:1px solid var(--border-default);border-radius:var(--radius-xl);background:linear-gradient(180deg,color-mix(in srgb,var(--text-secondary) 7%,var(--bg-surface)),var(--bg-surface))}   /* a soft panel: the neutral gradient of the step tiles */
+.ds-hero-kicker{margin:0;color:var(--text-muted);font:var(--fw-m) var(--fs-xs)/var(--lh-xs) var(--font-sans);letter-spacing:var(--ls-caps);text-transform:uppercase}
+.ds-hero-get{display:flex;align-items:center;gap:var(--space-3);margin:0;color:var(--text-secondary);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.ds-hero-appicon{width:var(--space-10);height:var(--space-10);border-radius:var(--rad-tile);box-shadow:0 0 0 1px var(--border-default)}
+.ds-hero-caps,.ds-hero-phones{display:grid;justify-items:center;width:100%}
+.ds-hero-caps{align-items:start;min-height:calc(var(--lh-lg) * 2)}   /* room for two lines, so the bars never jump */
+.ds-hero-phones{height:304px;align-items:start;overflow:hidden;margin-top:var(--space-2)}   /* only the top of the phone shows: it leaves the panel at the foot */
+.ds-hero-cap,.ds-hero-shot{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity var(--duration-slow) ease,visibility 0s linear var(--duration-slow)}   /* every line and every screen shares one cell; the one in view fades in */
+.ds-hero-cap[data-on],.ds-hero-shot[data-on]{opacity:1;visibility:visible;transition-delay:0s}
+.ds-hero-cap{margin:0;max-width:24ch;text-align:center;text-wrap:balance;color:var(--text-primary);font:var(--fw-sb) var(--fs-lg)/var(--lh-lg) var(--font-sans);letter-spacing:var(--ls-h)}
+.ds-hero-shot{width:min(100%,264px);height:auto;filter:drop-shadow(0 var(--space-4) var(--space-4) color-mix(in srgb,var(--text-primary) 16%,transparent))}
+:root[data-theme="dark"] .ds-hero-shot{filter:brightness(.88) drop-shadow(0 var(--space-4) var(--space-4) color-mix(in srgb,var(--text-primary) 10%,transparent))}   /* the screens are light: soften them on a dark page */
+.ds-hero-dots{display:flex;justify-content:center;width:max-content;max-width:100%;margin-block:calc(var(--space-2) * -1)}   /* six segments side by side, like one strip; each is a full 44px target with its 36px segment drawn inside */
+.ds-hero-dots>button{flex:none;position:relative;width:var(--space-11);height:var(--space-11);margin:0;padding:0;border:0;background:none;cursor:pointer}
+.ds-hero-dots>button::before{content:"";position:absolute;left:var(--space-1);right:var(--space-1);top:50%;height:var(--space-1);translate:0 -50%;border-radius:var(--radius-circle);background:var(--border-strong);opacity:.55;transition:background var(--duration-normal) ease,opacity var(--duration-normal) ease}
+.ds-hero-dots>button:hover::before{opacity:1}
+.ds-hero-dots>button[aria-current]::before{background:var(--text-primary);opacity:1}
+.ds-hero-dots>button:focus-visible{outline:2px solid var(--border-focus);outline-offset:calc(var(--space-1) * -1);border-radius:var(--rad-tile)}
+@media (prefers-reduced-motion:reduce){.ds-hero-cap,.ds-hero-shot,.ds-hero-dots>button::before{transition:none}}
+/* the key numbers: one bordered card of four cells with hairline dividers; each value reads above its label (the markup keeps dt before dd) */
+.ds-hero-facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;overflow:hidden;border:1px solid var(--border-default);border-radius:var(--rad-card);background:var(--bg-surface)}
+.ds-hero-facts>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:var(--space-1);padding:var(--space-4)}
+.ds-hero-facts>div:nth-child(even){border-left:1px solid var(--border-default)}
+.ds-hero-facts>div:nth-child(n+3){border-top:1px solid var(--border-default)}
+.ds-hero-facts dt{color:var(--text-secondary);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.ds-hero-facts dd{margin:0;color:var(--text-primary);font:var(--fw-sb) var(--fs-xl)/var(--lh-xl) var(--font-sans);letter-spacing:var(--ls-h);font-variant-numeric:tabular-nums}
+@media (min-width:641px){.ds-hero-facts>div{padding:var(--space-5) var(--space-6)}.ds-hero-facts dd{font-size:var(--fs-xxl);line-height:var(--lh-xxl)}}
+@media (max-width:640px){.ds-hero-form>.ds-button{width:100%}}   /* phone: the button fills the row */
+@media (max-width:767px){.ds-hero-art{display:none}}   /* phone and a narrow tablet: the app gives way to the words (the six bars need 264px) */
+@media (min-width:641px){.ds-hero-form{grid-template-columns:minmax(0,1fr) auto;align-items:end}}   /* tablet and web: field and button on one line */
+@media (max-width:1024px){.ds-hero-cap{font-size:var(--fs-md);line-height:var(--lh-md)}.ds-hero-caps{min-height:calc(var(--lh-md) * 2)}}   /* the narrow column: a 16px line, still two lines */
+@media (min-width:768px) and (max-width:1024px){.ds-hero-form{grid-template-columns:minmax(0,1fr)}}   /* tablet: the copy column is narrow, so the field and the button stack */
+@media (min-width:768px) and (max-width:1024px){.ds-hero{grid-template-columns:minmax(0,1fr) 300px;column-gap:var(--space-8)}}   /* tablet: the app beside the copy, a little narrower, so the numbers stay near the top */
+@media (min-width:1025px){
+  .ds-hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-8) var(--space-16);padding:var(--space-6) 0 var(--space-12)}
+  .ds-hero-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ds-hero-facts>div{padding:var(--space-5) var(--space-8)}
+  .ds-hero-facts>div:nth-child(n+3){border-top:0}
+  .ds-hero-facts>div+div{border-left:1px solid var(--border-default)}
+}
+/* centred hero (Pricing): title, one sentence, one big figure, the sign-up start and the key numbers, all on one centred column; no app art */
+.ds-hero.ds-hero--center{grid-template-columns:minmax(0,1fr);gap:var(--space-8)}
+.ds-hero--center .ds-hero-copy{justify-items:center;text-align:center}
+.ds-hero--center .ds-hero-lead{max-width:60ch}
+.ds-hero--center .ds-hero-form{width:100%;justify-self:center;text-align:left}
+.ds-hero-price{display:grid;justify-items:center;gap:var(--space-1);margin:0}
+.ds-hero-price>b{color:var(--text-primary);font:var(--fw-sb) calc(var(--fs-display) * 1.5)/1 var(--font-sans);letter-spacing:var(--ls-h);font-variant-numeric:tabular-nums}
+.ds-hero-price>span{color:var(--text-primary);font:var(--fw-m) var(--fs-md)/var(--lh-md) var(--font-sans)}
+.ds-hero-price>small{color:var(--text-secondary);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+}

@@ -1,0 +1,34 @@
+/* illustration v2.2.2 (the "Start investing" drawing loses its dashed arrow; the `up` classes are gone). v2.2.1 (on a tablet the step tile is capped at 288px tall). v2.2.0 (the step card has its soft gradient tile back, neutral; the drawing is filled with the tile's middle tone). v2.1.0 (less detail: one subject per drawing, no slab clutter, coins, second cards, chips, plants, chimneys or connector lines; every line is a fixed 1.5px on screen, so the weight matches from drawing to drawing). v2.0.0 (owner: minimal, stroke only, in both themes. The drawings are line art: one outline weight, no tinted faces, no pools, no shadows. Each shape is filled with the ground it stands on (the page, or a tinted band) only so that the lines behind it stay hidden; the only colour is one small brand-green outline accent per drawing. The tone steps, pools, spot-tile tint and hero disc of 1.x are gone). v1.7.0 (neutral and brand green only). v1.0.0 (0.21.0, for the Open Demat Account page). Spec: illustration.md.
+   Isometric line drawings as inline SVG (art in illustration/art/*.svg, written by a script). Lines are a neutral mix of --text-secondary and the surface, brighter in dark; the accent is the exact brand green. --illo-ground is the colour behind the drawing (the surface; --bg-tint inside a tinted band).
+   --hero beside a page title, --wide beside a section intro, --spot above a step, --icon (64px) at the head of a card.
+   Decoration: aria-hidden; every fact in a drawing is also in the text. */
+@layer ds{
+.ds-illo{
+  --illo-ground:var(--bg-surface);
+  --illo-line:color-mix(in srgb,var(--text-secondary) 72%,var(--bg-surface));
+  display:block;width:100%;height:auto;overflow:visible}
+:root[data-theme="dark"] .ds-illo{--illo-line:color-mix(in srgb,var(--text-secondary) 86%,var(--bg-surface))}
+.ds-section--band .ds-illo{--illo-ground:var(--bg-tint)}
+.ds-illo--hero{max-width:460px}
+.ds-illo--wide{max-width:380px}
+.ds-illo--spot{--illo-ground:color-mix(in srgb,var(--text-secondary) 2%,var(--bg-surface));padding:var(--space-4) var(--space-6);margin-bottom:var(--space-4);border-radius:var(--rad-card);background:linear-gradient(180deg,color-mix(in srgb,var(--text-secondary) 4%,var(--bg-surface)),var(--bg-surface))}   /* the step card: a soft neutral gradient that fades to the page; the drawing is filled with its middle tone so no patch shows */
+.ds-illo--icon{width:var(--space-20);height:var(--space-20)}
+@media (min-width:1025px){.ds-illo--icon{width:var(--space-24);height:var(--space-24)}}   /* 80px, 96px when the drawing stands above the title */
+@media (max-width:640px){.ds-illo--spot{padding:var(--space-3) var(--space-8)}}
+@media (min-width:641px) and (max-width:1024px){.ds-illo--spot{max-height:288px}}   /* steps stack full width on a tablet: keep the tile short, the drawing stays centred */
+.ds-illo text{font-family:var(--font-sans)}
+.ds-illo path,.ds-illo rect,.ds-illo circle,.ds-illo ellipse{vector-effect:non-scaling-stroke}   /* a line is the same weight in every drawing, whatever the drawing's size */
+.ds-illo-ln,.ds-illo-face,.ds-illo-green,.ds-illo-stroke{stroke-width:1.5px}
+.ds-illo-bar,.ds-illo-flow{stroke-width:1.25px}
+.ds-illo-tick,.ds-illo-sign{stroke-width:2px}
+.ds-illo-ln{stroke:var(--illo-line);stroke-linejoin:round;stroke-linecap:round}
+.ds-illo-face{fill:var(--illo-ground);stroke:var(--illo-line);stroke-linejoin:round;stroke-linecap:round}   /* every solid is the ground colour with an outline */
+.ds-illo-green{fill:var(--illo-ground);stroke:var(--bg-brand-default)}   /* the one accent: the brand green, as an outline (it sits after ln and face, so it wins) */
+.ds-illo-bar{fill:none;stroke:var(--illo-line);stroke-width:.8;stroke-linecap:round}   /* a line of text, drawn as a thin outline */
+.ds-illo-ink{fill:var(--text-primary)}
+.ds-illo-stroke{fill:none;stroke:var(--illo-line);stroke-linecap:round}
+.ds-illo-faint{opacity:.6}   /* the globe's grid lines sit behind the land */
+.ds-illo-flow{fill:none;stroke:var(--illo-line);stroke-linecap:round}
+.ds-illo-tick{fill:none;stroke:var(--bg-brand-default);stroke-linecap:round;stroke-linejoin:round}
+.ds-illo-sign{fill:none;stroke:var(--bg-brand-default);stroke-linecap:round;stroke-linejoin:round}
+}

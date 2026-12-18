@@ -1,0 +1,66 @@
+/* layout v1.6.3 (spacious: an intro sits 12px under its section title, half the gap to the content it introduces, so title and intro read as one block). v1.6.2 (spacious: a section h3 sits 16px above its own content). v1.6.1 (soft fills use --bg-tint, so they stay visible in dark: ds-section--band). v1.6.0 (ds-layout--spacious: a product page with more air between and inside sections). v1.5.0 (ds-section--band: a full-width tinted strip; ds-split: a section with its title and intro on the left and the content on the right, on web). v1.4.1 (phone-only and web-only sit in the utilities layer, so a table cell cannot override them). v1.4.0 (the side rail stays in view; breadcrumb and tab spacing; balanced section headings; sub-heading role; notes sit close to their block, link rows apart). v1.0.0. Spec: layout.md. The page frame every page uses: container, main column plus side rail, section rhythm, skip link. Nothing here draws colour. */
+@layer ds{
+:root{scroll-padding-top:calc(var(--hdr) + var(--space-14))}   /* a jump to a section lands below the sticky header and section bar */
+.ds-wrap{max-width:var(--wrap);margin:0 auto;padding-inline:max(var(--gutter),env(safe-area-inset-left,0px)) max(var(--gutter),env(safe-area-inset-right,0px))}
+.ds-layout{display:grid;grid-template-columns:minmax(0,1fr)}
+.ds-layout>aside{display:none}   /* phone and tablet: the side card is replaced by the bottom bar */
+@media (min-width:1025px){
+  .ds-layout{grid-template-columns:minmax(0,1fr) var(--rail);column-gap:var(--space-12);align-items:start}
+  .ds-layout>aside{display:block;align-self:stretch;padding-top:var(--space-18)}   /* the side card starts level with the logo row, below the breadcrumb; the column is as tall as the page so a sticky card stays in view while reading */
+}
+.ds-layout>aside>*+*{margin-top:var(--space-4)}   /* a rail with more than one card (gold: the offer, then lists) */
+.ds-layout>main>nav[aria-label="Breadcrumb"]{margin-top:var(--space-6)}   /* air between the header and the breadcrumb */
+.ds-layout .ds-tabs{margin-top:var(--space-4)}   /* the page tabs sit a step below the chart controls */
+:is(.ds-section,.ds-cta--no-rail)+.ds-link-list{margin-top:var(--space-6)}   /* a link row after the last section ("Also see") keeps clear of the content above */
+.ds-section{margin-top:var(--sp)}
+.ds-section>h2,.ds-split-intro>h2{text-wrap:balance;margin:0 0 var(--space-4);font:var(--fw-sb) var(--fs-lg)/var(--lh-lg) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
+.ds-section>h3{margin:var(--sec) 0 var(--space-3);font:var(--fw-sb) var(--fs-h3)/var(--lh-h3) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
+.ds-section>*+:not(h2):not(h3){margin-top:var(--space-4)}
+.ds-layout--spacious .ds-section>h3+:not(h2):not(h3){margin-top:var(--space-4)}   /* spacious pages: a sub-heading sits with its own content (16px), not halfway to the next block; other pages keep their rhythm */
+.ds-section>h3>small,.ds-group>h3>small{margin-left:var(--space-3);font-weight:var(--fw-r)}   /* the grey tail after a sub-heading ("to latest price") is not part of the heading */
+.ds-section>h2+.ds-asof{margin-top:calc(-1 * var(--space-3))}   /* a one-line intro under a section title: small, grey, tight under it */
+.ds-section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);margin:0 0 var(--space-4)}
+.ds-section-head>h2{margin:0;font:var(--fw-sb) var(--fs-lg)/var(--lh-lg) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
+.ds-section>.ds-section-head+*{margin-top:0}   /* a section title with its control on the same row (Top options: All / Put / Call) */
+.ds-secbar+.ds-section{margin-top:var(--space-8)}   /* the first section sits close under the tab bar */
+.ds-group{margin-top:var(--sec)}   /* a heading and its block inside a section (events by year): sits like a sub-heading group */
+.ds-group>h3{margin:0 0 var(--space-3);font:var(--fw-sb) var(--fs-h3)/var(--lh-h3) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
+.ds-section>.ds-asof{margin-top:var(--space-3)}   /* a note belongs to the block above it: closer than a new block */
+.ds-section>.ds-asof+.ds-asof{margin-top:var(--space-2)}
+.ds-section>.ds-link-list{margin-top:var(--space-6)}   /* "Learn more" is its own quiet row: apart from the data, before the next section */
+.ds-section>[role="tabpanel"]>*+*{margin-top:var(--space-4)}.ds-section>[role="tabpanel"]>.ds-asof{margin-top:var(--space-3)}.ds-section>[role="tabpanel"]>.ds-link-list{margin-top:var(--space-6)}   /* a tab panel inside a section (Indian / Global indices) keeps the section rhythm */
+.ds-layout--full{grid-template-columns:minmax(0,1fr)}   /* a page with no side card (all indices: wide tables) */
+.ds-skip{position:absolute;left:var(--space-4);top:calc(-1 * var(--space-24));z-index:var(--z-skip);padding:var(--space-3) var(--space-4);border-radius:var(--rad-ctl);background:var(--bg-inverse);color:var(--text-inverse);font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans);text-decoration:none}
+.ds-skip:focus{top:var(--space-2)}
+}
+/* one view per screen size (pivot points: chips on phone, every method side by side on web). In the utilities layer, above every component, so a component rule such as ".ds-table td small{display:block}" cannot show the other view */
+@layer utilities{@media (max-width:640px){.ds-web-only{display:none}}@media (min-width:641px){.ds-phone-only{display:none}}}
+/* split section (Open Demat Account: what is a demat account, FAQs): phone and tablet stack; web puts the title and intro in a sticky left column */
+@layer ds{
+.ds-split{display:grid;gap:var(--space-4)}
+.ds-split-intro>h2{margin-bottom:var(--space-3)}
+.ds-split-intro>*+*{margin-top:var(--space-3)}
+@media (min-width:1025px){.ds-split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-16)}.ds-split-intro{position:sticky;top:calc(var(--hdr) + var(--space-20));align-self:start}}
+}
+/* band section (Open Demat Account): a full-width tinted strip behind a section, to pace a long page. The tint runs edge to edge (box-shadow, clipped to the sides only) while the content keeps the page column */
+@layer ds{
+.ds-section--band{padding-block:var(--space-10);background:var(--bg-tint);box-shadow:0 0 0 100vmax var(--bg-tint);clip-path:inset(0 -100vmax)}
+@media (min-width:1025px){.ds-section--band{padding-block:var(--space-14)}}
+}
+/* spacious (Open Demat Account): a product page read top to bottom gets more air than a data page. Sections 56px apart on phone, 96px on web; more room under a title and between blocks; bands breathe with them */
+@layer ds{
+.ds-layout--spacious{--sp:var(--space-14)}
+.ds-layout--spacious .ds-section>h2,.ds-layout--spacious .ds-split-intro>h2{margin-bottom:var(--space-6)}
+.ds-layout--spacious .ds-section>*+:not(h2):not(h3){margin-top:var(--space-6)}
+.ds-layout--spacious .ds-section>h2+.ds-prose{margin-top:calc(-1 * var(--space-3))}   /* a one-line intro stays with its title: 12px under it (phone), against 24px before the content
+.ds-layout--spacious .ds-section>.ds-asof{margin-top:var(--space-3)}   /* a note still belongs to the block above it */
+.ds-layout--spacious .ds-cta--band+.ds-link-list{margin-top:var(--space-8)}   /* "Also see" stands apart from the closing band */
+.ds-layout--spacious .ds-section--band{padding-block:var(--space-14)}
+@media (min-width:1025px){
+  .ds-layout--spacious{--sp:var(--space-24)}
+  .ds-layout--spacious .ds-section>h2,.ds-layout--spacious .ds-split-intro>h2{margin-bottom:var(--space-8)}
+  .ds-layout--spacious .ds-section>*+:not(h2):not(h3){margin-top:var(--space-8)}
+  .ds-layout--spacious .ds-section>h2+.ds-prose{margin-top:calc(-1 * var(--space-5))}   /* web: 12px under a title of 32px below */
+  .ds-layout--spacious .ds-section--band{padding-block:var(--space-20)}
+}
+}

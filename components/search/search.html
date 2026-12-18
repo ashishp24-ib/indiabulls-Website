@@ -1,0 +1,19 @@
+<h3>Default, typed (clear button), focus, disabled</h3>
+<div class="doc-stack">
+  <div class="ds-search" role="search"><i class="ds-icon ds-icon--search" aria-hidden="true"></i><input type="search" placeholder="Search stocks" aria-label="Search stocks"><button type="button" class="ds-icon-button" aria-label="Clear search"><i class="ds-icon ds-icon--close" aria-hidden="true"></i></button></div>
+  <div class="ds-search" role="search"><i class="ds-icon ds-icon--search" aria-hidden="true"></i><input type="search" placeholder="Search stocks" aria-label="Search stocks" value="Reliance"><button type="button" class="ds-icon-button" aria-label="Clear search"><i class="ds-icon ds-icon--close" aria-hidden="true"></i></button></div>
+  <div class="ds-search doc-focus-input" role="search"><i class="ds-icon ds-icon--search" aria-hidden="true"></i><input type="search" placeholder="Search stocks" aria-label="Search stocks"><button type="button" class="ds-icon-button" aria-label="Clear search"><i class="ds-icon ds-icon--close" aria-hidden="true"></i></button></div>
+  <div class="ds-search" role="search"><i class="ds-icon ds-icon--search" aria-hidden="true"></i><input type="search" placeholder="Search stocks" aria-label="Search stocks" disabled><button type="button" class="ds-icon-button" aria-label="Clear search"><i class="ds-icon ds-icon--close" aria-hidden="true"></i></button></div>
+</div>
+<h3>With a results list (type "re", "bha" or "xyz"; arrows, Enter and Escape work; on web press / or Ctrl+K)</h3>
+<div class="doc-stack doc-room">
+  <div class="ds-search" role="search"><i class="ds-icon ds-icon--search" aria-hidden="true"></i><input type="search" placeholder="Search stocks" aria-label="Search stocks" aria-controls="sr-demo" autocomplete="off"><kbd aria-hidden="true">/</kbd><button type="button" class="ds-icon-button" aria-label="Clear search"><i class="ds-icon ds-icon--close" aria-hidden="true"></i></button>
+    <ul class="ds-search-results" id="sr-demo" role="listbox" aria-label="Matching stocks" data-ds-filter hidden>
+      <li role="option"><a href="#"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">R</span><span><b>Reliance Industries</b><small>RELIANCE · NSE</small></span></a></li>
+      <li role="option"><a href="#"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">B</span><span><b>Bharat Petroleum Corporation</b><small>BPCL · NSE</small></span></a></li>
+      <li role="option"><a href="#"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">I</span><span><b>Indian Oil Corporation</b><small>IOC · NSE</small></span></a></li>
+      <li role="option"><a href="#"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">H</span><span><b>Hindustan Petroleum Corporation</b><small>HINDPETRO · NSE</small></span></a></li>
+      <li data-ds-empty hidden>No stocks found. Check the spelling or try the symbol.</li>
+    </ul>
+  </div>
+</div>

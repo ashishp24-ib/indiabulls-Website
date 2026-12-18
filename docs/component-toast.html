@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>toast · Indiabulls design system</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js");try{var t=localStorage.getItem("dg-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+var q=new URLSearchParams(location.search);if(q.get("theme"))document.documentElement.setAttribute("data-theme",q.get("theme"));if(q.get("audit"))addEventListener("DOMContentLoaded",function(){var x=document.createElement("script");x.src="../tools/audit.js";document.body.appendChild(x)})</script></head>
+<body class="ds-page"><a class="ds-skip" href="#main">Skip to content</a>
+<header class="dg-top"><a class="dg-brand" href="index.html">Indiabulls design system</a>
+<button class="ds-icon-button" data-ds-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><i class="ds-icon ds-icon--dark-mode" aria-hidden="true"></i><i class="ds-icon ds-icon--light-mode" aria-hidden="true"></i></button></header>
+<div class="dg-shell">
+<details class="dg-side" open><summary>Menu</summary><div class="ds-search" role="search"><i class="ds-icon ds-icon--search" aria-hidden="true"></i><input type="search" id="dg-filter" placeholder="Find a component" aria-label="Find a component" autocomplete="off"><button type="button" class="ds-icon-button" aria-label="Clear"><i class="ds-icon ds-icon--close" aria-hidden="true"></i></button></div><nav class="dg-nav" aria-label="Documentation">
+<p class="dg-navh">Start</p>
+<a href="index.html">Overview</a>
+<a href="direction.html">Direction</a>
+<a href="process.html">Process and gates</a>
+<a href="changelog.html">Changelog</a>
+<a href="parity.html">Old page check</a>
+<a href="gold-pages.html">Gold pages</a>
+<p class="dg-navh">Foundations</p>
+<a href="foundations.html#colour">Colour</a>
+<a href="foundations.html#type">Typography</a>
+<a href="foundations.html#space">Spacing</a>
+<a href="foundations.html#shape">Shape and elevation</a>
+<a href="foundations.html#motion">Motion</a>
+<a href="foundations.html#layout">Layout and layers</a>
+<a href="foundations.html#icons">Icons</a>
+<p class="dg-navh">Components</p><a href="component-accordion.html">accordion</a><a href="component-asof.html">asof</a><a href="component-avatar.html">avatar</a><a href="component-bar.html">bar</a><a href="component-bar-chart.html">bar-chart</a><a href="component-breadcrumbs.html">breadcrumbs</a><a href="component-button.html">button</a><a href="component-calc.html">calc</a><a href="component-calculator.html">calculator</a><a href="component-card.html">card</a><a href="component-change.html">change</a><a href="component-chips.html">chips</a><a href="component-clamp.html">clamp</a><a href="component-column-chart.html">column-chart</a><a href="component-contract.html">contract</a><a href="component-cta.html">cta</a><a href="component-donut.html">donut</a><a href="component-dots.html">dots</a><a href="component-event.html">event</a><a href="component-features.html">features</a><a href="component-field.html">field</a><a href="component-gauge.html">gauge</a><a href="component-globe.html">globe</a><a href="component-icon-button.html">icon-button</a><a href="component-illustration.html">illustration</a><a href="component-info.html">info</a><a href="component-layout.html">layout</a><a href="component-legend.html">legend</a><a href="component-link.html">link</a><a href="component-meter.html">meter</a><a href="component-news.html">news</a><a href="component-option-chain.html">option-chain</a><a href="component-price-chart.html">price-chart</a><a href="component-prose.html">prose</a><a href="component-range.html">range</a><a href="component-scale.html">scale</a><a href="component-search.html">search</a><a href="component-sparkline.html">sparkline</a><a href="component-stat.html">stat</a><a href="component-steps.html">steps</a><a href="component-table.html">table</a><a href="component-tabs.html">tabs</a><a href="component-tick.html">tick</a><a href="component-to-top.html">to-top</a><a href="component-toast.html" aria-current="page">toast</a>
+<p class="dg-navh">Patterns</p><a href="pattern-bottom-bar.html">bottom-bar</a><a href="pattern-footer.html">footer</a><a href="pattern-header.html">header</a><a href="pattern-hero.html">hero</a><a href="pattern-price-block.html">price-block</a><a href="pattern-section-bar.html">section-bar</a>
+</nav></details>
+<main id="main" class="dg-main"><p class="dg-crumb">Components</p>
+<h1>toast</h1>
+<p class="dg-meta"><span class="dg-badge">beta</span><span>v1.0.0</span><span>since 0.10.0</span></p>
+<p class="dg-lead">A short message that confirms an action (&quot;Link copied&quot;) and leaves by itself after about three seconds. One at a time.</p>
+<h2 id="preview">Live preview</h2>
+<div class="dg-tool"><div class="ds-chips" role="group" aria-label="Preview width" data-dg-size><button type="button" aria-pressed="false" data-w="360">Phone 360</button><button type="button" aria-pressed="false" data-w="768">Tablet 768</button><button type="button" aria-pressed="true" data-w="1280">Web 1280</button></div>
+<small>The preview is a real page at that width, so the layout changes as it would for a visitor. The theme button above switches it too.</small></div>
+<div class="dg-stage"><div class="dg-frame"><iframe title="toast preview" src="demo-components-toast.html" data-id="components-toast" height="320"></iframe></div></div>
+<details class="dg-code"><summary>Markup of this demo</summary><pre><code>&lt;h3&gt;Confirms an action (press Share: the page address is copied)&lt;/h3&gt;
+&lt;div class=&quot;doc-row&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ds-icon-button&quot; aria-label=&quot;Share this page&quot; data-ds-copy=&quot;https://www.indiabullssecurities.com/stock/reliance-industries-ltd&quot;&gt;&lt;i class=&quot;ds-icon ds-icon--share&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ds-button ds-button--secondary ds-button--sm&quot; data-ds-copy=&quot;RELIANCE&quot; data-toast=&quot;Symbol copied&quot;&gt;Copy symbol&lt;/button&gt;
+&lt;/div&gt;
+&lt;p class=&quot;ds-asof&quot;&gt;The message appears at the bottom of the screen for about three seconds. From script: &lt;code&gt;DS.toast(&quot;Added to watchlist&quot;)&lt;/code&gt;.&lt;/p&gt;</code></pre></details>
+<h2 id="anatomy">Anatomy</h2>
+<p>A dark pill at the bottom centre of the screen with one line of text.</p>
+<h2 id="variants">Variants</h2>
+<p>None.</p>
+<h2 id="states">States</h2>
+<p>Hidden, shown. A new message replaces the old one at once.</p>
+<h2 id="spec">Spec</h2>
+<p>Inverse colours, 14/20 weight 500, 8px radius, soft shadow, 24px above the bottom edge (plus <code>--bar-h</code> when a bottom bar is on the page). Layer <code>--z-toast</code>. Fades and rises over <code>--duration-normal</code>.</p>
+<h2 id="themes-responsive">Themes / Responsive</h2>
+<p>Inverse colours swap with the theme. Maximum width is the screen less 32px, so long text wraps.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>A <code>role=&quot;status&quot;</code> region that exists before the text is set, so screen readers announce the message politely. The message is never the only record of an action that matters (a failed order needs a visible error, not a toast). Reduced motion removes the movement.</p>
+<h2 id="content">Content</h2>
+<p>Past tense, two or three words: &quot;Link copied&quot;, &quot;Added to watchlist&quot;. On failure say what happened: &quot;Couldn&#x27;t copy the link&quot;.</p>
+<h2 id="do-don-t">Do / don&#x27;t</h2>
+<ul><li>Do: confirm small, reversible actions. Don&#x27;t: put buttons or links in a toast. Don&#x27;t: use it for errors the user must act on.</li></ul>
+<h2 id="code">Code</h2>
+<p><code>&lt;button data-ds-copy data-toast=&quot;Link copied&quot;&gt;</code> copies the page address. From script: <code>DS.toast(&quot;Added to watchlist&quot;)</code>.</p>
+<h2 id="in-code">In the code</h2><p>Classes (1): <code>ds-toast</code></p><p>Used on the pages (0 of 80): not on the pages yet</p>
+<p class="dg-src">Source: <code>components/toast/toast.css</code>, <code>.html</code>, <code>.md</code>. This page is generated; edit those files, not this one.</p></main></div>
+<script src="../dist/design-system.js"></script><script src="docs.js"></script></body></html>

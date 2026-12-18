@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>info · Indiabulls design system</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js");try{var t=localStorage.getItem("dg-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+var q=new URLSearchParams(location.search);if(q.get("theme"))document.documentElement.setAttribute("data-theme",q.get("theme"));if(q.get("audit"))addEventListener("DOMContentLoaded",function(){var x=document.createElement("script");x.src="../tools/audit.js";document.body.appendChild(x)})</script></head>
+<body class="ds-page"><a class="ds-skip" href="#main">Skip to content</a>
+<header class="dg-top"><a class="dg-brand" href="index.html">Indiabulls design system</a>
+<button class="ds-icon-button" data-ds-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><i class="ds-icon ds-icon--dark-mode" aria-hidden="true"></i><i class="ds-icon ds-icon--light-mode" aria-hidden="true"></i></button></header>
+<div class="dg-shell">
+<details class="dg-side" open><summary>Menu</summary><div class="ds-search" role="search"><i class="ds-icon ds-icon--search" aria-hidden="true"></i><input type="search" id="dg-filter" placeholder="Find a component" aria-label="Find a component" autocomplete="off"><button type="button" class="ds-icon-button" aria-label="Clear"><i class="ds-icon ds-icon--close" aria-hidden="true"></i></button></div><nav class="dg-nav" aria-label="Documentation">
+<p class="dg-navh">Start</p>
+<a href="index.html">Overview</a>
+<a href="direction.html">Direction</a>
+<a href="process.html">Process and gates</a>
+<a href="changelog.html">Changelog</a>
+<a href="parity.html">Old page check</a>
+<a href="gold-pages.html">Gold pages</a>
+<p class="dg-navh">Foundations</p>
+<a href="foundations.html#colour">Colour</a>
+<a href="foundations.html#type">Typography</a>
+<a href="foundations.html#space">Spacing</a>
+<a href="foundations.html#shape">Shape and elevation</a>
+<a href="foundations.html#motion">Motion</a>
+<a href="foundations.html#layout">Layout and layers</a>
+<a href="foundations.html#icons">Icons</a>
+<p class="dg-navh">Components</p><a href="component-accordion.html">accordion</a><a href="component-asof.html">asof</a><a href="component-avatar.html">avatar</a><a href="component-bar.html">bar</a><a href="component-bar-chart.html">bar-chart</a><a href="component-breadcrumbs.html">breadcrumbs</a><a href="component-button.html">button</a><a href="component-calc.html">calc</a><a href="component-calculator.html">calculator</a><a href="component-card.html">card</a><a href="component-change.html">change</a><a href="component-chips.html">chips</a><a href="component-clamp.html">clamp</a><a href="component-column-chart.html">column-chart</a><a href="component-contract.html">contract</a><a href="component-cta.html">cta</a><a href="component-donut.html">donut</a><a href="component-dots.html">dots</a><a href="component-event.html">event</a><a href="component-features.html">features</a><a href="component-field.html">field</a><a href="component-gauge.html">gauge</a><a href="component-globe.html">globe</a><a href="component-icon-button.html">icon-button</a><a href="component-illustration.html">illustration</a><a href="component-info.html" aria-current="page">info</a><a href="component-layout.html">layout</a><a href="component-legend.html">legend</a><a href="component-link.html">link</a><a href="component-meter.html">meter</a><a href="component-news.html">news</a><a href="component-option-chain.html">option-chain</a><a href="component-price-chart.html">price-chart</a><a href="component-prose.html">prose</a><a href="component-range.html">range</a><a href="component-scale.html">scale</a><a href="component-search.html">search</a><a href="component-sparkline.html">sparkline</a><a href="component-stat.html">stat</a><a href="component-steps.html">steps</a><a href="component-table.html">table</a><a href="component-tabs.html">tabs</a><a href="component-tick.html">tick</a><a href="component-to-top.html">to-top</a><a href="component-toast.html">toast</a>
+<p class="dg-navh">Patterns</p><a href="pattern-bottom-bar.html">bottom-bar</a><a href="pattern-footer.html">footer</a><a href="pattern-header.html">header</a><a href="pattern-hero.html">hero</a><a href="pattern-price-block.html">price-block</a><a href="pattern-section-bar.html">section-bar</a>
+</nav></details>
+<main id="main" class="dg-main"><p class="dg-crumb">Components</p>
+<h1>info</h1>
+<p class="dg-meta"><span class="dg-badge">beta</span><span>v1.0.1</span><span>since 0.9.0</span></p>
+<p class="dg-lead">A small &quot;i&quot; beside a term that most people do not know (P/E, face value, circuit limit). It explains in one or two sentences, without taking the reader off the page.</p>
+<h2 id="preview">Live preview</h2>
+<div class="dg-tool"><div class="ds-chips" role="group" aria-label="Preview width" data-dg-size><button type="button" aria-pressed="false" data-w="360">Phone 360</button><button type="button" aria-pressed="false" data-w="768">Tablet 768</button><button type="button" aria-pressed="true" data-w="1280">Web 1280</button></div>
+<small>The preview is a real page at that width, so the layout changes as it would for a visitor. The theme button above switches it too.</small></div>
+<div class="dg-stage"><div class="dg-frame"><iframe title="info preview" src="demo-components-info.html" data-id="components-info" height="320"></iframe></div></div>
+<details class="dg-code"><summary>Markup of this demo</summary><pre><code>&lt;h3&gt;Beside a term (hover, focus or tap)&lt;/h3&gt;
+&lt;p&gt;P/E ratio &lt;span class=&quot;ds-info&quot;&gt;&lt;button type=&quot;button&quot; aria-label=&quot;What is P/E ratio?&quot; aria-expanded=&quot;false&quot; aria-describedby=&quot;tip-pe&quot;&gt;&lt;i class=&quot;ds-icon ds-icon--info&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;span class=&quot;ds-info-tip&quot; role=&quot;tooltip&quot; id=&quot;tip-pe&quot;&gt;Share price divided by profit per share. A higher number means you pay more for each rupee of profit.&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;h3&gt;Near the left edge (the tip stays inside the screen)&lt;/h3&gt;
+&lt;p&gt;&lt;span class=&quot;ds-info&quot;&gt;&lt;button type=&quot;button&quot; aria-label=&quot;What is face value?&quot; aria-expanded=&quot;false&quot; aria-describedby=&quot;tip-fv&quot;&gt;&lt;i class=&quot;ds-icon ds-icon--info&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;span class=&quot;ds-info-tip&quot; role=&quot;tooltip&quot; id=&quot;tip-fv&quot;&gt;The nominal value printed on the share. It is not the price you pay.&lt;/span&gt;&lt;/span&gt; Face value&lt;/p&gt;</code></pre></details>
+<h2 id="anatomy">Anatomy</h2>
+<p>Round icon button, and a dark tip above it (below if there is no room above).</p>
+<h2 id="variants">Variants</h2>
+<p>None.</p>
+<h2 id="states">States</h2>
+<p>Closed, open (hover, keyboard focus, or tap). Hover on the icon darkens it.</p>
+<h2 id="spec">Spec</h2>
+<p>Icon 16px inside a 20px button, 44px tap area. Tip: inverse colours, 12/16 text, max width 240px, 8px gap, soft shadow. The script moves the tip sideways to keep it 8px inside the screen.</p>
+<h2 id="themes-responsive">Themes / Responsive</h2>
+<p>Inverse colours swap with the theme, so contrast holds in both.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>The button has an <code>aria-label</code> naming the term. The tip has <code>role=&quot;tooltip&quot;</code> and is linked with <code>aria-describedby</code>, so a screen reader reads it even when it is hidden. Escape closes it. It opens on keyboard focus, not only on hover.</p>
+<h2 id="content">Content</h2>
+<p>One or two sentences, plain words, no advice. Define the term first, then say what a higher or lower number means if that is neutral and true.</p>
+<h2 id="do-don-t">Do / don&#x27;t</h2>
+<ul><li>Do: use it for jargon only. Don&#x27;t: hide a cost, a risk or a date in a tip. Don&#x27;t: put links or buttons inside the tip.</li></ul>
+<h2 id="code">Code</h2>
+<p><code>&lt;span class=&quot;ds-info&quot;&gt;&lt;button type=&quot;button&quot; aria-label=&quot;What is P/E?&quot; aria-expanded=&quot;false&quot; aria-describedby=&quot;t1&quot;&gt;&lt;i class=&quot;ds-icon ds-icon--info&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;span class=&quot;ds-info-tip&quot; role=&quot;tooltip&quot; id=&quot;t1&quot;&gt;Text.&lt;/span&gt;&lt;/span&gt;</code></p>
+<h2 id="in-code">In the code</h2><p>Classes (2): <code>ds-info</code> <code>ds-info-tip</code></p><p>Used on the pages (12 of 80): <a href="../pages/gold-rates/gold-rate-today-in-lucknow/index.html">gold-rates/gold-rate-today-in-lucknow</a>, <a href="../pages/gold-rates/gold-rate-today-in-mumbai/index.html">gold-rates/gold-rate-today-in-mumbai</a>, <a href="../pages/gold-rates/gold-rate-today-in-pune/index.html">gold-rates/gold-rate-today-in-pune</a>, <a href="../pages/gold-rates/gold-rate-today-in-thiruvananthapuram/index.html">gold-rates/gold-rate-today-in-thiruvananthapuram</a>, <a href="../pages/indices/nifty-50/fno.html">indices/nifty-50/fno</a>, <a href="../pages/indices/nifty-50/index.html">indices/nifty-50</a>, <a href="../pages/indices/nifty-50/technicals.html">indices/nifty-50/technicals</a>, <a href="../pages/silver-rates/silver-rate-today-in-mumbai/index.html">silver-rates/silver-rate-today-in-mumbai</a>, <a href="../pages/silver-rates/silver-rate-today-in-pune/index.html">silver-rates/silver-rate-today-in-pune</a>, <a href="../pages/stock/reliance-industries-ltd/fno.html">stock/reliance-industries-ltd/fno</a>, <a href="../pages/stock/reliance-industries-ltd/index.html">stock/reliance-industries-ltd</a>, <a href="../pages/stock/reliance-industries-ltd/technicals.html">stock/reliance-industries-ltd/technicals</a></p>
+<p class="dg-src">Source: <code>components/info/info.css</code>, <code>.html</code>, <code>.md</code>. This page is generated; edit those files, not this one.</p></main></div>
+<script src="../dist/design-system.js"></script><script src="docs.js"></script></body></html>

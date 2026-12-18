@@ -1,0 +1,6 @@
+/* range v1.0.0. Spec: range.md. A small 52-week range for a table cell: L, a colour track with a dot where the price is, H. Colour as in scale (red to amber to green). --p = how far from low to high, in %. */
+@layer ds{
+.ds-range{--p:50%;display:inline-grid;justify-content:start;grid-template-columns:auto minmax(var(--space-12),var(--space-20)) auto;align-items:center;gap:var(--space-2);font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--text-muted)}
+.ds-range>i{position:relative;height:var(--bh);border-radius:var(--rad-pill);background:linear-gradient(90deg,var(--change-down),var(--bg-warning-default) 50%,var(--chart-up))}
+.ds-range>i::after{content:"";position:absolute;top:50%;left:var(--p);width:var(--space-2);height:var(--space-2);border-radius:var(--radius-circle);background:var(--text-primary);box-shadow:0 0 0 2px var(--bg-surface);transform:translate(-50%,-50%)}
+}

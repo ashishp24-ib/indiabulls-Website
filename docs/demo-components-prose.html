@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>prose demo</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js")</script></head>
+<body class="ds-page dd"><div class="dd-pad" data-reveal><h3>Key takeaways (a list, then one paragraph)</h3>
+<div class="ds-prose">
+  <p class="ds-asof">Last updated <time datetime="2026-12-04T13:24:00+05:30">04 Dec 2026, 1:24 PM IST</time></p>
+  <ul>
+    <li>Reliance Industries trades at <b>₹1,334.70</b>, down 0.07% from the previous close of ₹1,335.70.</li>
+    <li>The 52-week range is ₹1,152.20 to ₹1,611.80; the price is 17.2% below the 52-week high.</li>
+    <li>P/E is 18.89 against an industry P/E of 15.10; market cap is ₹18,06,187 Cr.</li>
+  </ul>
+  <p>Reliance Industries (NSE: RELIANCE, BSE: 500325) is trading at ₹1,334.70 as of 04 Dec 2026, 1:24 PM IST. The stock has moved between ₹1,322.60 and ₹1,346.70 today. <a href="#">Read the full financials</a>.</p>
+</div>
+
+<h3>Full width (ds-prose--full: the text fills its column; the gold page)</h3>
+<div class="ds-prose ds-prose--full"><p>The 24 carat gold rate in Mumbai today is <b>₹12,775 per gram</b> (₹1,27,750 per 10 grams). 22 carat gold is ₹11,710 per gram and 18 carat gold is ₹9,581 per gram. All three are down 0.13% from yesterday.</p>
+  <ul><li>24K gold fell ₹16 per gram since yesterday; 22K fell ₹15 and 18K ₹12.</li><li>A jeweller's bill adds 3% GST, making charges, wastage and the hallmarking fee to these rates.</li></ul></div>
+</div>
+<script src="../dist/design-system.js"></script>
+<script>(function(){var ID="components-prose",MIN=0;function post(){parent.postMessage({ds:"h",id:ID,h:Math.max(document.documentElement.scrollHeight,MIN)},"*")}
+addEventListener("load",function(){post();setTimeout(post,400)});if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+addEventListener("message",function(e){if(e.data&&e.data.ds==="theme")document.documentElement.setAttribute("data-theme",e.data.theme)});
+document.addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()})})()</script>
+<script>if(location.search.indexOf("measure")>-1)addEventListener("load",function(){var s=document.createElement("script");s.src="../tools/measure.js";document.body.appendChild(s)})</script></body></html>

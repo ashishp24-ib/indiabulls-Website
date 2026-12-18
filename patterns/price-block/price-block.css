@@ -1,0 +1,25 @@
+/* price-block v1.4.1 (the lead fills the block's width; the title wraps in balanced lines). v1.4.0 (-meta: the unit and the freshness stamp on one line under the price). v1.3.1 (no symbol line: 12px from the logo row to the title). v1.3.0 (-lead: a one-sentence summary under the freshness line). v1.2.0 (logo, 12px to the symbol line, 6px to the title; price in the neutral text colour). Spec: price-block.md. The top of a stock page: logo, symbol and exchange, the page title, the large price with its change coloured by direction, an optional freshness line, and round actions.
+   Built from avatar, icon-button, change and asof. The look follows the previous version's price block. */
+@layer ds{
+@media (min-width:641px){.ds-price-block-top{padding-top:var(--space-4)}}
+.ds-price-block{display:grid;gap:var(--space-1)}   /* first screen rhythm: logo, 12 to the symbol line, 6 to the title (the symbol belongs with the title, not the logo), 8 to price */
+.ds-price-block-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3);padding-top:var(--space-3)}   /* air between the breadcrumb and the logo */
+.ds-price-block-actions{display:flex;gap:var(--space-2)}
+.ds-price-block-sym{display:inline-flex;align-items:center;gap:var(--space-1);width:fit-content;min-height:var(--tap);position:relative;z-index:var(--z-raised);margin:calc(-1 * var(--space-2)) 0 calc(-1 * var(--space-3));padding:0;border:0;background:none;font:var(--fw-r) var(--fs-xs)/var(--lh-xs) var(--font-sans);color:var(--text-muted);cursor:pointer}
+.ds-price-block-top+.ds-price-block-title{margin-top:var(--space-2)}   /* no symbol line (gold): the title keeps the 12px the symbol line had under the logo */
+.ds-price-block-sym>i{width:var(--space-4);height:var(--space-4)}
+.ds-price-block-sym:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset);border-radius:var(--rad-ctl)}
+span.ds-price-block-sym{cursor:auto}   /* a symbol line with nothing to switch (an index): no pointer, no chevron */
+.ds-price-block-title{margin:0;text-wrap:balance;font:var(--fw-sb) var(--fs-lg)/var(--lh-lg) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
+.ds-price-block-title>span{font-weight:var(--fw-r);color:var(--text-muted)}   /* "Share Price" */
+.ds-price-block-price{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-1) var(--space-3);margin-top:var(--space-1)}
+.ds-price-block-ltp{font:var(--fw-sb) var(--fs-xxl)/var(--lh-xxl) var(--font-sans);letter-spacing:var(--ls-h);font-variant-numeric:tabular-nums;color:var(--text-primary)}
+.ds-price-block-lead{margin:var(--space-2) 0 0;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-secondary)}   /* the page in one sentence (gold: the three rates and their purity) */
+.ds-price-block-lead>b{font-weight:var(--fw-sb);color:var(--text-primary)}
+.ds-price-block-per{font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--text-muted)}
+.ds-price-block .ds-asof{margin:var(--space-2) 0 0;text-wrap:balance}
+.ds-price-block-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);margin-top:var(--space-1)}   /* "● Last updated: 16 Dec 2026  24K · per 10 grams": how fresh the price is, then what it is for */
+.ds-price-block-meta>.ds-asof{margin:0}
+.ds-price-block .ds-asof::before{content:"";display:inline-block;vertical-align:middle;margin-right:var(--space-2);width:var(--space-2);height:var(--space-2);border-radius:var(--radius-circle);background:var(--bg-warning-default)}   /* the amber dot: prices are delayed */
+@media (min-width:641px){.ds-price-block-title{font-size:var(--fs-lg);line-height:var(--lh-lg)}.ds-price-block-price{margin-top:var(--space-2)}}
+}

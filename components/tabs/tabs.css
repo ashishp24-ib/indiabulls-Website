@@ -1,0 +1,17 @@
+/* tabs v1.3.0 (a sideways-scrolling row fades at an edge with more tabs, fl/fr as chips, set by the chip-fade script). v1.2.0 (inactive tabs secondary, the selected tab brand, no bold). Spec: tabs.md. Switch between views of the same thing: page sections (links) or panels (buttons). Underline tabs; the underline glides to the new tab. */
+@layer ds{
+.ds-tabs{position:relative;display:flex;gap:var(--space-4);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;box-shadow:inset 0 -1px 0 var(--border-default)}   /* the hairline under the row */
+.ds-tabs::-webkit-scrollbar{display:none}
+.ds-tabs.fr{-webkit-mask:linear-gradient(90deg,black calc(100% - var(--space-8)),transparent);mask:linear-gradient(90deg,black calc(100% - var(--space-8)),transparent)}   /* the row fades at an edge that has more tabs, as chips do */
+.ds-tabs.fl{-webkit-mask:linear-gradient(270deg,black calc(100% - var(--space-8)),transparent);mask:linear-gradient(270deg,black calc(100% - var(--space-8)),transparent)}
+.ds-tabs.fl.fr{-webkit-mask:linear-gradient(90deg,transparent,black var(--space-8),black calc(100% - var(--space-8)),transparent);mask:linear-gradient(90deg,transparent,black var(--space-8),black calc(100% - var(--space-8)),transparent)}
+.ds-tabs>:is(a,button){position:relative;flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 var(--space-0-5);border:0;border-bottom:2px solid transparent;background:none;color:var(--text-secondary);font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans);white-space:nowrap;text-decoration:none;cursor:pointer;transition:color var(--duration-fast)}
+.ds-tabs>:is(a,button)::after{content:"";position:absolute;inset:0 calc(-1 * var(--space-2))}   /* 44px tap for short labels */
+.ds-tabs>:is([aria-current="page"],[aria-selected="true"]){color:var(--text-brand);border-bottom-color:var(--border-brand)}
+.ds-tabs>:is(a,button):focus-visible{outline:var(--focus-ring);outline-offset:-2px}
+/* glide: the shared script measures the selected tab and the underline slides to the new one */
+.ds-tabs.is-glide::after{content:"";position:absolute;left:var(--gx,0);bottom:0;width:var(--gw,0);height:2px;background:var(--border-brand);transition:left var(--duration-normal) var(--ease-enter),width var(--duration-normal) var(--ease-enter)}
+.ds-tabs.is-glide>:is([aria-current="page"],[aria-selected="true"]){border-bottom-color:transparent}
+@media (hover:hover){.ds-tabs>:is(a,button):hover{color:var(--text-primary)}}
+@media (min-width:641px){.ds-tabs{gap:var(--space-8)}.ds-tabs>:is(a,button){min-height:52px}}
+}

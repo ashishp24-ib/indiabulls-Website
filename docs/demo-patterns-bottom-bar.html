@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bottom-bar demo</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js")</script></head>
+<body class="ds-page dd"><div data-reveal>
+<div class="ds-wrap"><p class="ds-prose">Page content scrolls behind the bar. The page gets bottom padding the height of the bar, so nothing is hidden.</p></div>
+<div class="ds-bottom-bar"><div><small data-ds-cycle-mirror>RELIANCE · NSE</small><b data-ds-mirror="#price">₹1,334.70</b></div><a class="ds-button ds-button--primary" href="#">Buy now</a></div>
+</div>
+<script src="../dist/design-system.js"></script>
+<script>(function(){var ID="patterns-bottom-bar",MIN=420;function post(){parent.postMessage({ds:"h",id:ID,h:Math.max(document.documentElement.scrollHeight,MIN)},"*")}
+addEventListener("load",function(){post();setTimeout(post,400)});if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+addEventListener("message",function(e){if(e.data&&e.data.ds==="theme")document.documentElement.setAttribute("data-theme",e.data.theme)});
+document.addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()})})()</script>
+<script>if(location.search.indexOf("measure")>-1)addEventListener("load",function(){var s=document.createElement("script");s.src="../tools/measure.js";document.body.appendChild(s)})</script></body></html>

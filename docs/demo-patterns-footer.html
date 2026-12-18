@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>footer demo</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js")</script></head>
+<body class="ds-page dd"><div data-reveal><h3>Footer</h3>
+<footer class="ds-footer"><div class="ds-wrap">
+  <nav aria-label="Breadcrumb"><ol class="ds-crumbs"><li><a href="#">Home</a></li><li><a href="#">Stocks</a></li><li><span aria-current="page">Reliance Industries</span></li></ol></nav>
+  <div class="ds-footer-grid">
+    <div class="ds-footer-brand"><a class="ds-header-logo" href="#" aria-label="Indiabulls Securities home"><img src="https://image.indiabullssecurities.com/prelogin/assets/images/ib_logo_lightbg.svg" data-ds-logo alt="" width="150" height="30"></a><p>Equity and demat trading platform for NSE and BSE investors.</p>
+      <div class="ds-footer-social"><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Facebook</a><a href="#">Telegram</a></div></div>
+    <div><h3>Indiabulls</h3><ul><li><a href="#">Pricing</a></li><li><a href="#">Partner with us</a></li><li><a href="#">Blog</a></li><li><a href="#">Help &amp; Support</a></li><li><a href="#">Sitemap</a></li></ul></div>
+    <div><h3>Products</h3><ul><li><a href="#">Stocks</a></li><li><a href="#">Calculators</a></li><li><a href="#">Terminal</a></li><li><a href="#">Android app</a></li><li><a href="#">iOS app</a></li></ul></div>
+  </div>
+  <div class="ds-footer-links">
+    <div class="ds-tabs" role="tablist" aria-label="More links">
+      <button role="tab" id="ft-t1" aria-selected="true" aria-controls="ft-1" data-value="similar">Similar stocks</button>
+      <button role="tab" id="ft-t2" aria-selected="false" aria-controls="ft-2" tabindex="-1" data-value="calc">Calculators</button>
+      <button role="tab" id="ft-t3" aria-selected="false" aria-controls="ft-3" tabindex="-1" data-value="learn">Learn</button>
+    </div>
+    <div class="ds-footer-panel" role="tabpanel" id="ft-1" aria-labelledby="ft-t1"><h4>Similar stocks</h4><ul><li><a href="#">Indian Oil Corporation Ltd</a></li><li><a href="#">Bharat Petroleum Corporation Ltd</a></li><li><a href="#">Hindustan Petroleum Corporation Ltd</a></li><li><a href="#">Mangalore Refinery And Petrochemicals Ltd</a></li></ul></div>
+    <div class="ds-footer-panel" role="tabpanel" id="ft-2" aria-labelledby="ft-t2"><h4>Calculators</h4><ul><li><a href="#">SIP calculator</a></li><li><a href="#">Lumpsum calculator</a></li><li><a href="#">Brokerage calculator</a></li><li><a href="#">CAGR calculator</a></li></ul></div>
+    <div class="ds-footer-panel" role="tabpanel" id="ft-3" aria-labelledby="ft-t3"><h4>Learn</h4><ul><li><a href="#">What are blue chip stocks</a></li><li><a href="#">Value vs growth stocks</a></li><li><a href="#">Dividend investing explained</a></li></ul></div>
+  </div>
+  <div class="ds-footer-legal">
+    <p>Indiabulls Securities Limited · SEBI Reg. INZ000036136</p>
+    <p>Investment in the securities market is subject to market risks. Read all related documents carefully before investing.</p>
+    <p>Market data as of 04 Dec 2026, 1:24 PM IST. Price history, fundamentals and shareholding are sourced from Indiabulls Securities market data and exchange filings.</p>
+  </div>
+</div></footer>
+</div>
+<script src="../dist/design-system.js"></script>
+<script>(function(){var ID="patterns-footer",MIN=0;function post(){parent.postMessage({ds:"h",id:ID,h:Math.max(document.documentElement.scrollHeight,MIN)},"*")}
+addEventListener("load",function(){post();setTimeout(post,400)});if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+addEventListener("message",function(e){if(e.data&&e.data.ds==="theme")document.documentElement.setAttribute("data-theme",e.data.theme)});
+document.addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()})})()</script>
+<script>if(location.search.indexOf("measure")>-1)addEventListener("load",function(){var s=document.createElement("script");s.src="../tools/measure.js";document.body.appendChild(s)})</script></body></html>

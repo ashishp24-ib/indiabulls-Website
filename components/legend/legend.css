@@ -1,0 +1,22 @@
+/* legend v1.3.1 (phone: a row with no change pill has no empty end column). v1.3.0 (--legend-card: donut beside the rows on web). v1.0.0. Spec: legend.md. Rows that name the parts of a chart and give each its exact number: swatch and label, share, change pill, and a thin bar (shareholding).
+   Each row sets --series (its colour) through a series class. The bar is the shared `bar`. Hover or focus on a row is reported to the donut beside it by the shared script. */
+@layer ds{
+.ds-legend{display:grid;gap:var(--space-4);margin:0;padding:0;list-style:none}
+.ds-legend>li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(var(--space-16),auto);align-items:center;gap:var(--space-2) var(--space-3);transition:opacity var(--duration-fast)}
+.ds-legend>li:not(:has(>.ds-change)){grid-template-columns:minmax(0,1fr) auto}   /* no change pill: the value ends the row */
+.ds-legend>li>.ds-bar{grid-column:1/-1;--bar-fill:var(--series,var(--chart-1))}
+.ds-legend--1{--series:var(--chart-1)}.ds-legend--2{--series:var(--chart-2)}.ds-legend--3{--series:var(--chart-3)}.ds-legend--4{--series:var(--chart-4)}
+.ds-legend-name{display:flex;align-items:center;gap:var(--space-2);min-width:0;font-size:var(--fs-sm);line-height:var(--lh-data);color:var(--text-primary)}
+.ds-legend-name::before{content:"";flex:none;width:var(--space-2);height:var(--space-2);border-radius:var(--rad-pill);background:var(--series,var(--chart-1))}
+.ds-legend-value{min-width:var(--space-16);font-size:var(--fs-data);line-height:var(--lh-data);font-weight:var(--fw-data);font-variant-numeric:tabular-nums;text-align:right}
+.ds-legend>li>.ds-change{justify-self:end;min-width:var(--space-16);justify-content:center}
+.ds-legend:has(.is-on)>li:not(.is-on){opacity:.45}   /* hover or focus on one row or arc: the others step back */
+/* the card that holds a donut and its rows: stacked on phone, side by side on web (the ring on the left, the rows filling the rest) */
+@media (min-width:641px){
+  .ds-legend-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-10)}
+  .ds-legend-card>.ds-donut--lg{margin:0}
+  .ds-legend>li{grid-template-columns:minmax(var(--space-24),1fr) minmax(0,2fr) auto minmax(var(--space-16),auto)}   /* one line per holder: the bar sits between the name and the value */
+  .ds-legend>li>.ds-bar{grid-column:2;grid-row:1}
+  .ds-legend>li:not(:has(>.ds-change)){grid-template-columns:minmax(var(--space-24),1fr) minmax(0,2fr) auto}   /* rows with no change pill: no empty column at the end */
+}
+}

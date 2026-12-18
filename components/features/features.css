@@ -1,0 +1,29 @@
+/* features v1.1.1 (soft fills use --bg-tint, so they stay visible in dark: the icon tile). v1.1.0 (0.22.0: --plain, no tile; icon, title and text on open space). v1.0.0 (0.21.0, for the Open Demat Account page). Spec: features.md. A grid of short points: an optional icon in a tinted tile, a title and one or two sentences (why choose us, documents, eligibility, benefits). --compact: icon and a label only (segments). */
+@layer ds{
+.ds-features{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);margin:0;padding:0;list-style:none}
+.ds-features>li{display:flex;gap:var(--space-4);align-items:flex-start;padding:var(--space-4);border:1px solid var(--border-default);border-radius:var(--rad-tile);background:var(--bg-surface)}
+.ds-features-icon{flex:none;display:grid;place-items:center;width:var(--space-10);height:var(--space-10);border-radius:var(--rad-tile);background:var(--bg-tint);color:var(--text-primary)}   /* a neutral tile: on a page of many tiles the brand green stays for actions */
+.ds-features>li>div{min-width:0}
+.ds-features>li>.ds-illo--icon{flex:none}
+.ds-section--band .ds-features-icon{background:var(--bg-surface)}   /* on a tinted band the neutral tile would vanish: it turns white */   /* a drawing in place of the icon tile (illustration --icon) */
+.ds-features h3{margin:0;color:var(--text-primary);font:var(--fw-sb) var(--fs-sm)/var(--lh-sm) var(--font-sans)}
+.ds-features p{margin:var(--space-1) 0 0;overflow-wrap:anywhere;color:var(--text-secondary);font-size:var(--fs-read);line-height:var(--lh-read)}
+.ds-features--compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
+.ds-features--compact>li{align-items:center;gap:var(--space-3);padding:var(--space-3);color:var(--text-primary);font-size:var(--fs-sm);font-weight:var(--fw-m);line-height:var(--lh-sm)}
+.ds-features--compact .ds-features-icon{width:var(--space-8);height:var(--space-8)}
+@media (min-width:641px){
+  .ds-features h3{font-size:var(--fs-md);line-height:var(--lh-md)}
+  .ds-features--web-2,.ds-features--web-3,.ds-features--web-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ds-features--compact{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1025px){
+  .ds-features--web-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ds-features--web-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ds-features--web-4>li{flex-direction:column;gap:var(--space-3)}   /* four across: the icon sits above the title so the text gets the full tile width */
+}
+/* --plain: no border or fill, more space between points; from 641px the icon sits above the title (a calm grid, nothing boxed) */
+.ds-features--plain{gap:var(--space-8)}
+.ds-features--plain>li{padding:0;border:0;border-radius:0;background:none}
+@media (min-width:641px){.ds-features--plain{gap:var(--space-10) var(--space-10)}.ds-features--plain>li{flex-direction:column;gap:var(--space-4)}}
+@media (min-width:1025px){.ds-features--plain{gap:var(--space-12) var(--space-12)}}
+}

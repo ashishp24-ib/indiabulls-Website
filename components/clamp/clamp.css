@@ -1,0 +1,10 @@
+/* clamp v1.0.0. Spec: clamp.md. A long paragraph cut to 3 lines with "Read more". Without script the whole text shows and the button is hidden. */
+@layer ds{
+.ds-clamp>p{margin:0;font-size:var(--fs-read);line-height:var(--lh-read);color:var(--text-secondary)}
+.ds-clamp>button{display:none;margin-top:var(--space-1)}
+.ds-js .ds-clamp>button{display:inline-flex;align-items:center;gap:var(--space-1);min-height:var(--tap)}
+.ds-clamp>button::before{content:"";order:2;flex:none;width:var(--icon-md);height:var(--icon-md);background:currentColor;-webkit-mask:var(--ic-chevron-right) center/contain no-repeat;mask:var(--ic-chevron-right) center/contain no-repeat;transition:transform var(--duration-fast,150ms)}
+.ds-clamp.is-open>button::before{transform:rotate(-90deg)}   /* "Read more ›", turning up when open */
+.ds-js .ds-clamp.is-short>button{display:none}
+.ds-js .ds-clamp:not(.is-open)>p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+}

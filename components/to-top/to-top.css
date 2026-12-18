@@ -1,0 +1,7 @@
+/* to-top v1.0.0. Spec: to-top.md. A floating round button that returns to the top. Appears after one screen of scrolling. Without script it is hidden (the page still works). */
+@layer ds{
+.ds-to-top{display:none}
+.ds-js .ds-to-top{display:inline-grid;position:fixed;right:var(--space-4);bottom:calc(var(--space-4) + var(--bar-h,0px));z-index:var(--z-float);opacity:0;visibility:hidden;transform:translateY(var(--space-2));transition:opacity var(--duration-normal),transform var(--duration-normal) var(--ease-enter),visibility var(--duration-normal)}
+.ds-js .ds-to-top.is-on{opacity:1;visibility:visible;transform:none}
+@media (min-width:1025px){.ds-js .ds-to-top{right:var(--space-8);bottom:var(--space-8)}}
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dots demo</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js")</script></head>
+<body class="ds-page dd"><div class="dd-pad" data-reveal><h3>Dots behind a block (move the mouse over it; on a touch screen or with reduced motion the dots stay still)</h3>
+<div class="ds-card ds-dots-host"><canvas class="ds-dots" data-ds-dots aria-hidden="true"></canvas>
+  <h4>Transparent pricing, no hidden charges</h4>
+  <p class="ds-prose">The dots are decoration only. They sit behind the content, fade out at the edges and never take a click.</p>
+  <p class="ds-prose">With a mouse, the dots under the pointer swell and move aside, then settle when it stops. When nothing moves, nothing is drawn.</p>
+</div>
+
+<h3>Under the header (the first block of a page: the dots reach up behind the breadcrumb)</h3>
+<div class="ds-layout ds-layout--full"><main>
+  <nav aria-label="Breadcrumb"><ol class="ds-crumbs"><li><a href="#">Home</a></li><li><span aria-current="page">Pricing</span></li></ol></nav>
+  <div class="ds-dots-host ds-dots-host--page"><canvas class="ds-dots" data-ds-dots aria-hidden="true"></canvas>
+    <h4>Transparent pricing, no hidden charges</h4>
+    <p class="ds-prose">The field starts at the lower edge of the header and the breadcrumb stays readable in front of it.</p>
+  </div>
+</main></div>
+</div>
+<script src="../dist/design-system.js"></script>
+<script>(function(){var ID="components-dots",MIN=0;function post(){parent.postMessage({ds:"h",id:ID,h:Math.max(document.documentElement.scrollHeight,MIN)},"*")}
+addEventListener("load",function(){post();setTimeout(post,400)});if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+addEventListener("message",function(e){if(e.data&&e.data.ds==="theme")document.documentElement.setAttribute("data-theme",e.data.theme)});
+document.addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()})})()</script>
+<script>if(location.search.indexOf("measure")>-1)addEventListener("load",function(){var s=document.createElement("script");s.src="../tools/measure.js";document.body.appendChild(s)})</script></body></html>

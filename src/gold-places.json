@@ -1,0 +1,5493 @@
+{
+ "note": "Every place the gold pages cover. rate_in_draft: the owner draft has a rate for it; every other rate is derived from the anchor city until a feed is connected.",
+ "url": "/gold-rates/gold-rate-today-in-{slug}  (India: /gold-rates)",
+ "places": [
+  {
+   "name": "Mumbai",
+   "slug": "mumbai",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": null,
+   "nearby": [
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik",
+    "Surat"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Navi Mumbai",
+   "slug": "navi-mumbai",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": null,
+   "nearby": [
+    "Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik",
+    "Surat"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Thane",
+   "slug": "thane",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": null,
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Pune",
+    "Nashik",
+    "Surat"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Pune",
+   "slug": "pune",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": null,
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Nashik",
+    "Nagpur"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Nashik",
+   "slug": "nashik",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": null,
+   "nearby": [
+    "Mumbai",
+    "Thane",
+    "Pune",
+    "Navi Mumbai",
+    "Surat"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Nagpur",
+   "slug": "nagpur",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": null,
+   "nearby": [
+    "Hyderabad",
+    "Nashik",
+    "Pune",
+    "Mumbai",
+    "Kolkata"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Ahmedabad",
+   "slug": "ahmedabad",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": null,
+   "nearby": [
+    "Surat",
+    "Mumbai",
+    "Jaipur",
+    "Nashik",
+    "New Delhi"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Surat",
+   "slug": "surat",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": null,
+   "nearby": [
+    "Ahmedabad",
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Nashik"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "New Delhi",
+   "slug": "new-delhi",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Delhi",
+   "state_slug": "delhi",
+   "anchor": null,
+   "nearby": [
+    "Jaipur",
+    "Ahmedabad",
+    "Mumbai",
+    "Kolkata",
+    "Nagpur"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Jaipur",
+   "slug": "jaipur",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": null,
+   "nearby": [
+    "New Delhi",
+    "Ahmedabad",
+    "Surat",
+    "Mumbai",
+    "Pune"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Chennai",
+   "slug": "chennai",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": null,
+   "nearby": [
+    "Bengaluru",
+    "Hyderabad",
+    "Kochi",
+    "Pune",
+    "Mumbai"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Bengaluru",
+   "slug": "bengaluru",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": null,
+   "nearby": [
+    "Chennai",
+    "Hyderabad",
+    "Kochi",
+    "Pune",
+    "Mumbai"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Hyderabad",
+   "slug": "hyderabad",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": null,
+   "nearby": [
+    "Bengaluru",
+    "Chennai",
+    "Nagpur",
+    "Pune",
+    "Kochi"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Kochi",
+   "slug": "kochi",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": null,
+   "nearby": [
+    "Bengaluru",
+    "Chennai",
+    "Hyderabad",
+    "Mumbai",
+    "Pune"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Kolkata",
+   "slug": "kolkata",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": null,
+   "nearby": [
+    "Nagpur",
+    "Hyderabad",
+    "New Delhi",
+    "Chennai",
+    "Mumbai"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Visakhapatnam",
+   "slug": "visakhapatnam",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati",
+    "Kurnool"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Vijayawada",
+   "slug": "vijayawada",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Guntur",
+    "Nellore",
+    "Tirupati",
+    "Kurnool"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Guntur",
+   "slug": "guntur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Nellore",
+    "Tirupati",
+    "Kurnool"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Nellore",
+   "slug": "nellore",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Tirupati",
+    "Kurnool"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Tirupati",
+   "slug": "tirupati",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Kurnool"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kurnool",
+   "slug": "kurnool",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Rajahmundry",
+   "slug": "rajahmundry",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kakinada",
+   "slug": "kakinada",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kadapa",
+   "slug": "kadapa",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Anantapur",
+   "slug": "anantapur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Amaravati",
+   "slug": "amaravati",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Eluru",
+   "slug": "eluru",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ongole",
+   "slug": "ongole",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Machilipatnam",
+   "slug": "machilipatnam",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Nandyal",
+   "slug": "nandyal",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Vizianagaram",
+   "slug": "vizianagaram",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Srikakulam",
+   "slug": "srikakulam",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Chittoor",
+   "slug": "chittoor",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Proddatur",
+   "slug": "proddatur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Hindupur",
+   "slug": "hindupur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bhimavaram",
+   "slug": "bhimavaram",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Adoni",
+   "slug": "adoni",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Madanapalle",
+   "slug": "madanapalle",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Tenali",
+   "slug": "tenali",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Guntakal",
+   "slug": "guntakal",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Dharmavaram",
+   "slug": "dharmavaram",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Gudivada",
+   "slug": "gudivada",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Narasaraopet",
+   "slug": "narasaraopet",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Tadipatri",
+   "slug": "tadipatri",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Tadepalligudem",
+   "slug": "tadepalligudem",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Chilakaluripet",
+   "slug": "chilakaluripet",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Warangal",
+   "slug": "warangal",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Karimnagar",
+    "Nizamabad",
+    "Khammam",
+    "Ramagundam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Karimnagar",
+   "slug": "karimnagar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Warangal",
+    "Nizamabad",
+    "Khammam",
+    "Ramagundam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Nizamabad",
+   "slug": "nizamabad",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Warangal",
+    "Karimnagar",
+    "Khammam",
+    "Ramagundam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Khammam",
+   "slug": "khammam",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Warangal",
+    "Karimnagar",
+    "Nizamabad",
+    "Ramagundam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ramagundam",
+   "slug": "ramagundam",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Warangal",
+    "Karimnagar",
+    "Nizamabad",
+    "Khammam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Mahbubnagar",
+   "slug": "mahbubnagar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Warangal",
+    "Karimnagar",
+    "Nizamabad",
+    "Khammam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Nalgonda",
+   "slug": "nalgonda",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Warangal",
+    "Karimnagar",
+    "Nizamabad",
+    "Khammam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Adilabad",
+   "slug": "adilabad",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Warangal",
+    "Karimnagar",
+    "Nizamabad",
+    "Khammam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Suryapet",
+   "slug": "suryapet",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Warangal",
+    "Karimnagar",
+    "Nizamabad",
+    "Khammam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Miryalaguda",
+   "slug": "miryalaguda",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Warangal",
+    "Karimnagar",
+    "Nizamabad",
+    "Khammam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Jagtial",
+   "slug": "jagtial",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Warangal",
+    "Karimnagar",
+    "Nizamabad",
+    "Khammam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Medak",
+   "slug": "medak",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Warangal",
+    "Karimnagar",
+    "Nizamabad",
+    "Khammam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ranga Reddy",
+   "slug": "ranga-reddy",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Warangal",
+    "Karimnagar",
+    "Nizamabad",
+    "Khammam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Aurangabad",
+   "slug": "aurangabad",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Pune",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Solapur",
+   "slug": "solapur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Pune",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kolhapur",
+   "slug": "kolhapur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Pune",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Amravati",
+   "slug": "amravati",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Nagpur",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Nanded",
+   "slug": "nanded",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Pune",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Sangli",
+   "slug": "sangli",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Pune",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Jalgaon",
+   "slug": "jalgaon",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Nashik",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Akola",
+   "slug": "akola",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Nagpur",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Latur",
+   "slug": "latur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Pune",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ahmednagar",
+   "slug": "ahmednagar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Nashik",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Dhule",
+   "slug": "dhule",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Nashik",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ichalkaranji",
+   "slug": "ichalkaranji",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Pune",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Malegaon",
+   "slug": "malegaon",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Nashik",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bhiwandi",
+   "slug": "bhiwandi",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Mumbai",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Panvel",
+   "slug": "panvel",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Mumbai",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Vasai-Virar",
+   "slug": "vasai-virar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Mumbai",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Chandrapur",
+   "slug": "chandrapur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Nagpur",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Parbhani",
+   "slug": "parbhani",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Pune",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Jalna",
+   "slug": "jalna",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Pune",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bhusawal",
+   "slug": "bhusawal",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": "Nashik",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Vadodara",
+   "slug": "vadodara",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Rajkot",
+    "Gandhinagar",
+    "Bhavnagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Rajkot",
+   "slug": "rajkot",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Gandhinagar",
+    "Bhavnagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Gandhinagar",
+   "slug": "gandhinagar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Bhavnagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bhavnagar",
+   "slug": "bhavnagar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Jamnagar",
+   "slug": "jamnagar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Junagadh",
+   "slug": "junagadh",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Anand",
+   "slug": "anand",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bharuch",
+   "slug": "bharuch",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Surat",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Navsari",
+   "slug": "navsari",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Surat",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Vapi",
+   "slug": "vapi",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Surat",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Valsad",
+   "slug": "valsad",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Surat",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Morbi",
+   "slug": "morbi",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Nadiad",
+   "slug": "nadiad",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Mahesana",
+   "slug": "mahesana",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Porbandar",
+   "slug": "porbandar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bhuj",
+   "slug": "bhuj",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Gandhidham",
+   "slug": "gandhidham",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Palanpur",
+   "slug": "palanpur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Surendranagar",
+   "slug": "surendranagar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Veraval",
+   "slug": "veraval",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Godhra",
+   "slug": "godhra",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Dahod",
+   "slug": "dahod",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Patan",
+   "slug": "patan",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ankleshwar",
+   "slug": "ankleshwar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": "Surat",
+   "nearby": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Jodhpur",
+   "slug": "jodhpur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Udaipur",
+    "Kota",
+    "Ajmer",
+    "Bikaner"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Udaipur",
+   "slug": "udaipur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Kota",
+    "Ajmer",
+    "Bikaner"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kota",
+   "slug": "kota",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Ajmer",
+    "Bikaner"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ajmer",
+   "slug": "ajmer",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Bikaner"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bikaner",
+   "slug": "bikaner",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Alwar",
+   "slug": "alwar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bhilwara",
+   "slug": "bhilwara",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bharatpur",
+   "slug": "bharatpur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Sikar",
+   "slug": "sikar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Pali",
+   "slug": "pali",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Sri Ganganagar",
+   "slug": "sri-ganganagar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Jhunjhunu",
+   "slug": "jhunjhunu",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Nagaur",
+   "slug": "nagaur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Tonk",
+   "slug": "tonk",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Beawar",
+   "slug": "beawar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Hanumangarh",
+   "slug": "hanumangarh",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Churu",
+   "slug": "churu",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Chittorgarh",
+   "slug": "chittorgarh",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Baran",
+   "slug": "baran",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Dholpur",
+   "slug": "dholpur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Sawai Madhopur",
+   "slug": "sawai-madhopur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kishangarh",
+   "slug": "kishangarh",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Makrana",
+   "slug": "makrana",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Gangapur City",
+   "slug": "gangapur-city",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": "Jaipur",
+   "nearby": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Mysore",
+   "slug": "mysore",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum",
+    "Gulbarga"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Mangalore",
+   "slug": "mangalore",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Hubli-Dharwad",
+    "Belgaum",
+    "Gulbarga"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Hubli-Dharwad",
+   "slug": "hubli-dharwad",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Belgaum",
+    "Gulbarga"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Belgaum",
+   "slug": "belgaum",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Gulbarga"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Gulbarga",
+   "slug": "gulbarga",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Davanagere",
+   "slug": "davanagere",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bellary",
+   "slug": "bellary",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Shimoga",
+   "slug": "shimoga",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Tumkur",
+   "slug": "tumkur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bijapur",
+   "slug": "bijapur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Raichur",
+   "slug": "raichur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Udupi",
+   "slug": "udupi",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Hassan",
+   "slug": "hassan",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Mandya",
+   "slug": "mandya",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bidar",
+   "slug": "bidar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Hyderabad",
+   "nearby": [
+    "Hyderabad",
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Chitradurga",
+   "slug": "chitradurga",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Hospet",
+   "slug": "hospet",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kolar",
+   "slug": "kolar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bagalkot",
+   "slug": "bagalkot",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Chikmagalur",
+   "slug": "chikmagalur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Gadag-Betigeri",
+   "slug": "gadag-betigeri",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bhadravati",
+   "slug": "bhadravati",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Gangawati",
+   "slug": "gangawati",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Robertson Pet",
+   "slug": "robertson-pet",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": "Bengaluru",
+   "nearby": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Thiruvananthapuram",
+   "slug": "thiruvananthapuram",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam",
+    "Kannur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kozhikode",
+   "slug": "kozhikode",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Thrissur",
+    "Kollam",
+    "Kannur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Thrissur",
+   "slug": "thrissur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Kollam",
+    "Kannur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kollam",
+   "slug": "kollam",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kannur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kannur",
+   "slug": "kannur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Alappuzha",
+   "slug": "alappuzha",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Palakkad",
+   "slug": "palakkad",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kottayam",
+   "slug": "kottayam",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Malappuram",
+   "slug": "malappuram",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kasaragod",
+   "slug": "kasaragod",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Thalassery",
+   "slug": "thalassery",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Payyanur",
+   "slug": "payyanur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kayamkulam",
+   "slug": "kayamkulam",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Vadakara",
+   "slug": "vadakara",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Manjeri",
+   "slug": "manjeri",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Tirur",
+   "slug": "tirur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ponnani",
+   "slug": "ponnani",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Taliparamba",
+   "slug": "taliparamba",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Koyilandy",
+   "slug": "koyilandy",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kanhangad",
+   "slug": "kanhangad",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kunnamkulam",
+   "slug": "kunnamkulam",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Nileshwaram",
+   "slug": "nileshwaram",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Neyyattinkara",
+   "slug": "neyyattinkara",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Beypore",
+   "slug": "beypore",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": "Kochi",
+   "nearby": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Coimbatore",
+   "slug": "coimbatore",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem",
+    "Tirunelveli"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Madurai",
+   "slug": "madurai",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Tiruchirappalli",
+    "Salem",
+    "Tirunelveli"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Tiruchirappalli",
+   "slug": "tiruchirappalli",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Salem",
+    "Tirunelveli"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Salem",
+   "slug": "salem",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Tirunelveli"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Tirunelveli",
+   "slug": "tirunelveli",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Tiruppur",
+   "slug": "tiruppur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Erode",
+   "slug": "erode",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Vellore",
+   "slug": "vellore",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Thoothukudi",
+   "slug": "thoothukudi",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Thanjavur",
+   "slug": "thanjavur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Dindigul",
+   "slug": "dindigul",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Hosur",
+   "slug": "hosur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Nagercoil",
+   "slug": "nagercoil",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Karur",
+   "slug": "karur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kanchipuram",
+   "slug": "kanchipuram",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kumbakonam",
+   "slug": "kumbakonam",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Cuddalore",
+   "slug": "cuddalore",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Namakkal",
+   "slug": "namakkal",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Karaikudi",
+   "slug": "karaikudi",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Pollachi",
+   "slug": "pollachi",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Neyveli",
+   "slug": "neyveli",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Sivakasi",
+   "slug": "sivakasi",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ooty",
+   "slug": "ooty",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Krishnagiri",
+   "slug": "krishnagiri",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Theni",
+   "slug": "theni",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Dharmapuri",
+   "slug": "dharmapuri",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Villupuram",
+   "slug": "villupuram",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Tiruvannamalai",
+   "slug": "tiruvannamalai",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Pudukkottai",
+   "slug": "pudukkottai",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Nagapattinam",
+   "slug": "nagapattinam",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Virudhunagar",
+   "slug": "virudhunagar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ramanathapuram",
+   "slug": "ramanathapuram",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Rameswaram",
+   "slug": "rameswaram",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kanyakumari",
+   "slug": "kanyakumari",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ambur",
+   "slug": "ambur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Arcot",
+   "slug": "arcot",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kallakurichi",
+   "slug": "kallakurichi",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kodaikanal",
+   "slug": "kodaikanal",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kovilpatti",
+   "slug": "kovilpatti",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kumarapalayam",
+   "slug": "kumarapalayam",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Palani",
+   "slug": "palani",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Paramakudi",
+   "slug": "paramakudi",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Perambalur",
+   "slug": "perambalur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ranippettai",
+   "slug": "ranippettai",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Sivaganga",
+   "slug": "sivaganga",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Tiruvarur",
+   "slug": "tiruvarur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ariyalur",
+   "slug": "ariyalur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Jayankondam",
+   "slug": "jayankondam",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": "Chennai",
+   "nearby": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Siliguri",
+   "slug": "siliguri",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman",
+    "Kharagpur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Asansol",
+   "slug": "asansol",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Durgapur",
+    "Bardhaman",
+    "Kharagpur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Durgapur",
+   "slug": "durgapur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Bardhaman",
+    "Kharagpur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bardhaman",
+   "slug": "bardhaman",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Kharagpur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kharagpur",
+   "slug": "kharagpur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Haldia",
+   "slug": "haldia",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Darjeeling",
+   "slug": "darjeeling",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Malda",
+   "slug": "malda",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Baharampur",
+   "slug": "baharampur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Jalpaiguri",
+   "slug": "jalpaiguri",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Shantipur",
+   "slug": "shantipur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ranaghat",
+   "slug": "ranaghat",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Habra",
+   "slug": "habra",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bankura",
+   "slug": "bankura",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Purulia",
+   "slug": "purulia",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Dankuni",
+   "slug": "dankuni",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Hooghly",
+   "slug": "hooghly",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Nadia",
+   "slug": "nadia",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Murshidabad",
+   "slug": "murshidabad",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "North 24 Parganas",
+   "slug": "north-24-parganas",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "South 24 Parganas",
+   "slug": "south-24-parganas",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "North Dinajpur",
+   "slug": "north-dinajpur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Purba Medinipur",
+   "slug": "purba-medinipur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "West Medinipur",
+   "slug": "west-medinipur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Dhulian",
+   "slug": "dhulian",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Lucknow",
+   "slug": "lucknow",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Prayagraj",
+    "Meerut"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Kanpur",
+   "slug": "kanpur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Agra",
+    "Varanasi",
+    "Prayagraj",
+    "Meerut"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Agra",
+   "slug": "agra",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Varanasi",
+    "Prayagraj",
+    "Meerut"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Varanasi",
+   "slug": "varanasi",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Prayagraj",
+    "Meerut"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Prayagraj",
+   "slug": "prayagraj",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Meerut"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Meerut",
+   "slug": "meerut",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Prayagraj"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ghaziabad",
+   "slug": "ghaziabad",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Prayagraj"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Noida",
+   "slug": "noida",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Prayagraj"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bareilly",
+   "slug": "bareilly",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Prayagraj"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Aligarh",
+   "slug": "aligarh",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Prayagraj"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Moradabad",
+   "slug": "moradabad",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Prayagraj"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Gorakhpur",
+   "slug": "gorakhpur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Prayagraj"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Mathura",
+   "slug": "mathura",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Prayagraj"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Jhansi",
+   "slug": "jhansi",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Prayagraj"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ayodhya",
+   "slug": "ayodhya",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Prayagraj"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Mirzapur",
+   "slug": "mirzapur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Prayagraj"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Indore",
+   "slug": "indore",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Madhya Pradesh",
+   "state_slug": "madhya-pradesh",
+   "anchor": "Ahmedabad",
+   "nearby": [
+    "Ahmedabad",
+    "Bhopal"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bhopal",
+   "slug": "bhopal",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Madhya Pradesh",
+   "state_slug": "madhya-pradesh",
+   "anchor": "Nagpur",
+   "nearby": [
+    "Nagpur",
+    "Indore"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bhubaneswar",
+   "slug": "bhubaneswar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Odisha",
+   "state_slug": "odisha",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Cuttack",
+    "Rourkela",
+    "Berhampur",
+    "Sambalpur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Cuttack",
+   "slug": "cuttack",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Odisha",
+   "state_slug": "odisha",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Bhubaneswar",
+    "Rourkela",
+    "Berhampur",
+    "Sambalpur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Rourkela",
+   "slug": "rourkela",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Odisha",
+   "state_slug": "odisha",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Bhubaneswar",
+    "Cuttack",
+    "Berhampur",
+    "Sambalpur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Berhampur",
+   "slug": "berhampur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Odisha",
+   "state_slug": "odisha",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Bhubaneswar",
+    "Cuttack",
+    "Rourkela",
+    "Sambalpur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Sambalpur",
+   "slug": "sambalpur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Odisha",
+   "state_slug": "odisha",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata",
+    "Bhubaneswar",
+    "Cuttack",
+    "Rourkela",
+    "Berhampur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ludhiana",
+   "slug": "ludhiana",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Punjab",
+   "state_slug": "punjab",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Amritsar",
+    "Mohali"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Amritsar",
+   "slug": "amritsar",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Punjab",
+   "state_slug": "punjab",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Ludhiana",
+    "Mohali"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Mohali",
+   "slug": "mohali",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Punjab",
+   "state_slug": "punjab",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi",
+    "Ludhiana",
+    "Amritsar"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Patna",
+   "slug": "patna",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Bihar",
+   "state_slug": "bihar",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Gurgaon",
+   "slug": "gurgaon",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Haryana",
+   "state_slug": "haryana",
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Raipur",
+   "slug": "raipur",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Chhattisgarh",
+   "state_slug": "chhattisgarh",
+   "anchor": "Nagpur",
+   "nearby": [
+    "Nagpur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Guwahati",
+   "slug": "guwahati",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Assam",
+   "state_slug": "assam",
+   "anchor": "Kolkata",
+   "nearby": [
+    "Kolkata"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Chandigarh",
+   "slug": "chandigarh",
+   "kind": "city",
+   "page": "one-page city",
+   "state": "Chandigarh",
+   "state_slug": null,
+   "anchor": "New Delhi",
+   "nearby": [
+    "New Delhi"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Maharashtra",
+   "slug": "maharashtra",
+   "kind": "state",
+   "page": "state",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "anchor": null,
+   "headline": "Mumbai",
+   "cities": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik",
+    "Nagpur",
+    "Aurangabad",
+    "Solapur",
+    "Kolhapur",
+    "Amravati",
+    "Nanded",
+    "Sangli",
+    "Jalgaon",
+    "Akola",
+    "Latur",
+    "Ahmednagar",
+    "Dhule",
+    "Ichalkaranji",
+    "Malegaon",
+    "Bhiwandi",
+    "Panvel",
+    "Vasai-Virar",
+    "Chandrapur",
+    "Parbhani",
+    "Jalna",
+    "Bhusawal"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Gujarat",
+   "slug": "gujarat",
+   "kind": "state",
+   "page": "state",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "anchor": null,
+   "headline": "Ahmedabad",
+   "cities": [
+    "Ahmedabad",
+    "Surat",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar",
+    "Bhavnagar",
+    "Jamnagar",
+    "Junagadh",
+    "Anand",
+    "Bharuch",
+    "Navsari",
+    "Vapi",
+    "Valsad",
+    "Morbi",
+    "Nadiad",
+    "Mahesana",
+    "Porbandar",
+    "Bhuj",
+    "Gandhidham",
+    "Palanpur",
+    "Surendranagar",
+    "Veraval",
+    "Godhra",
+    "Dahod",
+    "Patan",
+    "Ankleshwar"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Delhi",
+   "slug": "delhi",
+   "kind": "state",
+   "page": "state",
+   "state": "Delhi",
+   "state_slug": "delhi",
+   "anchor": null,
+   "headline": "New Delhi",
+   "cities": [
+    "New Delhi"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Rajasthan",
+   "slug": "rajasthan",
+   "kind": "state",
+   "page": "state",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "anchor": null,
+   "headline": "Jaipur",
+   "cities": [
+    "Jaipur",
+    "Jodhpur",
+    "Udaipur",
+    "Kota",
+    "Ajmer",
+    "Bikaner",
+    "Alwar",
+    "Bhilwara",
+    "Bharatpur",
+    "Sikar",
+    "Pali",
+    "Sri Ganganagar",
+    "Jhunjhunu",
+    "Nagaur",
+    "Tonk",
+    "Beawar",
+    "Hanumangarh",
+    "Churu",
+    "Chittorgarh",
+    "Baran",
+    "Dholpur",
+    "Sawai Madhopur",
+    "Kishangarh",
+    "Makrana",
+    "Gangapur City"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Tamil Nadu",
+   "slug": "tamil-nadu",
+   "kind": "state",
+   "page": "state",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "anchor": null,
+   "headline": "Chennai",
+   "cities": [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem",
+    "Tirunelveli",
+    "Tiruppur",
+    "Erode",
+    "Vellore",
+    "Thoothukudi",
+    "Thanjavur",
+    "Dindigul",
+    "Hosur",
+    "Nagercoil",
+    "Karur",
+    "Kanchipuram",
+    "Kumbakonam",
+    "Cuddalore",
+    "Namakkal",
+    "Karaikudi",
+    "Pollachi",
+    "Neyveli",
+    "Sivakasi",
+    "Ooty",
+    "Krishnagiri",
+    "Theni",
+    "Dharmapuri",
+    "Villupuram",
+    "Tiruvannamalai",
+    "Pudukkottai",
+    "Nagapattinam",
+    "Virudhunagar",
+    "Ramanathapuram",
+    "Rameswaram",
+    "Kanyakumari",
+    "Ambur",
+    "Arcot",
+    "Kallakurichi",
+    "Kodaikanal",
+    "Kovilpatti",
+    "Kumarapalayam",
+    "Palani",
+    "Paramakudi",
+    "Perambalur",
+    "Ranippettai",
+    "Sivaganga",
+    "Tiruvarur",
+    "Ariyalur",
+    "Jayankondam"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Karnataka",
+   "slug": "karnataka",
+   "kind": "state",
+   "page": "state",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "anchor": null,
+   "headline": "Bengaluru",
+   "cities": [
+    "Bengaluru",
+    "Mysore",
+    "Mangalore",
+    "Hubli-Dharwad",
+    "Belgaum",
+    "Gulbarga",
+    "Davanagere",
+    "Bellary",
+    "Shimoga",
+    "Tumkur",
+    "Bijapur",
+    "Raichur",
+    "Udupi",
+    "Hassan",
+    "Mandya",
+    "Bidar",
+    "Chitradurga",
+    "Hospet",
+    "Kolar",
+    "Bagalkot",
+    "Chikmagalur",
+    "Gadag-Betigeri",
+    "Bhadravati",
+    "Gangawati",
+    "Robertson Pet"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Telangana",
+   "slug": "telangana",
+   "kind": "state",
+   "page": "state",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "anchor": null,
+   "headline": "Hyderabad",
+   "cities": [
+    "Hyderabad",
+    "Warangal",
+    "Karimnagar",
+    "Nizamabad",
+    "Khammam",
+    "Ramagundam",
+    "Mahbubnagar",
+    "Nalgonda",
+    "Adilabad",
+    "Suryapet",
+    "Miryalaguda",
+    "Jagtial",
+    "Medak",
+    "Ranga Reddy"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Kerala",
+   "slug": "kerala",
+   "kind": "state",
+   "page": "state",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "anchor": null,
+   "headline": "Kochi",
+   "cities": [
+    "Kochi",
+    "Thiruvananthapuram",
+    "Kozhikode",
+    "Thrissur",
+    "Kollam",
+    "Kannur",
+    "Alappuzha",
+    "Palakkad",
+    "Kottayam",
+    "Malappuram",
+    "Kasaragod",
+    "Thalassery",
+    "Payyanur",
+    "Kayamkulam",
+    "Vadakara",
+    "Manjeri",
+    "Tirur",
+    "Ponnani",
+    "Taliparamba",
+    "Koyilandy",
+    "Kanhangad",
+    "Kunnamkulam",
+    "Nileshwaram",
+    "Neyyattinkara",
+    "Beypore"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "West Bengal",
+   "slug": "west-bengal",
+   "kind": "state",
+   "page": "state",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "anchor": null,
+   "headline": "Kolkata",
+   "cities": [
+    "Kolkata",
+    "Siliguri",
+    "Asansol",
+    "Durgapur",
+    "Bardhaman",
+    "Kharagpur",
+    "Haldia",
+    "Darjeeling",
+    "Malda",
+    "Baharampur",
+    "Jalpaiguri",
+    "Shantipur",
+    "Ranaghat",
+    "Habra",
+    "Bankura",
+    "Purulia",
+    "Dankuni",
+    "Hooghly",
+    "Nadia",
+    "Murshidabad",
+    "North 24 Parganas",
+    "South 24 Parganas",
+    "North Dinajpur",
+    "Purba Medinipur",
+    "West Medinipur",
+    "Dhulian"
+   ],
+   "rate_in_draft": true
+  },
+  {
+   "name": "Andaman and Nicobar Islands",
+   "slug": "andaman-and-nicobar-islands",
+   "kind": "state",
+   "page": "state",
+   "state": "Andaman and Nicobar Islands",
+   "state_slug": "andaman-and-nicobar-islands",
+   "anchor": "Chennai",
+   "headline": "Andaman and Nicobar Islands",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Andhra Pradesh",
+   "slug": "andhra-pradesh",
+   "kind": "state",
+   "page": "state",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "anchor": "Hyderabad",
+   "headline": "Andhra Pradesh",
+   "cities": [
+    "Visakhapatnam",
+    "Vijayawada",
+    "Guntur",
+    "Nellore",
+    "Tirupati",
+    "Kurnool",
+    "Rajahmundry",
+    "Kakinada",
+    "Kadapa",
+    "Anantapur",
+    "Amaravati",
+    "Eluru",
+    "Ongole",
+    "Machilipatnam",
+    "Nandyal",
+    "Vizianagaram",
+    "Srikakulam",
+    "Chittoor",
+    "Proddatur",
+    "Hindupur",
+    "Bhimavaram",
+    "Adoni",
+    "Madanapalle",
+    "Tenali",
+    "Guntakal",
+    "Dharmavaram",
+    "Gudivada",
+    "Narasaraopet",
+    "Tadipatri",
+    "Tadepalligudem",
+    "Chilakaluripet"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Arunachal Pradesh",
+   "slug": "arunachal-pradesh",
+   "kind": "state",
+   "page": "state",
+   "state": "Arunachal Pradesh",
+   "state_slug": "arunachal-pradesh",
+   "anchor": "Kolkata",
+   "headline": "Arunachal Pradesh",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Assam",
+   "slug": "assam",
+   "kind": "state",
+   "page": "state",
+   "state": "Assam",
+   "state_slug": "assam",
+   "anchor": "Kolkata",
+   "headline": "Assam",
+   "cities": [
+    "Guwahati"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Bihar",
+   "slug": "bihar",
+   "kind": "state",
+   "page": "state",
+   "state": "Bihar",
+   "state_slug": "bihar",
+   "anchor": "Kolkata",
+   "headline": "Bihar",
+   "cities": [
+    "Patna"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Chhattisgarh",
+   "slug": "chhattisgarh",
+   "kind": "state",
+   "page": "state",
+   "state": "Chhattisgarh",
+   "state_slug": "chhattisgarh",
+   "anchor": "Nagpur",
+   "headline": "Chhattisgarh",
+   "cities": [
+    "Raipur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Dadra and Nagar Haveli and Daman and Diu",
+   "slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+   "kind": "state",
+   "page": "state",
+   "state": "Dadra and Nagar Haveli and Daman and Diu",
+   "state_slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+   "anchor": "Surat",
+   "headline": "Dadra and Nagar Haveli and Daman and Diu",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Goa",
+   "slug": "goa",
+   "kind": "state",
+   "page": "state",
+   "state": "Goa",
+   "state_slug": "goa",
+   "anchor": "Pune",
+   "headline": "Goa",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Haryana",
+   "slug": "haryana",
+   "kind": "state",
+   "page": "state",
+   "state": "Haryana",
+   "state_slug": "haryana",
+   "anchor": "New Delhi",
+   "headline": "Haryana",
+   "cities": [
+    "Gurgaon"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Himachal Pradesh",
+   "slug": "himachal-pradesh",
+   "kind": "state",
+   "page": "state",
+   "state": "Himachal Pradesh",
+   "state_slug": "himachal-pradesh",
+   "anchor": "New Delhi",
+   "headline": "Himachal Pradesh",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Jammu and Kashmir",
+   "slug": "jammu-and-kashmir",
+   "kind": "state",
+   "page": "state",
+   "state": "Jammu and Kashmir",
+   "state_slug": "jammu-and-kashmir",
+   "anchor": "New Delhi",
+   "headline": "Jammu and Kashmir",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Jharkhand",
+   "slug": "jharkhand",
+   "kind": "state",
+   "page": "state",
+   "state": "Jharkhand",
+   "state_slug": "jharkhand",
+   "anchor": "Kolkata",
+   "headline": "Jharkhand",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Ladakh",
+   "slug": "ladakh",
+   "kind": "state",
+   "page": "state",
+   "state": "Ladakh",
+   "state_slug": "ladakh",
+   "anchor": "New Delhi",
+   "headline": "Ladakh",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Lakshadweep",
+   "slug": "lakshadweep",
+   "kind": "state",
+   "page": "state",
+   "state": "Lakshadweep",
+   "state_slug": "lakshadweep",
+   "anchor": "Kochi",
+   "headline": "Lakshadweep",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Madhya Pradesh",
+   "slug": "madhya-pradesh",
+   "kind": "state",
+   "page": "state",
+   "state": "Madhya Pradesh",
+   "state_slug": "madhya-pradesh",
+   "anchor": "Nagpur",
+   "headline": "Madhya Pradesh",
+   "cities": [
+    "Indore",
+    "Bhopal"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Manipur",
+   "slug": "manipur",
+   "kind": "state",
+   "page": "state",
+   "state": "Manipur",
+   "state_slug": "manipur",
+   "anchor": "Kolkata",
+   "headline": "Manipur",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Meghalaya",
+   "slug": "meghalaya",
+   "kind": "state",
+   "page": "state",
+   "state": "Meghalaya",
+   "state_slug": "meghalaya",
+   "anchor": "Kolkata",
+   "headline": "Meghalaya",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Mizoram",
+   "slug": "mizoram",
+   "kind": "state",
+   "page": "state",
+   "state": "Mizoram",
+   "state_slug": "mizoram",
+   "anchor": "Kolkata",
+   "headline": "Mizoram",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Nagaland",
+   "slug": "nagaland",
+   "kind": "state",
+   "page": "state",
+   "state": "Nagaland",
+   "state_slug": "nagaland",
+   "anchor": "Kolkata",
+   "headline": "Nagaland",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Odisha",
+   "slug": "odisha",
+   "kind": "state",
+   "page": "state",
+   "state": "Odisha",
+   "state_slug": "odisha",
+   "anchor": "Kolkata",
+   "headline": "Odisha",
+   "cities": [
+    "Bhubaneswar",
+    "Cuttack",
+    "Rourkela",
+    "Berhampur",
+    "Sambalpur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Puducherry",
+   "slug": "puducherry",
+   "kind": "state",
+   "page": "state",
+   "state": "Puducherry",
+   "state_slug": "puducherry",
+   "anchor": "Chennai",
+   "headline": "Puducherry",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Punjab",
+   "slug": "punjab",
+   "kind": "state",
+   "page": "state",
+   "state": "Punjab",
+   "state_slug": "punjab",
+   "anchor": "New Delhi",
+   "headline": "Punjab",
+   "cities": [
+    "Ludhiana",
+    "Amritsar",
+    "Mohali"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Sikkim",
+   "slug": "sikkim",
+   "kind": "state",
+   "page": "state",
+   "state": "Sikkim",
+   "state_slug": "sikkim",
+   "anchor": "Kolkata",
+   "headline": "Sikkim",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Tripura",
+   "slug": "tripura",
+   "kind": "state",
+   "page": "state",
+   "state": "Tripura",
+   "state_slug": "tripura",
+   "anchor": "Kolkata",
+   "headline": "Tripura",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Uttar Pradesh",
+   "slug": "uttar-pradesh",
+   "kind": "state",
+   "page": "state",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "anchor": "New Delhi",
+   "headline": "Uttar Pradesh",
+   "cities": [
+    "Lucknow",
+    "Kanpur",
+    "Agra",
+    "Varanasi",
+    "Prayagraj",
+    "Meerut",
+    "Ghaziabad",
+    "Noida",
+    "Bareilly",
+    "Aligarh",
+    "Moradabad",
+    "Gorakhpur",
+    "Mathura",
+    "Jhansi",
+    "Ayodhya",
+    "Mirzapur"
+   ],
+   "rate_in_draft": false
+  },
+  {
+   "name": "Uttarakhand",
+   "slug": "uttarakhand",
+   "kind": "state",
+   "page": "state",
+   "state": "Uttarakhand",
+   "state_slug": "uttarakhand",
+   "anchor": "New Delhi",
+   "headline": "Uttarakhand",
+   "cities": [],
+   "rate_in_draft": false
+  },
+  {
+   "name": "India",
+   "slug": "",
+   "kind": "hub",
+   "page": "India",
+   "state": null,
+   "state_slug": null,
+   "anchor": "Mumbai",
+   "rate_in_draft": true
+  }
+ ]
+}

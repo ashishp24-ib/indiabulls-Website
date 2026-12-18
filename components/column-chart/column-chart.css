@@ -1,0 +1,27 @@
+/* column-chart v1.4.0 (--stack removed: the calculators draw the bar chart). v1.2.1 (--selected removed: unused). v1.2.0 (columns grow up, 70ms apart; --latest). Spec: column-chart.md. A few labelled columns with the value above each (delivery volume by day, dividend by year). Optional inner part (--in) for the share inside the column. */
+@layer ds{
+.ds-columns{--plot:160px;display:flex;align-items:flex-end;gap:var(--space-2);margin:0;padding:0;list-style:none}
+.ds-column{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:var(--space-1);text-align:center;font-variant-numeric:tabular-nums}
+.ds-column>b{font:var(--fw-m) var(--fs-xs)/var(--lh-xs) var(--font-sans);color:var(--text-primary);white-space:nowrap}
+.ds-column-bar{position:relative;width:min(var(--space-10),70%);height:calc(var(--r,0) * var(--plot));min-height:var(--space-1);border-radius:var(--radius-xs) var(--radius-xs) 0 0;background:var(--chart-bar);overflow:hidden;transition:height var(--duration-data) var(--ease-enter)}
+.ds-column-bar>i{position:absolute;inset:auto 0 0;height:calc(var(--in,0) * 100%);background:var(--chart-1)}
+.ds-column>em{font:var(--fw-r) var(--fs-label)/var(--lh-label) var(--font-sans);font-style:normal;color:var(--text-muted)}
+.ds-column>small{font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-secondary)}
+.ds-columns--latest>.ds-column:last-child .ds-column-bar{background:var(--chart-1)}   /* the newest column in the chart colour, the earlier ones quiet (as the financial chart marks the current year) */
+.ds-column-bar{transform-origin:50% 100%}
+.ds-js [data-reveal]:not(.is-in) .ds-column-bar{transform:scaleY(0)}   /* columns grow up when the card scrolls into view, 70ms apart (as on the old pages) */
+@media (prefers-reduced-motion:no-preference){.ds-js [data-reveal].is-in .ds-column-bar{animation:ds-grow-y var(--duration-reveal) var(--ease-enter) both}
+.ds-js [data-reveal].is-in .ds-column:nth-child(2) .ds-column-bar{animation-delay:70ms}.ds-js [data-reveal].is-in .ds-column:nth-child(3) .ds-column-bar{animation-delay:140ms}.ds-js [data-reveal].is-in .ds-column:nth-child(4) .ds-column-bar{animation-delay:210ms}.ds-js [data-reveal].is-in .ds-column:nth-child(5) .ds-column-bar{animation-delay:280ms}.ds-js [data-reveal].is-in .ds-column:nth-child(6) .ds-column-bar{animation-delay:350ms}.ds-js [data-reveal].is-in .ds-column:nth-child(7) .ds-column-bar{animation-delay:420ms}.ds-js [data-reveal].is-in .ds-column:nth-child(8) .ds-column-bar{animation-delay:490ms}}
+.ds-column-key{display:flex;gap:var(--space-4);margin:0 0 var(--space-4);padding:0;list-style:none;font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted)}
+.ds-column-key>li{display:inline-flex;align-items:center;gap:var(--space-2)}
+.ds-column-key>li::before{content:"";width:var(--space-2);height:var(--space-2);border-radius:var(--radius-xs);background:var(--chart-bar)}
+.ds-column-key>li+li::before{background:var(--chart-1)}
+@media (min-width:641px){.ds-columns{--plot:200px;gap:var(--space-4)}}
+.ds-columns--few{--plot:96px}
+.ds-columns--few .ds-column>b{font-size:var(--fs-sm);line-height:var(--lh-sm)}   /* a handful of columns: a shorter plot and values you can read */
+@media (min-width:641px){.ds-columns--few{--plot:112px}}
+.ds-columns--up.ds-columns--latest>.ds-column:last-child .ds-column-bar{background:var(--chart-up)}   /* money paid out (dividends): the newest bar in the up colour */
+.ds-column-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-1) var(--space-3);margin:0 0 var(--space-4)}
+.ds-column-head>b{font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-primary)}
+.ds-column-head>span{font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted)}   /* the chart's title left, its unit right, inside the card */
+}

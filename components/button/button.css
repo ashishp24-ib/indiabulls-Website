@@ -1,0 +1,19 @@
+/* button v1.1.0 (simplified: two looks, soft fill, no border). Spec: button.md. Heights: md 44 (--ctl-h), sm 40 (--ctl-sm, 44px tap area). Label 14/600. */
+@layer ds{
+.ds-button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:var(--ctl-h);padding:0 var(--space-4);border:1px solid transparent;border-radius:var(--rad-ctl);background:none;color:var(--text-primary);font:var(--fw-sb) var(--fs-sm)/var(--lh-sm) var(--font-sans);white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color var(--duration-fast),transform var(--duration-fast)}
+.ds-button--primary{background:var(--bg-brand-default);color:var(--text-on-brand)}
+.ds-button--secondary{background:var(--bg-surface-elevated)}                 /* soft grey fill, no border */
+.ds-button--sm{height:var(--ctl-sm)}
+.ds-button--sm::after{content:"";position:absolute;inset:calc(-1 * (var(--space-0-5) + 1px)) 0}   /* the 1px border sits outside the box this is measured from: 38 + 3 + 3 = 44px tap */
+.ds-button--block{display:flex;width:100%}
+.ds-button:active{transform:scale(.98)}
+.ds-button:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.ds-button:is(:disabled,[aria-disabled="true"]){opacity:var(--state-disabled-opacity);cursor:not-allowed;pointer-events:none}
+.ds-button[aria-busy="true"]{pointer-events:none}
+.ds-button[aria-busy="true"]::before{content:"";flex:none;width:var(--icon-sm);height:var(--icon-sm);border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ds-spin var(--duration-reveal) linear infinite}
+@keyframes ds-spin{to{transform:rotate(360deg)}}
+@media (hover:hover){
+  .ds-button--primary:hover{background:var(--bg-brand-hover)}
+  .ds-button--secondary:hover{background:var(--state-pressed)}
+}
+}

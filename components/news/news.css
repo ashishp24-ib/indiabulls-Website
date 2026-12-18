@@ -1,0 +1,10 @@
+/* news v1.1.0. Spec: news.md. A list of headlines: source and age on top, the headline under it. Put the list inside .ds-card--flush. */
+@layer ds{
+.ds-news{margin:0;padding:0;list-style:none}
+.ds-news>li{padding:var(--space-4) var(--pad);border-bottom:1px solid var(--border-subtle)}
+.ds-news>li:last-child{border-bottom:0}
+.ds-news-meta{display:flex;gap:var(--space-2);margin:0 0 var(--space-1);font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted)}
+.ds-news-meta>b{font-weight:var(--fw-m);color:var(--text-secondary)}
+.ds-news-meta>span::before{content:"\00b7";margin-right:var(--space-2)}
+.ds-news-title{margin:0;max-width:72ch;font:var(--fw-r) var(--fs-read)/var(--lh-read) var(--font-sans);color:var(--text-primary)}   /* regular weight: a list of headlines should not read as all bold; one measure for every item */
+}

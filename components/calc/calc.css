@@ -1,0 +1,15 @@
+/* calc v1.3.0 (--2: two fields on one line at every width). v1.2.0 (gold page tools). Spec: calc.md. The layout of a small calculator or a set of controls: fields in a row that wraps, each with its quick-pick chips under it; two calculators sit side by side when there is room. */
+@layer ds{
+.ds-calc{display:grid;gap:var(--space-5)}
+.ds-calc-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4)}
+.ds-calc-in--3{grid-template-columns:minmax(0,1fr)}
+@media (min-width:641px){.ds-calc-in--3{grid-template-columns:repeat(3,minmax(0,1fr))}}   /* three fields in one row from 641px; one under another on a phone */
+.ds-calc-in--2{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+@media (min-width:641px){.ds-calc-in--2{grid-template-columns:repeat(2,max-content);gap:var(--space-4) var(--space-10)}}   /* two fields on one line: half the row each on a phone; on web each as wide as its chips */
+.ds-calc-in--2>.ds-field{grid-template-rows:auto minmax(var(--tap),auto)}.ds-calc-in--2>.ds-field>:not(:first-child){align-self:center}   /* chips and a select side by side: centred on one 44px line */
+.ds-calc-in>*{display:grid;gap:var(--space-2);align-content:start;min-width:0}
+.ds-calc-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4)}
+.ds-calc-pair>.ds-card{display:grid;gap:var(--space-5);align-content:start}
+.ds-calc-pair>.ds-card+.ds-card{margin-top:0}   /* the card rule that stacks two cards would drop the second one lower */
+.ds-calc-pair h3{margin:0}
+}

@@ -1,0 +1,13 @@
+/* breadcrumbs v1.1.0. Spec: breadcrumbs.md. Where this page sits: Home / Stocks / Reliance Industries. Muted; the current page is plain text. Always one line: a phone keeps Home, the parent and this page; any item still too long shortens with an ellipsis. */
+@layer ds{
+.ds-crumbs{display:flex;flex-wrap:nowrap;min-width:0;align-items:center;margin:0;padding:0;list-style:none;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--text-muted)}
+.ds-crumbs>li{display:flex;align-items:center;min-width:0}
+.ds-crumbs>li:first-child{flex:none}
+.ds-crumbs>li:not(:last-child)::after{content:"";flex:none;width:var(--icon-sm);height:var(--icon-sm);margin:0 var(--space-1);background:currentColor;-webkit-mask:var(--ic-chevron-right) center/contain no-repeat;mask:var(--ic-chevron-right) center/contain no-repeat}
+.ds-crumbs a,.ds-crumbs [aria-current="page"]{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-crumbs a{line-height:var(--tap);color:inherit;text-decoration:none}
+.ds-crumbs a:focus-visible{outline:var(--focus-ring);outline-offset:calc(-1 * var(--space-0-5));border-radius:var(--radius-xs)}
+.ds-crumbs [aria-current="page"]{color:var(--text-primary)}
+@media (max-width:640px){.ds-crumbs>li:not(:first-child):not(:nth-last-child(-n+2)){display:none}}   /* phone: Home, the parent and this page; the levels between stay in the markup and in BreadcrumbList */
+@media (hover:hover){.ds-crumbs a:hover{color:var(--text-primary);text-decoration:underline;text-underline-offset:var(--space-1)}}
+}

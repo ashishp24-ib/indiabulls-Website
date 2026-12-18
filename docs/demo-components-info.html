@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>info demo</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js")</script></head>
+<body class="ds-page dd"><div class="dd-pad" data-reveal><h3>Beside a term (hover, focus or tap)</h3>
+<p>P/E ratio <span class="ds-info"><button type="button" aria-label="What is P/E ratio?" aria-expanded="false" aria-describedby="tip-pe"><i class="ds-icon ds-icon--info" aria-hidden="true"></i></button><span class="ds-info-tip" role="tooltip" id="tip-pe">Share price divided by profit per share. A higher number means you pay more for each rupee of profit.</span></span></p>
+<h3>Near the left edge (the tip stays inside the screen)</h3>
+<p><span class="ds-info"><button type="button" aria-label="What is face value?" aria-expanded="false" aria-describedby="tip-fv"><i class="ds-icon ds-icon--info" aria-hidden="true"></i></button><span class="ds-info-tip" role="tooltip" id="tip-fv">The nominal value printed on the share. It is not the price you pay.</span></span> Face value</p>
+</div>
+<script src="../dist/design-system.js"></script>
+<script>(function(){var ID="components-info",MIN=0;function post(){parent.postMessage({ds:"h",id:ID,h:Math.max(document.documentElement.scrollHeight,MIN)},"*")}
+addEventListener("load",function(){post();setTimeout(post,400)});if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+addEventListener("message",function(e){if(e.data&&e.data.ds==="theme")document.documentElement.setAttribute("data-theme",e.data.theme)});
+document.addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()})})()</script>
+<script>if(location.search.indexOf("measure")>-1)addEventListener("load",function(){var s=document.createElement("script");s.src="../tools/measure.js";document.body.appendChild(s)})</script></body></html>

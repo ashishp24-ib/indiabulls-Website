@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sparkline · Indiabulls design system</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js");try{var t=localStorage.getItem("dg-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+var q=new URLSearchParams(location.search);if(q.get("theme"))document.documentElement.setAttribute("data-theme",q.get("theme"));if(q.get("audit"))addEventListener("DOMContentLoaded",function(){var x=document.createElement("script");x.src="../tools/audit.js";document.body.appendChild(x)})</script></head>
+<body class="ds-page"><a class="ds-skip" href="#main">Skip to content</a>
+<header class="dg-top"><a class="dg-brand" href="index.html">Indiabulls design system</a>
+<button class="ds-icon-button" data-ds-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><i class="ds-icon ds-icon--dark-mode" aria-hidden="true"></i><i class="ds-icon ds-icon--light-mode" aria-hidden="true"></i></button></header>
+<div class="dg-shell">
+<details class="dg-side" open><summary>Menu</summary><div class="ds-search" role="search"><i class="ds-icon ds-icon--search" aria-hidden="true"></i><input type="search" id="dg-filter" placeholder="Find a component" aria-label="Find a component" autocomplete="off"><button type="button" class="ds-icon-button" aria-label="Clear"><i class="ds-icon ds-icon--close" aria-hidden="true"></i></button></div><nav class="dg-nav" aria-label="Documentation">
+<p class="dg-navh">Start</p>
+<a href="index.html">Overview</a>
+<a href="direction.html">Direction</a>
+<a href="process.html">Process and gates</a>
+<a href="changelog.html">Changelog</a>
+<a href="parity.html">Old page check</a>
+<a href="gold-pages.html">Gold pages</a>
+<p class="dg-navh">Foundations</p>
+<a href="foundations.html#colour">Colour</a>
+<a href="foundations.html#type">Typography</a>
+<a href="foundations.html#space">Spacing</a>
+<a href="foundations.html#shape">Shape and elevation</a>
+<a href="foundations.html#motion">Motion</a>
+<a href="foundations.html#layout">Layout and layers</a>
+<a href="foundations.html#icons">Icons</a>
+<p class="dg-navh">Components</p><a href="component-accordion.html">accordion</a><a href="component-asof.html">asof</a><a href="component-avatar.html">avatar</a><a href="component-bar.html">bar</a><a href="component-bar-chart.html">bar-chart</a><a href="component-breadcrumbs.html">breadcrumbs</a><a href="component-button.html">button</a><a href="component-calc.html">calc</a><a href="component-calculator.html">calculator</a><a href="component-card.html">card</a><a href="component-change.html">change</a><a href="component-chips.html">chips</a><a href="component-clamp.html">clamp</a><a href="component-column-chart.html">column-chart</a><a href="component-contract.html">contract</a><a href="component-cta.html">cta</a><a href="component-donut.html">donut</a><a href="component-dots.html">dots</a><a href="component-event.html">event</a><a href="component-features.html">features</a><a href="component-field.html">field</a><a href="component-gauge.html">gauge</a><a href="component-globe.html">globe</a><a href="component-icon-button.html">icon-button</a><a href="component-illustration.html">illustration</a><a href="component-info.html">info</a><a href="component-layout.html">layout</a><a href="component-legend.html">legend</a><a href="component-link.html">link</a><a href="component-meter.html">meter</a><a href="component-news.html">news</a><a href="component-option-chain.html">option-chain</a><a href="component-price-chart.html">price-chart</a><a href="component-prose.html">prose</a><a href="component-range.html">range</a><a href="component-scale.html">scale</a><a href="component-search.html">search</a><a href="component-sparkline.html" aria-current="page">sparkline</a><a href="component-stat.html">stat</a><a href="component-steps.html">steps</a><a href="component-table.html">table</a><a href="component-tabs.html">tabs</a><a href="component-tick.html">tick</a><a href="component-to-top.html">to-top</a><a href="component-toast.html">toast</a>
+<p class="dg-navh">Patterns</p><a href="pattern-bottom-bar.html">bottom-bar</a><a href="pattern-footer.html">footer</a><a href="pattern-header.html">header</a><a href="pattern-hero.html">hero</a><a href="pattern-price-block.html">price-block</a><a href="pattern-section-bar.html">section-bar</a>
+</nav></details>
+<main id="main" class="dg-main"><p class="dg-crumb">Components</p>
+<h1>sparkline</h1>
+<p class="dg-meta"><span class="dg-badge">beta</span><span>v1.0.0</span><span>since 0.4.0</span></p>
+<p class="dg-lead">A tiny trend line in a table row: the shape of the price over the period. No axes, no labels, no hover. For a real chart use the instrument chart (later batch).</p>
+<h2 id="preview">Live preview</h2>
+<div class="dg-tool"><div class="ds-chips" role="group" aria-label="Preview width" data-dg-size><button type="button" aria-pressed="false" data-w="360">Phone 360</button><button type="button" aria-pressed="false" data-w="768">Tablet 768</button><button type="button" aria-pressed="true" data-w="1280">Web 1280</button></div>
+<small>The preview is a real page at that width, so the layout changes as it would for a visitor. The theme button above switches it too.</small></div>
+<div class="dg-stage"><div class="dg-frame"><iframe title="sparkline preview" src="demo-components-sparkline.html" data-id="components-sparkline" height="320"></iframe></div></div>
+<details class="dg-code"><summary>Markup of this demo</summary><pre><code>&lt;h3&gt;Up and down (1 month and 1 day, Reliance candles). The change is written next to it&lt;/h3&gt;
+&lt;div class=&quot;doc-row&quot;&gt;
+  &lt;span class=&quot;doc-row&quot;&gt;&lt;svg class=&quot;ds-sparkline ds-sparkline--up&quot; viewBox=&quot;0 0 64 24&quot; role=&quot;img&quot; aria-label=&quot;1 month trend: up&quot;&gt;&lt;polyline points=&quot;0.0,22.0 2.7,20.2 5.3,20.3 8.0,21.3 10.7,21.5 13.3,18.2 16.0,15.7 18.7,15.6 21.3,15.3 24.0,15.7 26.7,14.4 29.3,10.5 32.0,9.2 34.7,7.5 37.3,10.2 40.0,10.8 42.7,4.4 45.3,8.7 48.0,2.0 50.7,6.4 53.3,3.7 56.0,7.5 58.7,12.3 61.3,14.8 64.0,15.9&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;ds-change ds-change--plain ds-change--up&quot;&gt;+2.5%&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;doc-row&quot;&gt;&lt;svg class=&quot;ds-sparkline ds-sparkline--down&quot; viewBox=&quot;0 0 64 24&quot; role=&quot;img&quot; aria-label=&quot;1 day trend: down&quot;&gt;&lt;polyline points=&quot;0.0,19.8 2.7,14.2 5.3,18.6 8.0,17.5 10.7,14.1 13.3,21.3 16.0,15.6 18.7,22.0 21.3,12.3 24.0,6.2 26.7,7.9 29.3,5.8 32.0,3.4 34.7,2.0 37.3,5.5 40.0,6.4 42.7,7.9 45.3,6.2 48.0,7.6 50.7,7.5 53.3,8.8 56.0,13.8 58.7,12.6 61.3,13.3 64.0,12.2&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;ds-change ds-change--plain ds-change--down&quot;&gt;−0.07%&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;doc-row&quot;&gt;&lt;svg class=&quot;ds-sparkline&quot; viewBox=&quot;0 0 64 24&quot; role=&quot;img&quot; aria-label=&quot;No change&quot;&gt;&lt;polyline points=&quot;0,12 64,12&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;ds-change ds-change--plain&quot;&gt;0.00%&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre></details>
+<h2 id="anatomy">Anatomy</h2>
+<p><code>&lt;svg viewBox=&quot;0 0 64 24&quot;&gt;</code> with one <code>&lt;polyline&gt;</code>. 64 by 24px.</p>
+<h2 id="variants">Variants</h2>
+<p>Default grey, <code>--up</code>, <code>--down</code>. Colour follows the period&#x27;s change (close vs previous close, or first vs last for longer periods), and the change is written next to it.</p>
+<h2 id="states">States</h2>
+<p>Static.</p>
+<h2 id="spec">Spec</h2>
+<p>Stroke 1.5px, round caps, <code>vector-effect: non-scaling-stroke</code>. Colours <code>--change-up</code>, <code>--change-down</code>, <code>--text-muted</code>. Points are computed on the server, scaled to the box with 2px margin; 24 or so points are enough.</p>
+<h2 id="themes-responsive">Themes / Responsive</h2>
+<p>Same in both themes; fixed size. In a table it sits in its own column.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p><code>role=&quot;img&quot;</code> with a label (&quot;1 month trend: up&quot;). The real value is the change figure beside it.</p>
+<h2 id="content">Content</h2>
+<p>Needs a real series. If there is none, show &quot;Not available&quot;, not a flat line.</p>
+<h2 id="do-don-t">Do / don&#x27;t</h2>
+<ul><li>Do: pair it with the signed change. Do: use the same period in every row of a table. Do: scale each line to its own min and max.</li><li>Don&#x27;t: compare heights between rows. Don&#x27;t: add dots, areas or tooltips. Don&#x27;t: draw a flat line for missing data.</li></ul>
+<h2 id="code">Code</h2>
+<p><code>&lt;svg class=&quot;ds-sparkline ds-sparkline--up&quot; viewBox=&quot;0 0 64 24&quot; role=&quot;img&quot; aria-label=&quot;1 month trend: up&quot;&gt;&lt;polyline points=&quot;0,22 2.7,20.2 …&quot;/&gt;&lt;/svg&gt;</code></p>
+<h2 id="in-code">In the code</h2><p>Classes (3): <code>ds-sparkline</code> <code>ds-sparkline--down</code> <code>ds-sparkline--up</code></p><p>Used on the pages (3 of 80): <a href="../pages/indices/index.html">indices</a>, <a href="../pages/indices/nifty-50/index.html">indices/nifty-50</a>, <a href="../pages/stock/reliance-industries-ltd/index.html">stock/reliance-industries-ltd</a></p>
+<p class="dg-src">Source: <code>components/sparkline/sparkline.css</code>, <code>.html</code>, <code>.md</code>. This page is generated; edit those files, not this one.</p></main></div>
+<script src="../dist/design-system.js"></script><script src="docs.js"></script></body></html>

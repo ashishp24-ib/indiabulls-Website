@@ -1,0 +1,17 @@
+<h3>Page sections (links; the current one is marked)</h3>
+<nav class="ds-tabs" aria-label="Sections of this page">
+  <a href="#overview" aria-current="page">Overview</a><a href="#financials">Financials</a><a href="#shareholding">Shareholding</a><a href="#news">News</a><a href="#faq">FAQs</a>
+</nav>
+<h3>Panels (buttons; arrow keys move between tabs)</h3>
+<div>
+  <div class="ds-tabs" role="tablist" aria-label="Financial statement">
+    <button role="tab" id="tab-pl" aria-selected="true" aria-controls="panel-pl" data-value="pl">Profit &amp; loss</button>
+    <button role="tab" id="tab-bs" aria-selected="false" aria-controls="panel-bs" tabindex="-1" data-value="bs">Balance sheet</button>
+    <button role="tab" id="tab-cf" aria-selected="false" aria-controls="panel-cf" tabindex="-1" data-value="cf">Cash flow</button>
+  </div>
+  <div role="tabpanel" id="panel-pl" aria-labelledby="tab-pl" tabindex="0"><p class="ds-asof">Consolidated · FY25 revenue ₹9,64,693 Cr · Source: exchange filings</p></div>
+  <div role="tabpanel" id="panel-bs" aria-labelledby="tab-bs" tabindex="0" hidden><p class="ds-asof">Balance sheet as at 31 Mar 2025 · Source: exchange filings</p></div>
+  <div role="tabpanel" id="panel-cf" aria-labelledby="tab-cf" tabindex="0" hidden><p class="ds-asof">Cash flow for FY25 · Source: exchange filings</p></div>
+</div>
+<h3>Many tabs (scrolls sideways; no wrapping)</h3>
+<nav class="ds-tabs" aria-label="Many sections"><a href="#a" aria-current="page">Overview</a><a href="#b">Price chart</a><a href="#c">Financials</a><a href="#d">Shareholding</a><a href="#e">Peers</a><a href="#f">Events</a><a href="#g">News</a><a href="#h">How to buy</a><a href="#i">FAQs</a></nav>

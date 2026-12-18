@@ -1,0 +1,87 @@
+/* price-chart v1.5.0 (hover as on the old pages: dim after the pointer, crosshair or band, point or price chip, O H L C; the old pages' draw and replay motion; axis ticks, gridlines, end dot, 1D on the session clock, phone controls on one row). Spec: price-chart.md. The price over a period as a line with the dotted fade (the signature of the old pages) or as candles.
+   Drawn on the server as plain SVG + CSS so it reads with no script; the shared script (foundations/ds.js) then adds the readout, crosshair, tooltip, period and type switching.
+   Labels are HTML so text stays sharp at any width. */
+@layer ds{
+.ds-price-chart{--plot:220px;--axis:var(--space-14);margin:0;color:var(--chart-up)}
+.ds-price-chart--down{color:var(--change-down)}
+.ds-price-chart-read{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-2);margin-bottom:var(--space-4)}
+.ds-price-chart-read>b{font-size:var(--fs-xl);line-height:var(--lh-xl);font-weight:var(--fw-sb);letter-spacing:var(--ls-h);font-variant-numeric:tabular-nums;color:var(--text-primary)}
+.ds-price-chart-read>span:last-child{font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--text-muted)}
+.ds-price-chart-plot{position:relative;height:var(--plot);touch-action:pan-y;cursor:crosshair;margin-right:var(--axis);clip-path:inset(calc(-1 * var(--space-2)) calc(-1 * var(--axis)) calc(-1 * var(--space-2)) 0)}   /* the plot ends before the axis gutter: the line never runs under the price labels */
+.ds-price-chart-plot:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset);border-radius:var(--rad-ctl)}
+.ds-price-chart-plot>svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+/* the dotted fade: 4px dots under the line, clipped to the area below it (--area is a polygon in percent), fading to nothing at the bottom */
+.ds-price-chart-dots{position:absolute;inset:0;clip-path:var(--area);background:radial-gradient(circle,currentColor 1.05px,transparent 1.4px) 0 0/4px 4px;-webkit-mask:linear-gradient(90deg,black var(--ds-wipe),transparent var(--ds-wipe)),linear-gradient(to bottom,color-mix(in srgb,black 60%,transparent),transparent 95%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,black var(--ds-wipe),transparent var(--ds-wipe)),linear-gradient(to bottom,color-mix(in srgb,black 60%,transparent),transparent 95%);mask-composite:intersect}
+.ds-price-chart-line{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ds-price-chart-ref{stroke:var(--border-strong);stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.ds-price-chart-grid{stroke:var(--border-subtle);stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+/* price ticks: two round values on the right edge, sitting on their gridline */
+.ds-price-chart-tick{position:absolute;right:calc(-1 * var(--axis));top:var(--y);transform:translateY(-50%);font-size:var(--fs-2xs);line-height:var(--lh-xs);color:var(--text-muted);font-variant-numeric:tabular-nums;pointer-events:none}
+/* marks: a dot on the high and the low, and a dot with a soft ring on the last price */
+.ds-price-chart-mark{position:absolute;left:var(--x);top:var(--y);width:var(--space-1);height:var(--space-1);margin:calc(-.5 * var(--space-1)) 0 0 calc(-.5 * var(--space-1));border-radius:var(--radius-circle);background:var(--text-primary);pointer-events:none}
+.ds-price-chart-mark--end{width:var(--space-2);height:var(--space-2);margin:calc(-.5 * var(--space-2)) 0 0 calc(-.5 * var(--space-2));background:currentColor}
+.ds-price-chart-mark--end::after{content:"";position:absolute;inset:calc(-1 * var(--space-1));border-radius:var(--radius-circle);background:currentColor;opacity:.22}   /* the soft ring; it pulses while the chart is live */
+/* Motion, as on the old pages. It plays when the chart scrolls into view and again on every period or type change (the script removes and re-adds .is-in).
+   The line draws left to right (first view: slower, after a short pause), the dotted fade comes in after it, the last-price dot pops at the end and then pulses softly; candles grow up from their base one after another. */
+@property --ds-wipe{syntax:'<percentage>';inherits:false;initial-value:100%}   /* the dotted fade is revealed left to right with the line */
+@keyframes ds-chart-wipe{from{--ds-wipe:0%}}
+@keyframes ds-chart-draw{from{clip-path:inset(calc(-1 * var(--space-2)) 100% calc(-1 * var(--space-2)) 0)}to{clip-path:inset(calc(-1 * var(--space-2)) 0 calc(-1 * var(--space-2)) 0)}}
+@keyframes ds-chart-fade{from{opacity:0}}
+@keyframes ds-chart-grow{from{transform:scaleY(0)}}
+@keyframes ds-chart-pop{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
+@keyframes ds-chart-live{from{opacity:.12}to{opacity:.5}}
+.ds-price-chart-wick,.ds-price-chart-body{transform-box:fill-box;transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){
+.ds-js .ds-price-chart:not(.is-in) .ds-price-chart-plot>svg:not(.is-candle){clip-path:inset(calc(-1 * var(--space-2)) 100% calc(-1 * var(--space-2)) 0)}
+.ds-js .ds-price-chart:not(.is-in) .ds-price-chart-dots{--ds-wipe:0%}
+.ds-js .ds-price-chart:not(.is-in) :is(.ds-price-chart-mark--end,.ds-price-chart-ref,.ds-price-chart-tag--ref){opacity:0}
+.ds-js .ds-price-chart:not(.is-in) :is(.ds-price-chart-wick,.ds-price-chart-body){transform:scaleY(0)}
+.ds-js .ds-price-chart.is-in .ds-price-chart-plot>svg:not(.is-candle){animation:ds-chart-draw 1.3s cubic-bezier(.45,0,.2,1) both}
+.ds-js .ds-price-chart.is-in .ds-price-chart-dots{animation:ds-chart-wipe .9s cubic-bezier(.45,0,.2,1) both}
+.ds-js .ds-price-chart.is-in :is(.ds-price-chart-ref,.ds-price-chart-tag--ref){animation:ds-chart-fade .35s ease both}
+.ds-js .ds-price-chart.is-in :is(.ds-price-chart-wick,.ds-price-chart-body){animation:ds-chart-grow var(--duration-data) var(--d,0ms) var(--ease-enter) both}
+.ds-js .ds-price-chart.is-in .ds-price-chart-mark--end{animation:ds-chart-pop .35s .65s cubic-bezier(.3,1.6,.5,1) both}
+.ds-js .ds-price-chart.is-in .ds-price-chart-mark--end::after{animation:ds-chart-live .9s 1.1s steps(18,jump-none) infinite alternate}   /* 18 steps per half pulse: about 20 repaints a second, not 60 */
+.ds-js .ds-price-chart.is-in:not([data-replay]) .ds-price-chart-plot>svg:not(.is-candle){animation-duration:1.5s;animation-delay:.4s;animation-timing-function:cubic-bezier(.4,0,.15,1)}   /* first view: the line takes its time */
+.ds-js .ds-price-chart.is-in:not([data-replay]) .ds-price-chart-mark--end{animation-delay:1.7s}
+.ds-js .ds-price-chart.is-in:not([data-replay]) .ds-price-chart-mark--end::after{animation-delay:2.2s}
+}
+.ds-price-chart-wick{stroke:var(--chart-up);stroke-width:1;vector-effect:non-scaling-stroke}
+.ds-price-chart-body{fill:var(--chart-up)}
+.ds-price-chart-wick--down{stroke:var(--change-down)}
+.ds-price-chart-body--down{fill:var(--change-down)}
+/* tags: High, Low and Prev close, placed with --x and --y (percent of the plot). The tag slides so it never leaves the plot at either end. */
+.ds-price-chart-tag{position:absolute;left:var(--x,0%);top:var(--y,0%);font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;padding:0 var(--space-1);border-radius:var(--radius-sm);background:color-mix(in srgb,var(--bg-surface) 85%,transparent);transform:translate(calc(var(--x,0%) * -1),var(--ty,-100%))}
+.ds-price-chart-tag b{font-weight:var(--fw-m);color:var(--text-primary)}
+.ds-price-chart-tag--high{--ty:calc(-100% - var(--space-1))}
+.ds-price-chart-tag--low{--ty:var(--space-1)}
+.ds-price-chart-tag--ref{left:auto;right:calc(-1 * var(--axis));padding:0;text-align:right;line-height:var(--lh-xs);font-size:var(--fs-2xs);transform:translateY(-50%)}
+.ds-price-chart-tag--ref b{display:block}   /* in the gutter: "Prev close" over its value, level with the dashed line */
+/* hover and touch (the old pages' hover; the script creates and moves these): the chart after the pointer dims, a crosshair, a point in the up or down colour in place of the end dot, a time pill at the bottom. Candles: a faint band, a price line and chip, and an O H L C line */
+.ds-price-chart :is(.ds-price-chart-dim,.ds-price-chart-cross,.ds-price-chart-hline,.ds-price-chart-point,.ds-price-chart-chip,.ds-price-chart-info,.ds-price-chart-tip){position:absolute;pointer-events:none}
+.ds-price-chart-dim{top:0;bottom:0;left:var(--x);right:0;background:var(--bg-canvas);opacity:.62}
+.ds-price-chart-cross{top:0;bottom:0;left:var(--x);width:0;border-left:1px solid var(--text-muted);opacity:.55}
+.ds-price-chart-cross--band{width:calc(var(--bw) * 1% + var(--space-2));margin-left:calc(-.5 * (var(--bw) * 1% + var(--space-2)));border:0;background:var(--text-muted);opacity:.1}
+.ds-price-chart-hline{left:0;right:0;top:var(--y);border-top:1px dashed var(--text-muted);opacity:.55}
+.ds-price-chart-point{left:var(--x);top:var(--y);width:var(--space-3);height:var(--space-3);margin:calc(-1.5 * var(--space-1)) 0 0 calc(-1.5 * var(--space-1));box-sizing:border-box;border:2px solid var(--bg-canvas);border-radius:var(--radius-circle);background:var(--chart-up)}
+.ds-price-chart-point--down{background:var(--change-down)}
+.ds-price-chart-chip,.ds-price-chart-tip{padding:0 var(--space-2);border-radius:var(--rad-ctl);font:var(--fw-m) var(--fs-xs)/var(--lh-xs) var(--font-sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ds-price-chart-chip{right:calc(-1 * var(--axis));top:var(--y);transform:translateY(-50%);background:var(--text-primary);color:var(--bg-canvas)}
+.ds-price-chart-tip{bottom:var(--space-1);left:var(--x);z-index:var(--z-raised);background:var(--bg-inverse);color:var(--text-inverse);transform:translateX(calc(var(--x) * -1))}   /* slides so it stays inside the plot at either edge */
+.ds-price-chart-info{top:0;left:0;display:flex;gap:var(--space-3);font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.ds-price-chart-info b{font-weight:var(--fw-m);color:var(--text-primary)}
+.ds-price-chart-cross[hidden],.ds-price-chart-point[hidden],.ds-price-chart-tip[hidden],.ds-price-chart-dim[hidden],.ds-price-chart-hline[hidden],.ds-price-chart-chip[hidden],.ds-price-chart-info[hidden]{display:none}
+.ds-price-chart.is-hover .ds-price-chart-mark--end,.ds-price-chart.is-hover[data-type=candle] .ds-price-chart-tag{visibility:hidden}   /* the hover point stands in for the end dot; on candles the O H L C line takes the top of the plot */
+.ds-price-chart-x{display:flex;justify-content:space-between;margin:var(--space-2) var(--axis) 0 0;font-size:var(--fs-2xs);line-height:var(--lh-xs);color:var(--text-muted);font-variant-numeric:tabular-nums}
+@media (min-width:641px){.ds-price-chart{--plot:252px}}   /* the old pages' chart height: 220 on a phone, 252 on web */
+.ds-price-chart-x--day{position:relative;display:block;height:var(--lh-xs)}
+.ds-price-chart-x--day>span{position:absolute;top:0;left:var(--x);transform:translateX(-50%);white-space:nowrap}   /* each label sits at its time on the 9:15 to 3:30 clock */
+.ds-price-chart-x--day>span:first-child{transform:none}
+.ds-price-chart-x--day>span:last-child{left:auto;right:0;transform:none}
+@media (max-width:640px){.ds-price-chart-x--day>span:is(:nth-child(2),:nth-child(4)){display:none}}   /* phone: 9:15, 12:15 and 3:30 (as on the old pages) */
+.ds-price-chart-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3);margin-top:var(--space-4)}
+.ds-price-chart-controls>.ds-chips--fill{flex:none}   /* web: the pill ends at "All"; phone (below) lets it take the row next to the type switch */
+@media (max-width:640px){.ds-price-chart-controls{flex-wrap:nowrap;gap:var(--space-2)}.ds-price-chart-controls>[data-ds-chart-type]{flex:none}.ds-price-chart-controls>.ds-chips--fill{flex:1 1 auto;min-width:0}.ds-price-chart-controls:has([data-ds-chart-type]) [data-ds-chart-range]>:is([data-value="3M"],[data-value="3Y"]){display:none}}   /* phone: one row, 3M and 3Y step aside to make room for the line and candle switch (as on the previous version); a chart with no switch keeps every period */
+.ds-price-chart--bare{margin-top:var(--space-6)}   /* room for the High tag above the plot */
+.ds-price-chart--bare .ds-price-chart-read{display:none}   /* the page already shows the price above the chart (price-block); hover still shows the value in the tooltip */
+}

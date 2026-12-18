@@ -1,0 +1,59 @@
+/* header v1.2.0 (phone: logo, a search button that opens the field over the bar, the theme button and the menu button (three round buttons); the full menu keeps one group open at a time and pins Login and Open account at the foot). v1.1.0 (mega menu: Products, Markets, Calculators, Pricing, Learn and More, with a panel of columns and a card under each; a full menu with sections that open and close on phone and tablet; Login and Open account side by side). v1.0.1. Spec: header.md. Sticky top bar: logo, main menu (from 1201px), search, theme switch, Login, Open account. */
+@layer ds{
+.ds-header{position:sticky;top:0;z-index:var(--z-header);background:var(--bg-header);box-shadow:0 1px 0 var(--border-default)}
+.ds-header>.ds-wrap{display:flex;align-items:center;gap:var(--space-2);height:var(--hdr)}
+.ds-header-logo{display:inline-flex;align-items:center;flex:none;min-height:var(--tap);color:var(--text-primary);font:var(--fw-sb) var(--fs-md)/var(--lh-md) var(--font-sans);letter-spacing:var(--ls-h);text-decoration:none}
+.ds-header-logo>img{display:block;height:var(--space-6);width:auto}
+@media (min-width:641px){.ds-header-logo>img{height:var(--space-8)}}   /* the old pages' logo size: 24px phone, 32px web */
+.ds-header-nav{display:none}
+.ds-header .ds-search{display:none;flex:1;min-width:0}   /* phone: hidden until the search button opens it over the bar */
+.ds-header-actions{display:contents}   /* phone: only the theme button stays in the bar; Login is in the full menu */
+.ds-header-actions>.ds-button{display:none}
+.ds-header-searchbtn{margin-left:auto}
+.ds-header-cancel{display:none;flex:none;min-height:var(--tap);padding:0 var(--space-2);border:0;background:none;color:var(--text-brand);font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans);cursor:pointer}
+.ds-header .ds-search>input{padding-left:var(--space-9,36px);padding-right:var(--space-3)}   /* phone: the room the shortcut badge needs on web is given back to the text */
+.ds-header .ds-search>.ds-icon{left:var(--space-2)}
+.ds-header a:focus-visible,.ds-header button:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset);border-radius:var(--radius-xs)}
+/* the main menu: a link, or a button that opens a panel of columns under the bar */
+.ds-header-link{display:inline-flex;align-items:center;gap:var(--space-1);min-height:var(--tap);padding:0 var(--space-3);border:0;border-radius:var(--rad-ctl);background:none;color:var(--text-secondary);font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans);text-decoration:none;cursor:pointer}
+.ds-header-link .ds-icon{width:var(--icon-sm);height:var(--icon-sm);transition:rotate var(--duration-fast) ease}
+.ds-header-link[aria-expanded="true"]{color:var(--text-brand)}
+.ds-header-link[aria-expanded="true"] .ds-icon{rotate:180deg}
+.ds-header-link[aria-current="page"]{color:var(--text-primary)}
+.ds-header-panel{position:absolute;left:0;right:0;top:100%;padding:var(--space-8) 0;background:var(--bg-canvas);box-shadow:0 1px 0 var(--border-default),var(--shadow-md)}   /* the header is the anchor, so a panel is as wide as the bar */
+.ds-header-panel[hidden]{display:none}
+.ds-header-cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--space-8)}
+.ds-header-head{margin:0 0 var(--space-2);color:var(--text-muted);font:var(--fw-m) var(--fs-xs)/var(--lh-xs) var(--font-sans)}
+.ds-header-mi{display:block;padding:var(--space-2) 0;text-decoration:none}
+.ds-header-mi>b{display:block;color:var(--text-primary);font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans)}
+.ds-header-mi>small{display:block;color:var(--text-muted);font-size:var(--fs-xs);line-height:var(--lh-xs)}
+.ds-header-promo{align-self:start;display:grid;gap:var(--space-2);justify-items:start;padding:var(--space-5);border:1px solid var(--border-default);border-radius:var(--rad-card);background:var(--bg-tint)}
+.ds-header-promo>b{color:var(--text-primary);font:var(--fw-sb) var(--fs-sm)/var(--lh-sm) var(--font-sans)}
+.ds-header-promo>p{margin:0 0 var(--space-2);color:var(--text-secondary);font-size:var(--fs-sm);line-height:var(--lh-sm)}
+/* phone and tablet: one button opens a full menu; each group opens and closes */
+.ds-header-menubtn .ds-icon--close{display:none}
+.ds-header-menubtn[aria-expanded="true"] .ds-icon--close{display:inline-block}
+.ds-header-menubtn[aria-expanded="true"] .ds-icon--menu{display:none}
+.ds-header-menu{position:fixed;left:0;right:0;top:var(--hdr);bottom:0;display:flex;flex-direction:column;background:var(--bg-canvas)}
+.ds-header-menu[hidden]{display:none}
+.ds-header-menu-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:var(--space-2) var(--gutter) var(--space-6)}
+.ds-header-acc>summary,.ds-header-row{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0;border:0;border-bottom:1px solid var(--border-default);background:none;color:var(--text-primary);font:var(--fw-m) var(--fs-md)/var(--lh-md) var(--font-sans);text-align:left;text-decoration:none;list-style:none;cursor:pointer}
+.ds-header-acc>summary::-webkit-details-marker{display:none}
+.ds-header-acc>summary .ds-icon{transition:rotate var(--duration-fast) ease}
+.ds-header-acc[open]>summary{color:var(--text-brand);border-bottom-color:transparent}
+.ds-header-acc[open]>summary .ds-icon{rotate:180deg}
+.ds-header-acc>div{margin:0 0 var(--space-3) var(--space-1);padding:0 0 var(--space-2) var(--space-3);border-left:2px solid var(--border-default)}
+.ds-header-acc>div>a{display:flex;align-items:center;min-height:var(--tap);color:var(--text-secondary);font-size:var(--fs-sm);line-height:var(--lh-sm);text-decoration:none}
+.ds-header-acc .ds-header-head{margin:var(--space-3) 0 var(--space-1)}
+.ds-header-acc .ds-header-head:first-child{margin-top:0}
+.ds-header-menu-foot{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);padding:var(--space-4) var(--gutter);padding-bottom:max(var(--space-4),env(safe-area-inset-bottom));border-top:1px solid var(--border-default);background:var(--bg-canvas)}   /* stays on screen while the groups scroll */
+.ds-noscroll{overflow:hidden}
+@media (max-width:640px){.ds-header.is-search .ds-header-logo,.ds-header.is-search .ds-header-searchbtn,.ds-header.is-search .ds-header-menubtn,.ds-header.is-search .ds-header-actions{display:none}.ds-header.is-search .ds-search,.ds-header.is-search .ds-header-cancel{display:flex}}   /* search open: the field fills the bar */
+@media (min-width:641px){.ds-header>.ds-wrap{gap:var(--space-3)}.ds-header-actions{display:flex;align-items:center;gap:var(--space-2)}.ds-header-actions>.ds-button{display:inline-flex}.ds-header .ds-search{display:flex;max-width:360px;margin-left:auto}.ds-header-searchbtn{display:none}.ds-header .ds-search>input{padding-left:var(--space-10);padding-right:var(--space-12)}.ds-header .ds-search>.ds-icon{left:var(--space-3)}}
+@media (min-width:1201px){
+  .ds-header>.ds-wrap{gap:var(--space-4)}
+  .ds-header-nav{display:flex;align-items:center;gap:var(--space-1);margin-left:var(--space-2)}
+  .ds-header-menubtn,.ds-header-menu{display:none}
+}
+@media (hover:hover){.ds-header-link:hover,.ds-header-acc>div>a:hover{color:var(--text-primary)}.ds-header-mi:hover>b{color:var(--text-brand)}}
+}

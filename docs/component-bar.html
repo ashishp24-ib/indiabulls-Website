@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bar · Indiabulls design system</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js");try{var t=localStorage.getItem("dg-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+var q=new URLSearchParams(location.search);if(q.get("theme"))document.documentElement.setAttribute("data-theme",q.get("theme"));if(q.get("audit"))addEventListener("DOMContentLoaded",function(){var x=document.createElement("script");x.src="../tools/audit.js";document.body.appendChild(x)})</script></head>
+<body class="ds-page"><a class="ds-skip" href="#main">Skip to content</a>
+<header class="dg-top"><a class="dg-brand" href="index.html">Indiabulls design system</a>
+<button class="ds-icon-button" data-ds-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><i class="ds-icon ds-icon--dark-mode" aria-hidden="true"></i><i class="ds-icon ds-icon--light-mode" aria-hidden="true"></i></button></header>
+<div class="dg-shell">
+<details class="dg-side" open><summary>Menu</summary><div class="ds-search" role="search"><i class="ds-icon ds-icon--search" aria-hidden="true"></i><input type="search" id="dg-filter" placeholder="Find a component" aria-label="Find a component" autocomplete="off"><button type="button" class="ds-icon-button" aria-label="Clear"><i class="ds-icon ds-icon--close" aria-hidden="true"></i></button></div><nav class="dg-nav" aria-label="Documentation">
+<p class="dg-navh">Start</p>
+<a href="index.html">Overview</a>
+<a href="direction.html">Direction</a>
+<a href="process.html">Process and gates</a>
+<a href="changelog.html">Changelog</a>
+<a href="parity.html">Old page check</a>
+<a href="gold-pages.html">Gold pages</a>
+<p class="dg-navh">Foundations</p>
+<a href="foundations.html#colour">Colour</a>
+<a href="foundations.html#type">Typography</a>
+<a href="foundations.html#space">Spacing</a>
+<a href="foundations.html#shape">Shape and elevation</a>
+<a href="foundations.html#motion">Motion</a>
+<a href="foundations.html#layout">Layout and layers</a>
+<a href="foundations.html#icons">Icons</a>
+<p class="dg-navh">Components</p><a href="component-accordion.html">accordion</a><a href="component-asof.html">asof</a><a href="component-avatar.html">avatar</a><a href="component-bar.html" aria-current="page">bar</a><a href="component-bar-chart.html">bar-chart</a><a href="component-breadcrumbs.html">breadcrumbs</a><a href="component-button.html">button</a><a href="component-calc.html">calc</a><a href="component-calculator.html">calculator</a><a href="component-card.html">card</a><a href="component-change.html">change</a><a href="component-chips.html">chips</a><a href="component-clamp.html">clamp</a><a href="component-column-chart.html">column-chart</a><a href="component-contract.html">contract</a><a href="component-cta.html">cta</a><a href="component-donut.html">donut</a><a href="component-dots.html">dots</a><a href="component-event.html">event</a><a href="component-features.html">features</a><a href="component-field.html">field</a><a href="component-gauge.html">gauge</a><a href="component-globe.html">globe</a><a href="component-icon-button.html">icon-button</a><a href="component-illustration.html">illustration</a><a href="component-info.html">info</a><a href="component-layout.html">layout</a><a href="component-legend.html">legend</a><a href="component-link.html">link</a><a href="component-meter.html">meter</a><a href="component-news.html">news</a><a href="component-option-chain.html">option-chain</a><a href="component-price-chart.html">price-chart</a><a href="component-prose.html">prose</a><a href="component-range.html">range</a><a href="component-scale.html">scale</a><a href="component-search.html">search</a><a href="component-sparkline.html">sparkline</a><a href="component-stat.html">stat</a><a href="component-steps.html">steps</a><a href="component-table.html">table</a><a href="component-tabs.html">tabs</a><a href="component-tick.html">tick</a><a href="component-to-top.html">to-top</a><a href="component-toast.html">toast</a>
+<p class="dg-navh">Patterns</p><a href="pattern-bottom-bar.html">bottom-bar</a><a href="pattern-footer.html">footer</a><a href="pattern-header.html">header</a><a href="pattern-hero.html">hero</a><a href="pattern-price-block.html">price-block</a><a href="pattern-section-bar.html">section-bar</a>
+</nav></details>
+<main id="main" class="dg-main"><p class="dg-crumb">Components</p>
+<h1>bar</h1>
+<p class="dg-meta"><span class="dg-badge">beta</span><span>v1.1.1</span><span>since 0.3.0</span></p>
+<p class="dg-lead">A thin horizontal bar showing a share of a whole: shareholding, buy and sell split. The value is always also written as text next to it. For a position between a low and a high, use the range scale (later batch).</p>
+<h2 id="preview">Live preview</h2>
+<div class="dg-tool"><div class="ds-chips" role="group" aria-label="Preview width" data-dg-size><button type="button" aria-pressed="false" data-w="360">Phone 360</button><button type="button" aria-pressed="false" data-w="768">Tablet 768</button><button type="button" aria-pressed="true" data-w="1280">Web 1280</button></div>
+<small>The preview is a real page at that width, so the layout changes as it would for a visitor. The theme button above switches it too.</small></div>
+<div class="dg-stage"><div class="dg-frame"><iframe title="bar preview" src="demo-components-bar.html" data-id="components-bar" height="320"></iframe></div></div>
+<details class="dg-code"><summary>Markup of this demo</summary><pre><code>&lt;h3&gt;Shareholding rows: label, share, bar (series colours; the share is written as text)&lt;/h3&gt;
+&lt;div class=&quot;doc-stack&quot;&gt;
+  &lt;div&gt;&lt;div class=&quot;doc-row doc-between&quot;&gt;&lt;span class=&quot;doc-text&quot;&gt;Promoters&lt;/span&gt;&lt;b class=&quot;ds-num&quot;&gt;49.62%&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;ds-bar ds-bar--series-1&quot; aria-hidden=&quot;true&quot; style=&quot;--v:49.62%&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;div class=&quot;doc-row doc-between&quot;&gt;&lt;span class=&quot;doc-text&quot;&gt;Institutions&lt;/span&gt;&lt;b class=&quot;ds-num&quot;&gt;37.86%&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;ds-bar ds-bar--series-2&quot; aria-hidden=&quot;true&quot; style=&quot;--v:37.86%&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;div class=&quot;doc-row doc-between&quot;&gt;&lt;span class=&quot;doc-text&quot;&gt;Public&lt;/span&gt;&lt;b class=&quot;ds-num&quot;&gt;10.89%&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;ds-bar ds-bar--series-3&quot; aria-hidden=&quot;true&quot; style=&quot;--v:10.89%&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3&gt;Split: buy and sell orders (sample values: there is no depth feed yet)&lt;/h3&gt;
+&lt;div class=&quot;doc-stack&quot;&gt;
+  &lt;div class=&quot;doc-row doc-between&quot;&gt;&lt;span class=&quot;doc-text&quot;&gt;Buy orders &lt;b class=&quot;ds-num&quot;&gt;60.62%&lt;/b&gt;&lt;/span&gt;&lt;span class=&quot;doc-text&quot;&gt;Sell orders &lt;b class=&quot;ds-num&quot;&gt;39.38%&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;ds-bar ds-bar--split&quot; aria-hidden=&quot;true&quot;&gt;&lt;i style=&quot;--v:60.62%&quot;&gt;&lt;/i&gt;&lt;i style=&quot;--v:39.38%&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3&gt;Default brand fill, up, down&lt;/h3&gt;
+&lt;div class=&quot;doc-stack&quot;&gt;
+  &lt;div class=&quot;ds-bar&quot; role=&quot;progressbar&quot; aria-label=&quot;Profile complete&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; style=&quot;--v:60%&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+  &lt;div class=&quot;ds-bar ds-bar--up&quot; aria-hidden=&quot;true&quot; style=&quot;--v:72%&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+  &lt;div class=&quot;ds-bar ds-bar--down&quot; aria-hidden=&quot;true&quot; style=&quot;--v:35%&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+<h2 id="anatomy">Anatomy</h2>
+<p>Track (soft grey) → fill <code>&lt;i&gt;</code> whose width is <code>--v</code>. Split: two fills in one row with a 2px gap.</p>
+<h2 id="variants">Variants</h2>
+<p>Default brand fill · <code>--up</code>, <code>--down</code> · <code>--series-1…4</code> (chart colours: categories, never change) · <code>--split</code> (first up, second down).</p>
+<h2 id="states">States</h2>
+<p>Static. The fill animates to a new value (<code>--duration-data</code>); reduced motion makes it instant.</p>
+<h2 id="spec">Spec</h2>
+<p>Height <code>--bh</code> (4px, the one bar height); radius pill. Data reaches the bar only as <code>style=&quot;--v:49.62%&quot;</code> (the markup gate allows custom properties only).</p>
+<h2 id="themes">Themes</h2>
+<p>Fills use the chart and change tokens, which hold 3:1 against the track in both themes. Because the number is written out, the bar is decorative.</p>
+<h2 id="responsive">Responsive</h2>
+<p>Fills its container.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>Decorative bars are <code>aria-hidden=&quot;true&quot;</code>. A bar that is the only display of a value uses <code>role=&quot;progressbar&quot;</code> with <code>aria-valuenow</code>, <code>aria-label</code>.</p>
+<h2 id="content">Content</h2>
+<p>Label, share with 2 decimals and <code>%</code>, bar. Series order is fixed per page.</p>
+<h2 id="do-don-t">Do / don&#x27;t</h2>
+<ul><li>Do: write the value as text. Do: keep the same series colour for the same holder everywhere. Do: use split only for two shares of one whole.</li><li>Don&#x27;t: use green and red for categories. Don&#x27;t: make bars taller for emphasis. Don&#x27;t: chart values with no real scale.</li></ul>
+<h2 id="changed-in-0-17-0">Changed in 0.17.0</h2>
+<p>On first view the fill grows from the left over 0.55s; legend rows follow 0.1s and 0.3s later. Reduced motion shows the final bar.</p>
+<h2 id="code">Code</h2>
+<p><code>&lt;div class=&quot;ds-bar ds-bar--series-1&quot; aria-hidden=&quot;true&quot; style=&quot;--v:49.62%&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;</code></p>
+<h2 id="in-code">In the code</h2><p>Classes (7): <code>ds-bar</code> <code>ds-bar--down</code> <code>ds-bar--series-1</code> <code>ds-bar--series-2</code> <code>ds-bar--series-3</code> <code>ds-bar--split</code> <code>ds-bar--up</code></p><p>Used on the pages (32 of 80): <a href="../pages/calculators/brokerage-calculator/index.html">calculators/brokerage-calculator</a>, <a href="../pages/calculators/elss-calculator/index.html">calculators/elss-calculator</a>, <a href="../pages/calculators/fire-calculator/index.html">calculators/fire-calculator</a>, <a href="../pages/calculators/flat-vs-reducing-rate-calculator/index.html">calculators/flat-vs-reducing-rate-calculator</a>, <a href="../pages/calculators/future-value-calculator/index.html">calculators/future-value-calculator</a>, <a href="../pages/calculators/gratuity-calculator/index.html">calculators/gratuity-calculator</a>, <a href="../pages/calculators/greeks-calculator/index.html">calculators/greeks-calculator</a>, <a href="../pages/calculators/gst-calculator/index.html">calculators/gst-calculator</a>, <a href="../pages/calculators/hra-calculator/index.html">calculators/hra-calculator</a>, <a href="../pages/calculators/in-hand-salary-calculator/index.html">calculators/in-hand-salary-calculator</a>, <a href="../pages/calculators/income-tax-calculator/index.html">calculators/income-tax-calculator</a>, <a href="../pages/calculators/irr-calculator/index.html">calculators/irr-calculator</a>, <a href="../pages/calculators/margin-calculator/index.html">calculators/margin-calculator</a>, <a href="../pages/calculators/mtf-calculator/index.html">calculators/mtf-calculator</a>, <a href="../pages/calculators/mutual-fund-returns-calculator/index.html">calculators/mutual-fund-returns-calculator</a>, <a href="../pages/calculators/option-value-calculator/index.html">calculators/option-value-calculator</a>, <a href="../pages/calculators/position-size-calculator/index.html">calculators/position-size-calculator</a>, <a href="../pages/calculators/post-office-mis-calculator/index.html">calculators/post-office-mis-calculator</a>, <a href="../pages/calculators/roi-calculator/index.html">calculators/roi-calculator</a>, <a href="../pages/calculators/scss-calculator/index.html">calculators/scss-calculator</a>, <a href="../pages/calculators/stock-average-calculator/index.html">calculators/stock-average-calculator</a>, <a href="../pages/calculators/tds-calculator/index.html">calculators/tds-calculator</a>, <a href="../pages/calculators/xirr-calculator/index.html">calculators/xirr-calculator</a>, <a href="../pages/gold-rates/gold-rate-today-in-mumbai/buying-guide.html">gold-rates/gold-rate-today-in-mumbai/buying-guide</a>, <a href="../pages/gold-rates/gold-rate-today-in-mumbai/calculator.html">gold-rates/gold-rate-today-in-mumbai/calculator</a>, <a href="../pages/gold-rates/gold-rate-today-in-pune/buying-guide.html">gold-rates/gold-rate-today-in-pune/buying-guide</a>, <a href="../pages/indices/nifty-50/fno.html">indices/nifty-50/fno</a>, <a href="../pages/silver-rates/silver-rate-today-in-mumbai/buying-guide.html">silver-rates/silver-rate-today-in-mumbai/buying-guide</a>, <a href="../pages/silver-rates/silver-rate-today-in-mumbai/calculator.html">silver-rates/silver-rate-today-in-mumbai/calculator</a>, <a href="../pages/silver-rates/silver-rate-today-in-pune/buying-guide.html">silver-rates/silver-rate-today-in-pune/buying-guide</a>, <a href="../pages/stock/reliance-industries-ltd/fno.html">stock/reliance-industries-ltd/fno</a>, <a href="../pages/stock/reliance-industries-ltd/index.html">stock/reliance-industries-ltd</a></p>
+<p class="dg-src">Source: <code>components/bar/bar.css</code>, <code>.html</code>, <code>.md</code>. This page is generated; edit those files, not this one.</p></main></div>
+<script src="../dist/design-system.js"></script><script src="docs.js"></script></body></html>

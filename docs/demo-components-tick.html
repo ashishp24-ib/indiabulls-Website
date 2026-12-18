@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tick demo</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js")</script></head>
+<body class="ds-page dd"><div class="dd-pad" data-reveal><h3>Price change flash (press a button to simulate a new price)</h3>
+<p><b id="tick-demo">₹1,346.20</b></p>
+<p><button class="ds-button ds-button--secondary ds-button--sm" type="button" data-ds-set="#tick-demo" data-value="₹1,348.75">Price up</button> <button class="ds-button ds-button--secondary ds-button--sm" type="button" data-ds-set="#tick-demo" data-value="₹1,344.10">Price down</button></p>
+<p class="ds-asof">Demo values only. On a live page the number comes from the feed.</p>
+</div>
+<script src="../dist/design-system.js"></script>
+<script>(function(){var ID="components-tick",MIN=0;function post(){parent.postMessage({ds:"h",id:ID,h:Math.max(document.documentElement.scrollHeight,MIN)},"*")}
+addEventListener("load",function(){post();setTimeout(post,400)});if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+addEventListener("message",function(e){if(e.data&&e.data.ds==="theme")document.documentElement.setAttribute("data-theme",e.data.theme)});
+document.addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()})})()</script>
+<script>if(location.search.indexOf("measure")>-1)addEventListener("load",function(){var s=document.createElement("script");s.src="../tools/measure.js";document.body.appendChild(s)})</script></body></html>

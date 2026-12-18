@@ -1,0 +1,662 @@
+{
+ "note": "Every place with a silver page. Rates come from the silver rate feed; until it is connected they are derived from Mumbai (src/silver_data.py) and are for building the pages only.",
+ "url": "/silver-rates/silver-rate-today-in-{slug}  (India: /silver-rates)",
+ "places": [
+  {
+   "name": "Mumbai",
+   "slug": "mumbai",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "nearby": [
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik",
+    "Surat"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-mumbai"
+  },
+  {
+   "name": "Navi Mumbai",
+   "slug": "navi-mumbai",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "nearby": [
+    "Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik",
+    "Surat"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-navi-mumbai"
+  },
+  {
+   "name": "Thane",
+   "slug": "thane",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Pune",
+    "Nashik",
+    "Surat"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-thane"
+  },
+  {
+   "name": "Pune",
+   "slug": "pune",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "nearby": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Nashik",
+    "Nagpur"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-pune"
+  },
+  {
+   "name": "Nashik",
+   "slug": "nashik",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "nearby": [
+    "Mumbai",
+    "Thane",
+    "Pune",
+    "Navi Mumbai",
+    "Surat"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-nashik"
+  },
+  {
+   "name": "Nagpur",
+   "slug": "nagpur",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "nearby": [
+    "Hyderabad",
+    "Nashik",
+    "Pune",
+    "Mumbai",
+    "Kolkata"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-nagpur"
+  },
+  {
+   "name": "Ahmedabad",
+   "slug": "ahmedabad",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "nearby": [
+    "Surat",
+    "Mumbai",
+    "Jaipur",
+    "Nashik",
+    "New Delhi"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-ahmedabad"
+  },
+  {
+   "name": "Surat",
+   "slug": "surat",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "nearby": [
+    "Ahmedabad",
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Nashik"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-surat"
+  },
+  {
+   "name": "New Delhi",
+   "slug": "new-delhi",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Delhi",
+   "state_slug": "delhi",
+   "nearby": [
+    "Jaipur",
+    "Ahmedabad",
+    "Mumbai",
+    "Kolkata",
+    "Nagpur"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-new-delhi"
+  },
+  {
+   "name": "Jaipur",
+   "slug": "jaipur",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "nearby": [
+    "New Delhi",
+    "Ahmedabad",
+    "Surat",
+    "Mumbai",
+    "Pune"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-jaipur"
+  },
+  {
+   "name": "Chennai",
+   "slug": "chennai",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "nearby": [
+    "Bengaluru",
+    "Hyderabad",
+    "Kochi",
+    "Pune",
+    "Mumbai"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-chennai"
+  },
+  {
+   "name": "Bengaluru",
+   "slug": "bengaluru",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "nearby": [
+    "Chennai",
+    "Hyderabad",
+    "Kochi",
+    "Pune",
+    "Mumbai"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-bengaluru"
+  },
+  {
+   "name": "Hyderabad",
+   "slug": "hyderabad",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "nearby": [
+    "Bengaluru",
+    "Chennai",
+    "Nagpur",
+    "Pune",
+    "Kochi"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-hyderabad"
+  },
+  {
+   "name": "Kochi",
+   "slug": "kochi",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "nearby": [
+    "Bengaluru",
+    "Chennai",
+    "Hyderabad",
+    "Mumbai",
+    "Pune"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-kochi"
+  },
+  {
+   "name": "Kolkata",
+   "slug": "kolkata",
+   "kind": "city",
+   "page": "five-tab city",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "nearby": [
+    "Nagpur",
+    "Hyderabad",
+    "New Delhi",
+    "Chennai",
+    "Mumbai"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-kolkata"
+  },
+  {
+   "name": "Maharashtra",
+   "slug": "maharashtra",
+   "kind": "state",
+   "page": "state",
+   "state": "Maharashtra",
+   "state_slug": "maharashtra",
+   "headline": "Mumbai",
+   "cities_with_a_page": [
+    "Mumbai",
+    "Navi Mumbai",
+    "Thane",
+    "Pune",
+    "Nashik",
+    "Nagpur"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-maharashtra"
+  },
+  {
+   "name": "Gujarat",
+   "slug": "gujarat",
+   "kind": "state",
+   "page": "state",
+   "state": "Gujarat",
+   "state_slug": "gujarat",
+   "headline": "Ahmedabad",
+   "cities_with_a_page": [
+    "Ahmedabad",
+    "Surat"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-gujarat"
+  },
+  {
+   "name": "Delhi",
+   "slug": "delhi",
+   "kind": "state",
+   "page": "state",
+   "state": "Delhi",
+   "state_slug": "delhi",
+   "headline": "New Delhi",
+   "cities_with_a_page": [
+    "New Delhi"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-delhi"
+  },
+  {
+   "name": "Rajasthan",
+   "slug": "rajasthan",
+   "kind": "state",
+   "page": "state",
+   "state": "Rajasthan",
+   "state_slug": "rajasthan",
+   "headline": "Jaipur",
+   "cities_with_a_page": [
+    "Jaipur"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-rajasthan"
+  },
+  {
+   "name": "Tamil Nadu",
+   "slug": "tamil-nadu",
+   "kind": "state",
+   "page": "state",
+   "state": "Tamil Nadu",
+   "state_slug": "tamil-nadu",
+   "headline": "Chennai",
+   "cities_with_a_page": [
+    "Chennai"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-tamil-nadu"
+  },
+  {
+   "name": "Karnataka",
+   "slug": "karnataka",
+   "kind": "state",
+   "page": "state",
+   "state": "Karnataka",
+   "state_slug": "karnataka",
+   "headline": "Bengaluru",
+   "cities_with_a_page": [
+    "Bengaluru"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-karnataka"
+  },
+  {
+   "name": "Telangana",
+   "slug": "telangana",
+   "kind": "state",
+   "page": "state",
+   "state": "Telangana",
+   "state_slug": "telangana",
+   "headline": "Hyderabad",
+   "cities_with_a_page": [
+    "Hyderabad"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-telangana"
+  },
+  {
+   "name": "Kerala",
+   "slug": "kerala",
+   "kind": "state",
+   "page": "state",
+   "state": "Kerala",
+   "state_slug": "kerala",
+   "headline": "Kochi",
+   "cities_with_a_page": [
+    "Kochi"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-kerala"
+  },
+  {
+   "name": "West Bengal",
+   "slug": "west-bengal",
+   "kind": "state",
+   "page": "state",
+   "state": "West Bengal",
+   "state_slug": "west-bengal",
+   "headline": "Kolkata",
+   "cities_with_a_page": [
+    "Kolkata"
+   ],
+   "gold_page": "/gold-rates/gold-rate-today-in-west-bengal"
+  },
+  {
+   "name": "Andaman and Nicobar Islands",
+   "slug": "andaman-and-nicobar-islands",
+   "kind": "state",
+   "page": "state",
+   "state": "Andaman and Nicobar Islands",
+   "state_slug": "andaman-and-nicobar-islands",
+   "headline": "Andaman and Nicobar Islands",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-andaman-and-nicobar-islands"
+  },
+  {
+   "name": "Andhra Pradesh",
+   "slug": "andhra-pradesh",
+   "kind": "state",
+   "page": "state",
+   "state": "Andhra Pradesh",
+   "state_slug": "andhra-pradesh",
+   "headline": "Andhra Pradesh",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-andhra-pradesh"
+  },
+  {
+   "name": "Arunachal Pradesh",
+   "slug": "arunachal-pradesh",
+   "kind": "state",
+   "page": "state",
+   "state": "Arunachal Pradesh",
+   "state_slug": "arunachal-pradesh",
+   "headline": "Arunachal Pradesh",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-arunachal-pradesh"
+  },
+  {
+   "name": "Assam",
+   "slug": "assam",
+   "kind": "state",
+   "page": "state",
+   "state": "Assam",
+   "state_slug": "assam",
+   "headline": "Assam",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-assam"
+  },
+  {
+   "name": "Bihar",
+   "slug": "bihar",
+   "kind": "state",
+   "page": "state",
+   "state": "Bihar",
+   "state_slug": "bihar",
+   "headline": "Bihar",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-bihar"
+  },
+  {
+   "name": "Chhattisgarh",
+   "slug": "chhattisgarh",
+   "kind": "state",
+   "page": "state",
+   "state": "Chhattisgarh",
+   "state_slug": "chhattisgarh",
+   "headline": "Chhattisgarh",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-chhattisgarh"
+  },
+  {
+   "name": "Dadra and Nagar Haveli and Daman and Diu",
+   "slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+   "kind": "state",
+   "page": "state",
+   "state": "Dadra and Nagar Haveli and Daman and Diu",
+   "state_slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+   "headline": "Dadra and Nagar Haveli and Daman and Diu",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-dadra-and-nagar-haveli-and-daman-and-diu"
+  },
+  {
+   "name": "Goa",
+   "slug": "goa",
+   "kind": "state",
+   "page": "state",
+   "state": "Goa",
+   "state_slug": "goa",
+   "headline": "Goa",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-goa"
+  },
+  {
+   "name": "Haryana",
+   "slug": "haryana",
+   "kind": "state",
+   "page": "state",
+   "state": "Haryana",
+   "state_slug": "haryana",
+   "headline": "Haryana",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-haryana"
+  },
+  {
+   "name": "Himachal Pradesh",
+   "slug": "himachal-pradesh",
+   "kind": "state",
+   "page": "state",
+   "state": "Himachal Pradesh",
+   "state_slug": "himachal-pradesh",
+   "headline": "Himachal Pradesh",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-himachal-pradesh"
+  },
+  {
+   "name": "Jammu and Kashmir",
+   "slug": "jammu-and-kashmir",
+   "kind": "state",
+   "page": "state",
+   "state": "Jammu and Kashmir",
+   "state_slug": "jammu-and-kashmir",
+   "headline": "Jammu and Kashmir",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-jammu-and-kashmir"
+  },
+  {
+   "name": "Jharkhand",
+   "slug": "jharkhand",
+   "kind": "state",
+   "page": "state",
+   "state": "Jharkhand",
+   "state_slug": "jharkhand",
+   "headline": "Jharkhand",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-jharkhand"
+  },
+  {
+   "name": "Ladakh",
+   "slug": "ladakh",
+   "kind": "state",
+   "page": "state",
+   "state": "Ladakh",
+   "state_slug": "ladakh",
+   "headline": "Ladakh",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-ladakh"
+  },
+  {
+   "name": "Lakshadweep",
+   "slug": "lakshadweep",
+   "kind": "state",
+   "page": "state",
+   "state": "Lakshadweep",
+   "state_slug": "lakshadweep",
+   "headline": "Lakshadweep",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-lakshadweep"
+  },
+  {
+   "name": "Madhya Pradesh",
+   "slug": "madhya-pradesh",
+   "kind": "state",
+   "page": "state",
+   "state": "Madhya Pradesh",
+   "state_slug": "madhya-pradesh",
+   "headline": "Madhya Pradesh",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-madhya-pradesh"
+  },
+  {
+   "name": "Manipur",
+   "slug": "manipur",
+   "kind": "state",
+   "page": "state",
+   "state": "Manipur",
+   "state_slug": "manipur",
+   "headline": "Manipur",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-manipur"
+  },
+  {
+   "name": "Meghalaya",
+   "slug": "meghalaya",
+   "kind": "state",
+   "page": "state",
+   "state": "Meghalaya",
+   "state_slug": "meghalaya",
+   "headline": "Meghalaya",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-meghalaya"
+  },
+  {
+   "name": "Mizoram",
+   "slug": "mizoram",
+   "kind": "state",
+   "page": "state",
+   "state": "Mizoram",
+   "state_slug": "mizoram",
+   "headline": "Mizoram",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-mizoram"
+  },
+  {
+   "name": "Nagaland",
+   "slug": "nagaland",
+   "kind": "state",
+   "page": "state",
+   "state": "Nagaland",
+   "state_slug": "nagaland",
+   "headline": "Nagaland",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-nagaland"
+  },
+  {
+   "name": "Odisha",
+   "slug": "odisha",
+   "kind": "state",
+   "page": "state",
+   "state": "Odisha",
+   "state_slug": "odisha",
+   "headline": "Odisha",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-odisha"
+  },
+  {
+   "name": "Puducherry",
+   "slug": "puducherry",
+   "kind": "state",
+   "page": "state",
+   "state": "Puducherry",
+   "state_slug": "puducherry",
+   "headline": "Puducherry",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-puducherry"
+  },
+  {
+   "name": "Punjab",
+   "slug": "punjab",
+   "kind": "state",
+   "page": "state",
+   "state": "Punjab",
+   "state_slug": "punjab",
+   "headline": "Punjab",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-punjab"
+  },
+  {
+   "name": "Sikkim",
+   "slug": "sikkim",
+   "kind": "state",
+   "page": "state",
+   "state": "Sikkim",
+   "state_slug": "sikkim",
+   "headline": "Sikkim",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-sikkim"
+  },
+  {
+   "name": "Tripura",
+   "slug": "tripura",
+   "kind": "state",
+   "page": "state",
+   "state": "Tripura",
+   "state_slug": "tripura",
+   "headline": "Tripura",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-tripura"
+  },
+  {
+   "name": "Uttar Pradesh",
+   "slug": "uttar-pradesh",
+   "kind": "state",
+   "page": "state",
+   "state": "Uttar Pradesh",
+   "state_slug": "uttar-pradesh",
+   "headline": "Uttar Pradesh",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-uttar-pradesh"
+  },
+  {
+   "name": "Uttarakhand",
+   "slug": "uttarakhand",
+   "kind": "state",
+   "page": "state",
+   "state": "Uttarakhand",
+   "state_slug": "uttarakhand",
+   "headline": "Uttarakhand",
+   "cities_with_a_page": [],
+   "gold_page": "/gold-rates/gold-rate-today-in-uttarakhand"
+  },
+  {
+   "name": "India",
+   "slug": "",
+   "kind": "hub",
+   "page": "India",
+   "gold_page": "/gold-rates"
+  }
+ ]
+}

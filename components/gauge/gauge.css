@@ -1,0 +1,23 @@
+/* gauge v1.2.0 (needle swings in with a small overshoot; neutral is grey). Spec: gauge.md. The verdict meter: three zones (bearish, neutral, bullish) on a half dial, the current zone lit, a needle, the verdict word under it. */
+@layer ds{
+.ds-gauge{display:grid;justify-items:center;gap:var(--space-2);margin:0}
+.ds-gauge>svg{width:min(100%,240px);height:auto;overflow:visible}
+.ds-gauge-arc{fill:none;stroke-width:14;stroke-linecap:round;opacity:.3;transition:opacity var(--duration-normal)}
+.ds-gauge-arc.is-on{opacity:1}
+.ds-gauge-arc--bear{stroke:var(--change-down)}.ds-gauge-arc--neu{stroke:var(--chart-bar-selected)}.ds-gauge-arc--bull{stroke:var(--change-up)}
+.ds-gauge-label{font:var(--fw-m) 12px var(--font-sans);fill:var(--text-secondary)}
+.ds-gauge-needle{transform-origin:120px 112px;transform:rotate(var(--a,0deg));transition:transform var(--duration-data) var(--ease-enter)}
+.ds-gauge-needle>line{stroke:var(--text-primary);stroke-width:3;stroke-linecap:round}
+.ds-gauge-hub{fill:var(--text-primary)}
+.ds-gauge-verdict{font:var(--fw-sb) var(--fs-lg)/var(--lh-lg) var(--font-sans);letter-spacing:var(--ls-h)}
+.ds-gauge-verdict--bear{color:var(--change-down)}.ds-gauge-verdict--bull{color:var(--change-up)}.ds-gauge-verdict--neu{color:var(--text-primary)}
+@keyframes ds-needle{0%{transform:rotate(-90deg)}65%{transform:rotate(calc(var(--a,0deg) + 6deg))}100%{transform:rotate(var(--a,0deg))}}
+.ds-js [data-reveal]:not(.is-in) .ds-gauge-needle{transform:rotate(-90deg)}   /* the needle swings in from the far left, overshoots a little and settles on its reading (as on the old pages) */
+.ds-js [data-reveal]:not(.is-in) .ds-gauge-arc{opacity:.15}
+@media (prefers-reduced-motion:no-preference){.ds-js [data-reveal].is-in .ds-gauge-needle{animation:ds-needle 1s var(--ease-enter) both}}
+/* the card that holds a gauge with its counts: stacked on phone, side by side on web */
+.ds-gauge-card{display:grid;gap:var(--space-4);justify-items:stretch}
+.ds-gauge-card>div>.ds-prose{margin:var(--space-3) 0 0}
+.ds-gauge-card+.ds-meters{margin-top:var(--space-4)}
+@media (min-width:641px){.ds-gauge-card{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-10);padding-block:var(--space-3)}.ds-gauge-card .ds-gauge>svg{width:200px}.ds-gauge-card>div{display:grid;align-content:center;gap:var(--space-3)}.ds-gauge-card>div>.ds-prose{margin:0}}   /* web: a compact card, the bar and sentence centred beside the dial */
+}

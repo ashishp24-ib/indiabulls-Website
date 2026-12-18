@@ -1,0 +1,7 @@
+/* sparkline v1.0.0. Spec: sparkline.md. A tiny trend line: no axes, no labels. Up or down colour = the period's change, and the change is written next to it. */
+@layer ds{
+.ds-sparkline{display:inline-block;flex:none;width:var(--space-16);height:var(--space-6);overflow:visible;vertical-align:middle;fill:none;stroke:var(--text-muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ds-sparkline polyline{vector-effect:non-scaling-stroke}
+.ds-sparkline--up{stroke:var(--change-up)}
+.ds-sparkline--down{stroke:var(--change-down)}
+}

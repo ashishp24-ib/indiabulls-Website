@@ -1,0 +1,5 @@
+/* toast v1.0.0. Spec: toast.md. A short message that confirms an action ("Link copied") and goes away by itself. One at a time, bottom centre. Made by DS.toast("text"); needs script. */
+@layer ds{
+.ds-toast{position:fixed;left:50%;bottom:calc(var(--space-6) + var(--bar-h,0px));z-index:var(--z-toast);max-width:calc(100vw - 32px);padding:var(--space-3) var(--space-4);border-radius:var(--rad-ctl);background:var(--bg-inverse);color:var(--text-inverse);box-shadow:var(--shadow-md);font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans);text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,var(--space-2));transition:opacity var(--duration-normal),transform var(--duration-normal) var(--ease-enter),visibility var(--duration-normal)}
+.ds-toast.is-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+}

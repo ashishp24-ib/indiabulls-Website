@@ -1,0 +1,32 @@
+/* cta v1.5.2 (header: the icon sits level with the first line of the title, not centred on a tall title and sub line; title wraps in balanced lines and the sub line never ends on one word). v1.5.1 (soft fills use --bg-tint, so they stay visible in dark: the band). v1.5.0 (--band: the closing call to action of a full-width page, a soft neutral panel with a section-size title). v1.4.0 (tinted icon tile, muted sub line, brand text link). v1.2.0 (--inline). v1.1.0 (the previous version's card: border, icon header, ruled checklist, arrow link). Spec: cta.md. The "open an account" card: a title, one sentence, three short facts, one button, one link and the legal line. On web it can stay in view beside the page (--sticky). */
+@layer ds{
+.ds-cta{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-5);border:1px solid var(--border-default);border-radius:var(--rad-card);background:var(--bg-surface)}
+.ds-cta>header{display:flex;gap:var(--space-4);align-items:flex-start}
+.ds-cta-icon{flex:none;display:grid;place-items:center;width:var(--space-12);height:var(--space-12);border-radius:var(--rad-tile);background:var(--bg-brand-subtle)}   /* the icon in a tinted tile */
+.ds-cta-icon>i{width:var(--icon-lg);height:var(--icon-lg);color:var(--text-brand)}
+.ds-cta>header>div{display:grid;gap:var(--space-1)}
+.ds-cta h3{margin:0;text-wrap:balance;font:var(--fw-sb) var(--fs-md)/var(--lh-md) var(--font-sans);color:var(--text-primary)}
+.ds-cta header p{margin:0;text-wrap:pretty;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--text-muted)}
+.ds-cta>ul{display:grid;gap:var(--space-3);margin:0 calc(-1 * var(--space-5));padding:var(--space-1) var(--space-5) var(--space-5);border-bottom:1px solid var(--border-default);list-style:none;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-primary)}
+.ds-cta>ul>li{display:flex;gap:var(--space-2);align-items:flex-start}
+.ds-cta>ul>li::before{content:"";flex:none;width:var(--icon-sm);height:var(--icon-sm);margin-top:var(--space-0-5);background:var(--text-success);-webkit-mask:var(--ic-check) center/contain no-repeat;mask:var(--ic-check) center/contain no-repeat}
+.ds-cta>a:not(.ds-button){display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);color:var(--text-brand);font-size:var(--fs-sm);font-weight:var(--fw-m);gap:var(--space-1);text-decoration:none}
+.ds-cta>a:not(.ds-button)::after{content:"";width:var(--icon-md);height:var(--icon-md);background:currentColor;-webkit-mask:var(--ic-arrow-forward) center/contain no-repeat;mask:var(--ic-arrow-forward) center/contain no-repeat}
+.ds-cta>small{text-align:center;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--text-muted)}
+.ds-cta>a:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset);border-radius:var(--radius-xs)}
+@media (min-width:1025px){.ds-cta--sticky{position:sticky;top:var(--space-20)}}
+@media (hover:hover){.ds-cta>a:not(.ds-button):hover{color:var(--text-brand)}}
+/* inline: a one-line offer inside the page (how to buy): copy on the left, button on the right on web; stacked on phone */
+.ds-cta--inline{gap:var(--space-4)}
+.ds-cta--inline>div{display:grid;gap:var(--space-1)}
+.ds-cta--inline>div>p{margin:0;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-secondary)}
+@media (min-width:641px){.ds-cta--inline{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--space-6)}.ds-cta--inline>.ds-button{flex:none}}
+.ds-cta--no-rail{margin-top:var(--sp)}
+@media (min-width:1025px){.ds-cta--no-rail{display:none}}   /* phone and tablet: the side card is hidden, so the page carries this one at the end of its content */
+.ds-card>.ds-cta--inline:last-child{margin:var(--pad) calc(-1 * var(--pad)) calc(-1 * var(--pad));border:0;border-top:1px solid var(--border-default);border-radius:0 0 var(--rad-card) var(--rad-card);background:var(--bg-brand-subtle)}   /* the offer as the foot of the card it belongs to (how to buy: steps, then the brokerage) */
+/* band: the last block of a full-width page (no side card there) */
+.ds-cta--band{margin-top:var(--sp);padding:var(--space-8) var(--space-5);background:var(--bg-tint)}
+.ds-cta--band h2{margin:0;color:var(--text-primary);font:var(--fw-sb) var(--fs-lg)/var(--lh-lg) var(--font-sans);letter-spacing:var(--ls-h)}
+.ds-cta--band>div>p{font-size:var(--fs-md);line-height:var(--lh-md)}
+@media (min-width:641px){.ds-cta--band{padding:var(--space-10)}}
+}

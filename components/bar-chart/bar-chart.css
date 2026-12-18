@@ -1,0 +1,49 @@
+/* bar-chart v2.5.0 (--axis: the width of the right-hand axis, 40px unless a page sets it for long values). v2.4.0 (the profit column is ds-bar-chart-pro: no bare class names). v2.3.0 (columns grow up 55ms apart; Annual / Quarterly replays the growth; taller plot and wider bars on web; key values use --fs-data). v2.0.0. Spec: bar-chart.md. The financials chart of the previous version: a caption and Annual / Quarterly chips, two toggle keys (revenue, profit) that show the selected period's value and growth,
+   a net margin readout, and paired bars on a zero baseline with a right-hand axis (dashed gridlines at four round values). Each column is a button; the selected one is lit, the rest are dimmed.
+   Heights come from --r (revenue) and --p (profit): the share of the axis top (0 to 1). Values must be 0 or more. The shared script redraws the same structure when the period or a key changes. */
+@layer ds{
+.ds-bar-chart{--plot:116px;display:grid;gap:var(--space-4);min-width:0}
+.ds-bar-chart-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
+.ds-bar-chart-cap{margin:0;font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted)}
+html:not(.ds-js) .ds-bar-chart-top .ds-chips{display:none}   /* Annual / Quarterly needs the script; without it the annual chart prints as is */
+.ds-bar-chart-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);padding-bottom:var(--space-4);border-bottom:1px solid var(--border-default)}
+.ds-bar-chart-key{display:grid;align-content:start;gap:var(--space-1);min-width:0;min-height:var(--space-11);padding:0;border:0;background:none;color:var(--text-primary);text-align:left;font:inherit;cursor:pointer}
+.ds-bar-chart-key>span{display:flex;align-items:center;gap:var(--space-2);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-secondary)}
+.ds-bar-chart-key>span::before{content:"";width:var(--space-2);height:var(--space-2);border-radius:var(--space-0-5);background:var(--bar)}
+.ds-bar-chart-key[aria-pressed="false"]>span::before{background:none;box-shadow:inset 0 0 0 1px var(--bar)}   /* a hollow swatch: this series is off */
+.ds-bar-chart-key[aria-pressed="false"]{opacity:.6}
+.ds-bar-chart-key>div{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-1) var(--space-2)}
+.ds-bar-chart-key b{font-size:var(--fs-data);line-height:var(--lh-data);font-weight:var(--fw-data);font-variant-numeric:tabular-nums}
+.ds-bar-chart-key:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset);border-radius:var(--rad-tile)}
+.ds-bar-chart-key--rev{--bar:var(--chart-1)}.ds-bar-chart-key--pro{--bar:var(--chart-up)}
+.ds-bar-chart-keys>*+*{padding-left:var(--space-3);border-left:1px solid var(--border-default)}   /* Revenue | Profit | Net margin on one row, split by hairlines */
+.ds-bar-chart-margin{display:grid;align-content:start;gap:var(--space-1);margin:0;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-secondary)}
+.ds-bar-chart-margin b{font-size:var(--fs-data);line-height:var(--lh-data);font-weight:var(--fw-data);font-variant-numeric:tabular-nums;color:var(--text-primary)}
+.ds-bar-chart-plot{position:relative;height:calc(var(--plot) + var(--space-6));margin:var(--space-2) 0 0}
+.ds-bar-chart-grid{position:absolute;inset:0 0 var(--space-6) 0;pointer-events:none}
+.ds-bar-chart-grid>span{position:absolute;left:0;right:0;bottom:calc(var(--i) * 25%);transform:translateY(50%);display:grid;grid-template-columns:minmax(0,1fr) var(--axis,var(--space-10));align-items:center;text-align:right;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.ds-bar-chart-grid>span::before{content:"";margin-right:var(--space-2);border-top:1px dashed var(--border-default)}   /* the line runs left from the value */
+.ds-bar-chart-grid>span:first-child::before{border-top-style:solid}
+.ds-bar-chart-cols{position:absolute;inset:0 var(--axis,var(--space-10)) 0 0;display:flex;gap:var(--space-2)}
+.ds-bar-chart-cols>button{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:flex-end;justify-content:center;gap:var(--space-0-5);padding:0 0 var(--space-6);border:0;border-radius:var(--rad-tile);background:none;color:var(--text-muted);font:var(--fw-m) var(--fs-xs)/var(--lh-xs) var(--font-sans);cursor:pointer}
+.ds-bar-chart-cols>button>span{position:absolute;left:0;right:0;bottom:0;height:var(--space-6);display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.ds-bar-chart-cols>button>i{display:block;width:min(var(--space-6),36%);height:max(var(--space-0-5),calc(var(--r) * var(--plot)));border-radius:var(--radius-sm) var(--radius-sm) 0 0;background:var(--chart-1);opacity:.45;transition:height var(--duration-data) var(--ease-enter),opacity var(--duration-fast)}
+.ds-bar-chart-cols>button>i.ds-bar-chart-pro{height:max(var(--space-0-5),calc(var(--p) * var(--plot)));background:var(--chart-up)}
+.ds-bar-chart-cols>button[aria-pressed="true"]{background:color-mix(in srgb,var(--chart-1) 10%,transparent);color:var(--text-primary)}   /* the selected year in a light tint of the revenue colour, as on the previous version */
+.ds-bar-chart-cols>button[aria-pressed="true"]>span{font-weight:var(--fw-sb)}
+.ds-bar-chart-cols>button[aria-pressed="true"]>i{opacity:1}
+.ds-bar-chart-cols>button:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.ds-bar-chart.is-no-rev .ds-bar-chart-cols>button>i:not(.ds-bar-chart-pro),.ds-bar-chart.is-no-pro .ds-bar-chart-cols>button>i.ds-bar-chart-pro{display:none}
+.ds-bar-chart.is-no-rev .ds-bar-chart-cols>button>i,.ds-bar-chart.is-no-pro .ds-bar-chart-cols>button>i{width:min(var(--space-8),50%)}
+.ds-bar-chart-cols>button>i{transform-origin:50% 100%}
+.ds-js [data-reveal]:not(.is-in) .ds-bar-chart-cols>button>i{transform:scaleY(0)}   /* bars grow up on reveal, 55ms apart (as on the old pages) */
+@media (prefers-reduced-motion:no-preference){.ds-js [data-reveal].is-in .ds-bar-chart-cols>button>i{animation:ds-grow-y var(--duration-reveal) var(--ease-enter) both}
+.ds-js [data-reveal].is-in .ds-bar-chart-cols>button:nth-child(2)>i{animation-delay:55ms}.ds-js [data-reveal].is-in .ds-bar-chart-cols>button:nth-child(3)>i{animation-delay:110ms}.ds-js [data-reveal].is-in .ds-bar-chart-cols>button:nth-child(4)>i{animation-delay:165ms}.ds-js [data-reveal].is-in .ds-bar-chart-cols>button:nth-child(5)>i{animation-delay:220ms}.ds-js [data-reveal].is-in .ds-bar-chart-cols>button:nth-child(6)>i{animation-delay:275ms}.ds-js [data-reveal].is-in .ds-bar-chart-cols>button:nth-child(7)>i{animation-delay:330ms}.ds-js [data-reveal].is-in .ds-bar-chart-cols>button:nth-child(8)>i{animation-delay:385ms}}
+@media (hover:hover){.ds-bar-chart-cols>button[aria-pressed="false"]:hover>i{opacity:.75}}
+@media (min-width:641px){.ds-bar-chart{--plot:132px}.ds-bar-chart-keys{gap:var(--space-4)}.ds-bar-chart-keys>*+*{padding-left:var(--space-4)}.ds-bar-chart-cols{gap:var(--space-4)}.ds-bar-chart-cols>button>i{width:min(var(--space-8),30%)}}   /* web: more room, so the bars are wider and the plot taller */
+.ds-bar-chart-cap b{font-weight:var(--fw-sb);color:var(--text-primary)}   /* the selected year leads the caption */
+.ds-bar-chart-margin>span:last-child{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-1) var(--space-2)}   /* value and its change, laid out like the Revenue and Profit keys */
+.ds-bar-chart-margin>span:last-child>b{display:block}
+.ds-bar-chart-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-4);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-muted)}
+.ds-bar-chart-foot>span{color:var(--text-secondary)}   /* the 3-year CAGR under the chart, in the card */
+}

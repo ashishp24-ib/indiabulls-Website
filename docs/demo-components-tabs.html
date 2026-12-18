@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tabs demo</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js")</script></head>
+<body class="ds-page dd"><div class="dd-pad" data-reveal><h3>Page sections (links; the current one is marked)</h3>
+<nav class="ds-tabs" aria-label="Sections of this page">
+  <a href="#overview" aria-current="page">Overview</a><a href="#financials">Financials</a><a href="#shareholding">Shareholding</a><a href="#news">News</a><a href="#faq">FAQs</a>
+</nav>
+<h3>Panels (buttons; arrow keys move between tabs)</h3>
+<div>
+  <div class="ds-tabs" role="tablist" aria-label="Financial statement">
+    <button role="tab" id="tab-pl" aria-selected="true" aria-controls="panel-pl" data-value="pl">Profit &amp; loss</button>
+    <button role="tab" id="tab-bs" aria-selected="false" aria-controls="panel-bs" tabindex="-1" data-value="bs">Balance sheet</button>
+    <button role="tab" id="tab-cf" aria-selected="false" aria-controls="panel-cf" tabindex="-1" data-value="cf">Cash flow</button>
+  </div>
+  <div role="tabpanel" id="panel-pl" aria-labelledby="tab-pl" tabindex="0"><p class="ds-asof">Consolidated · FY25 revenue ₹9,64,693 Cr · Source: exchange filings</p></div>
+  <div role="tabpanel" id="panel-bs" aria-labelledby="tab-bs" tabindex="0" hidden><p class="ds-asof">Balance sheet as at 31 Mar 2025 · Source: exchange filings</p></div>
+  <div role="tabpanel" id="panel-cf" aria-labelledby="tab-cf" tabindex="0" hidden><p class="ds-asof">Cash flow for FY25 · Source: exchange filings</p></div>
+</div>
+<h3>Many tabs (scrolls sideways; no wrapping)</h3>
+<nav class="ds-tabs" aria-label="Many sections"><a href="#a" aria-current="page">Overview</a><a href="#b">Price chart</a><a href="#c">Financials</a><a href="#d">Shareholding</a><a href="#e">Peers</a><a href="#f">Events</a><a href="#g">News</a><a href="#h">How to buy</a><a href="#i">FAQs</a></nav>
+</div>
+<script src="../dist/design-system.js"></script>
+<script>(function(){var ID="components-tabs",MIN=0;function post(){parent.postMessage({ds:"h",id:ID,h:Math.max(document.documentElement.scrollHeight,MIN)},"*")}
+addEventListener("load",function(){post();setTimeout(post,400)});if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+addEventListener("message",function(e){if(e.data&&e.data.ds==="theme")document.documentElement.setAttribute("data-theme",e.data.theme)});
+document.addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()})})()</script>
+<script>if(location.search.indexOf("measure")>-1)addEventListener("load",function(){var s=document.createElement("script");s.src="../tools/measure.js";document.body.appendChild(s)})</script></body></html>

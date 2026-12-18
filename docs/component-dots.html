@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dots · Indiabulls design system</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js");try{var t=localStorage.getItem("dg-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+var q=new URLSearchParams(location.search);if(q.get("theme"))document.documentElement.setAttribute("data-theme",q.get("theme"));if(q.get("audit"))addEventListener("DOMContentLoaded",function(){var x=document.createElement("script");x.src="../tools/audit.js";document.body.appendChild(x)})</script></head>
+<body class="ds-page"><a class="ds-skip" href="#main">Skip to content</a>
+<header class="dg-top"><a class="dg-brand" href="index.html">Indiabulls design system</a>
+<button class="ds-icon-button" data-ds-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><i class="ds-icon ds-icon--dark-mode" aria-hidden="true"></i><i class="ds-icon ds-icon--light-mode" aria-hidden="true"></i></button></header>
+<div class="dg-shell">
+<details class="dg-side" open><summary>Menu</summary><div class="ds-search" role="search"><i class="ds-icon ds-icon--search" aria-hidden="true"></i><input type="search" id="dg-filter" placeholder="Find a component" aria-label="Find a component" autocomplete="off"><button type="button" class="ds-icon-button" aria-label="Clear"><i class="ds-icon ds-icon--close" aria-hidden="true"></i></button></div><nav class="dg-nav" aria-label="Documentation">
+<p class="dg-navh">Start</p>
+<a href="index.html">Overview</a>
+<a href="direction.html">Direction</a>
+<a href="process.html">Process and gates</a>
+<a href="changelog.html">Changelog</a>
+<a href="parity.html">Old page check</a>
+<a href="gold-pages.html">Gold pages</a>
+<p class="dg-navh">Foundations</p>
+<a href="foundations.html#colour">Colour</a>
+<a href="foundations.html#type">Typography</a>
+<a href="foundations.html#space">Spacing</a>
+<a href="foundations.html#shape">Shape and elevation</a>
+<a href="foundations.html#motion">Motion</a>
+<a href="foundations.html#layout">Layout and layers</a>
+<a href="foundations.html#icons">Icons</a>
+<p class="dg-navh">Components</p><a href="component-accordion.html">accordion</a><a href="component-asof.html">asof</a><a href="component-avatar.html">avatar</a><a href="component-bar.html">bar</a><a href="component-bar-chart.html">bar-chart</a><a href="component-breadcrumbs.html">breadcrumbs</a><a href="component-button.html">button</a><a href="component-calc.html">calc</a><a href="component-calculator.html">calculator</a><a href="component-card.html">card</a><a href="component-change.html">change</a><a href="component-chips.html">chips</a><a href="component-clamp.html">clamp</a><a href="component-column-chart.html">column-chart</a><a href="component-contract.html">contract</a><a href="component-cta.html">cta</a><a href="component-donut.html">donut</a><a href="component-dots.html" aria-current="page">dots</a><a href="component-event.html">event</a><a href="component-features.html">features</a><a href="component-field.html">field</a><a href="component-gauge.html">gauge</a><a href="component-globe.html">globe</a><a href="component-icon-button.html">icon-button</a><a href="component-illustration.html">illustration</a><a href="component-info.html">info</a><a href="component-layout.html">layout</a><a href="component-legend.html">legend</a><a href="component-link.html">link</a><a href="component-meter.html">meter</a><a href="component-news.html">news</a><a href="component-option-chain.html">option-chain</a><a href="component-price-chart.html">price-chart</a><a href="component-prose.html">prose</a><a href="component-range.html">range</a><a href="component-scale.html">scale</a><a href="component-search.html">search</a><a href="component-sparkline.html">sparkline</a><a href="component-stat.html">stat</a><a href="component-steps.html">steps</a><a href="component-table.html">table</a><a href="component-tabs.html">tabs</a><a href="component-tick.html">tick</a><a href="component-to-top.html">to-top</a><a href="component-toast.html">toast</a>
+<p class="dg-navh">Patterns</p><a href="pattern-bottom-bar.html">bottom-bar</a><a href="pattern-footer.html">footer</a><a href="pattern-header.html">header</a><a href="pattern-hero.html">hero</a><a href="pattern-price-block.html">price-block</a><a href="pattern-section-bar.html">section-bar</a>
+</nav></details>
+<main id="main" class="dg-main"><p class="dg-crumb">Components</p>
+<h1>dots</h1>
+<p class="dg-meta"><span class="dg-badge">beta</span><span>v1.2.0</span><span>since 0.26.0</span></p>
+<p class="dg-lead">A quiet field of small dots behind a block of content, such as the top of the Pricing and Open Demat Account pages. With a mouse, the dots near the pointer swell and move aside, then settle when it stops. It is decoration only: nothing is said or done through it.</p>
+<h2 id="preview">Live preview</h2>
+<div class="dg-tool"><div class="ds-chips" role="group" aria-label="Preview width" data-dg-size><button type="button" aria-pressed="false" data-w="360">Phone 360</button><button type="button" aria-pressed="false" data-w="768">Tablet 768</button><button type="button" aria-pressed="true" data-w="1280">Web 1280</button></div>
+<small>The preview is a real page at that width, so the layout changes as it would for a visitor. The theme button above switches it too.</small></div>
+<div class="dg-stage"><div class="dg-frame"><iframe title="dots preview" src="demo-components-dots.html" data-id="components-dots" height="320"></iframe></div></div>
+<details class="dg-code"><summary>Markup of this demo</summary><pre><code>&lt;h3&gt;Dots behind a block (move the mouse over it; on a touch screen or with reduced motion the dots stay still)&lt;/h3&gt;
+&lt;div class=&quot;ds-card ds-dots-host&quot;&gt;&lt;canvas class=&quot;ds-dots&quot; data-ds-dots aria-hidden=&quot;true&quot;&gt;&lt;/canvas&gt;
+  &lt;h4&gt;Transparent pricing, no hidden charges&lt;/h4&gt;
+  &lt;p class=&quot;ds-prose&quot;&gt;The dots are decoration only. They sit behind the content, fade out at the edges and never take a click.&lt;/p&gt;
+  &lt;p class=&quot;ds-prose&quot;&gt;With a mouse, the dots under the pointer swell and move aside, then settle when it stops. When nothing moves, nothing is drawn.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;h3&gt;Under the header (the first block of a page: the dots reach up behind the breadcrumb)&lt;/h3&gt;
+&lt;div class=&quot;ds-layout ds-layout--full&quot;&gt;&lt;main&gt;
+  &lt;nav aria-label=&quot;Breadcrumb&quot;&gt;&lt;ol class=&quot;ds-crumbs&quot;&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;span aria-current=&quot;page&quot;&gt;Pricing&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;/nav&gt;
+  &lt;div class=&quot;ds-dots-host ds-dots-host--page&quot;&gt;&lt;canvas class=&quot;ds-dots&quot; data-ds-dots aria-hidden=&quot;true&quot;&gt;&lt;/canvas&gt;
+    &lt;h4&gt;Transparent pricing, no hidden charges&lt;/h4&gt;
+    &lt;p class=&quot;ds-prose&quot;&gt;The field starts at the lower edge of the header and the breadcrumb stays readable in front of it.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/main&gt;&lt;/div&gt;</code></pre></details>
+<h2 id="anatomy">Anatomy</h2>
+<p><code>.ds-dots-host</code> (the block, its own stacking context) &gt; <code>canvas.ds-dots[data-ds-dots][aria-hidden=&quot;true&quot;]</code> as the first child, then the content.</p>
+<h2 id="variants">Variants</h2>
+<div class="dg-tw"><table><thead><tr><th scope="col">Class</th><th scope="col">Use</th></tr></thead><tbody><tr><td><code>ds-dots-host--page</code></td><td>On the host of a page&#x27;s first block, which follows the breadcrumb row: the dots start at the header&#x27;s lower edge, behind the breadcrumb (which is lifted in front of them), so no bare strip is left between the header and the dots. Added in 1.1.0</td></tr></tbody></table></div>
+<h2 id="states">States</h2>
+<p>Still (the CSS pattern) and drawn (<code>is-on</code>, set by the script, which then draws the dots itself). The drawn field redraws only while the pointer moves over the block or the lens is settling; at rest it draws nothing and costs no processor time.</p>
+<h2 id="spec">Spec</h2>
+<p>Cell 12px, a dot 1px across its radius, sizes varied by up to 40% from a fixed pseudo-random value (so the field looks organic and never shimmers). Colour <code>--text-muted</code> at 50% opacity (80% in dark, where muted dots on a near-black page read fainter). The field is strongest at the top centre of its block, under the header, and fades down and out to the sides to nothing (a radial mask centred on the top edge, 60% as wide and as tall as the block). The lens: 160px radius, dots up to 2.4 times larger at the pointer, pushed up to 6px away from it, the pointer position eased (18% a frame). Resolution at most 2 times the screen&#x27;s. The canvas fills the host (with <code>--page</code>, it reaches up 68px: the breadcrumb row&#x27;s 24px of air and 44px of height) and sits behind it (<code>z-index</code> one below <code>--z-base</code>), with <code>pointer-events:none</code>.</p>
+<h2 id="themes-responsive">Themes / Responsive</h2>
+<p>One colour token, so light and dark follow it; the script re-reads the colour when the theme changes. The script runs only with a fine pointer (a mouse) and without reduced motion; elsewhere the still pattern stays. It sizes itself again when the host changes size.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p><code>aria-hidden=&quot;true&quot;</code>; not focusable; no pointer events. It carries no information. Reduced motion: no script, the still pattern only. Keep text on it readable: 50% muted dots on the page background stay clear of the text colours, and the edges fade.</p>
+<h2 id="content">Content</h2>
+<p>None. Do not put text, figures or links in the canvas.</p>
+<h2 id="script-hooks">Script hooks</h2>
+<ul><li><code>data-ds-dots</code> on a <code>canvas.ds-dots</code>: draws the dots with the pointer lens. The script listens on the document for a mouse moving over the host, pauses while the host is off screen or the tab is hidden, and adds <code>is-on</code> to the canvas when it takes over.</li></ul>
+<h2 id="do-don-t">Do / don&#x27;t</h2>
+<ul><li>Do: put it behind a hero or a band, one per screen. Don&#x27;t: put it behind a table, a form field&#x27;s text or small print, or use it to carry a message. Don&#x27;t: make it brighter or larger to look busier; it is there to be felt, not read.</li></ul>
+<h2 id="performance">Performance</h2>
+<p>Under 2 KB of script and a few hundred bytes of CSS, no request and no image. About 5,000 dots behind a 1,280 by 600px block; a frame is drawn only while the pointer moves. Check the page&#x27;s Lighthouse score with and without it.</p>
+<h2 id="code">Code</h2>
+<p><code>&lt;div class=&quot;ds-dots-host&quot;&gt;&lt;canvas class=&quot;ds-dots&quot; data-ds-dots aria-hidden=&quot;true&quot;&gt;&lt;/canvas&gt;…&lt;/div&gt;</code></p>
+<h2 id="in-code">In the code</h2><p>Classes (3): <code>ds-dots</code> <code>ds-dots-host</code> <code>ds-dots-host--page</code></p><p>Used on the pages (2 of 80): <a href="../pages/open-demat-account/index.html">open-demat-account</a>, <a href="../pages/pricing/index.html">pricing</a></p>
+<p class="dg-src">Source: <code>components/dots/dots.css</code>, <code>.html</code>, <code>.md</code>. This page is generated; edit those files, not this one.</p></main></div>
+<script src="../dist/design-system.js"></script><script src="docs.js"></script></body></html>

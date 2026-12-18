@@ -1,0 +1,17 @@
+/* bar v1.1.1 (--series-4 removed: unused). v1.1.0 (grows in from the left, legend rows 0.3s apart). Spec: bar.md. The one horizontal bar: 4px (--bh), fill width set by --v (0% to 100%). Decorative: the value is always also written as text. */
+@layer ds{
+.ds-bar{--v:0%;height:var(--bh);border-radius:var(--rad-pill);background:var(--bg-surface-elevated);overflow:hidden}
+.ds-bar>i{display:block;width:var(--v);height:100%;background:var(--bar-fill,var(--bg-brand-default));transition:width var(--duration-data) var(--ease-enter)}
+@keyframes ds-bar-in{from{width:0}}
+.ds-js [data-reveal]:not(.is-in) .ds-bar>i{width:0}      /* bars grow in when their section scrolls into view */
+@media (prefers-reduced-motion:no-preference){.ds-js [data-reveal].is-in .ds-bar>i{animation:ds-bar-in .55s var(--ease-enter) both}   /* as on the old pages: .55s, rows 100ms apart */
+.ds-js [data-reveal].is-in .ds-legend>li:nth-child(2)>.ds-bar>i{animation-delay:.1s}.ds-js [data-reveal].is-in .ds-legend>li:nth-child(3)>.ds-bar>i{animation-delay:.2s}.ds-js [data-reveal].is-in .ds-legend>li:nth-child(4)>.ds-bar>i{animation-delay:.3s}}
+.ds-bar--up{--bar-fill:var(--change-up)}
+.ds-bar--down{--bar-fill:var(--change-down)}
+.ds-bar--series-1{--bar-fill:var(--chart-1)}.ds-bar--series-2{--bar-fill:var(--chart-2)}.ds-bar--series-3{--bar-fill:var(--chart-3)}
+/* split: two shares of one whole, e.g. buy and sell orders. First segment up, second down. */
+.ds-bar--split{display:flex;gap:var(--space-0-5);background:none;overflow:visible}
+.ds-bar--split>i{border-radius:var(--rad-pill)}
+.ds-bar--split>i:first-child{background:var(--change-up)}
+.ds-bar--split>i:last-child{background:var(--change-down)}
+}

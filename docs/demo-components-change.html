@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>change demo</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js")</script></head>
+<body class="ds-page dd"><div class="dd-pad" data-reveal><h3>Pill (default): up, down, flat</h3>
+<div class="doc-row">
+  <span class="ds-change ds-change--up">+2.50%</span>
+  <span class="ds-change ds-change--down">−0.07%</span>
+  <span class="ds-change ds-change--flat">0.00%</span>
+</div>
+<h3>Plain (inside tiles and tables)</h3>
+<div class="doc-row">
+  <span class="ds-change ds-change--plain ds-change--up">+8.4%</span>
+  <span class="ds-change ds-change--plain ds-change--down">−1.71%</span>
+  <span class="ds-change ds-change--flat ds-change--plain">0.00%</span>
+</div>
+<h3>With the price: value, change, percent</h3>
+<div class="doc-row"><b class="ds-t-display-lg ds-num">₹1,335.10</b><span class="ds-change ds-change--down">−0.60 (−0.04%)</span></div>
+</div>
+<script src="../dist/design-system.js"></script>
+<script>(function(){var ID="components-change",MIN=0;function post(){parent.postMessage({ds:"h",id:ID,h:Math.max(document.documentElement.scrollHeight,MIN)},"*")}
+addEventListener("load",function(){post();setTimeout(post,400)});if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+addEventListener("message",function(e){if(e.data&&e.data.ds==="theme")document.documentElement.setAttribute("data-theme",e.data.theme)});
+document.addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()})})()</script>
+<script>if(location.search.indexOf("measure")>-1)addEventListener("load",function(){var s=document.createElement("script");s.src="../tools/measure.js";document.body.appendChild(s)})</script></body></html>

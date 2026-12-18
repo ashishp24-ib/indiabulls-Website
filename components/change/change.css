@@ -1,0 +1,10 @@
+/* change v1.0.0. Spec: change.md. A price change: the sign or a word always comes with the colour. Green and red mean change, nothing else. */
+@layer ds{
+.ds-change{display:inline-flex;align-items:center;gap:var(--space-1);padding:var(--space-0-5) var(--space-2);border-radius:var(--rad-pill);font:var(--fw-m) var(--fs-xs)/var(--lh-xs) var(--font-sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ds-change--up{background:var(--change-up-bg);color:var(--change-up-text)}
+.ds-change--down{background:var(--change-down-bg);color:var(--change-down-text)}
+.ds-change--flat{background:var(--state-hover);color:var(--text-muted)}                     /* 0.00%: never blank */
+.ds-change--plain{padding:0;background:none;font:inherit}                                   /* text only: takes its size and weight from the value or sub-line around it */
+.ds-change--plain.ds-change--up{color:var(--change-up)}
+.ds-change--plain.ds-change--down{color:var(--change-down)}
+}

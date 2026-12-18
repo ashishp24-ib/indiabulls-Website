@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>accordion demo</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js")</script></head>
+<body class="ds-page dd"><div class="dd-pad" data-reveal><h3>FAQ (flat; one open at a time through the shared name)</h3>
+<div>
+  <details class="ds-accordion" name="faq" open><summary>What is the share price of Reliance Industries?</summary><div class="ds-accordion-body"><p>The latest price is shown at the top of the page with the time it is from. Prices are delayed by 15 minutes.</p></div></details>
+  <details class="ds-accordion" name="faq"><summary>How do I buy Reliance shares?</summary><div class="ds-accordion-body"><p>Open a demat account, add money, search for Reliance and place a buy order. The steps are below.</p></div></details>
+  <details class="ds-accordion" name="faq"><summary>What is the face value?</summary><div class="ds-accordion-body"><p>Face value is the nominal value printed on the share. It is not the price you pay.</p></div></details>
+</div>
+<h3>Card (a section's expander, with a sub-line)</h3>
+<details class="ds-accordion ds-accordion--card"><summary><span>All financials<small>Profit &amp; loss, balance sheet, cash flow</small></span></summary><div class="ds-accordion-body"><p>Consolidated, in ₹ crore. Source: exchange filings.</p></div></details>
+<details class="ds-accordion ds-accordion--card" open><summary><span>Peer comparison<small>5 companies in oil &amp; gas</small></span></summary><div class="ds-accordion-body"><p>Compared on market cap, P/E and revenue growth.</p></div></details>
+<!-- from the pages: row -->
+<h3>Row (a results row in a list opens its figures)</h3>
+<div class="ds-card ds-card--flush"><details class="ds-accordion ds-accordion--row"><summary><span class="ds-event"><span class="ds-event-date"><b>FY25</b><small>Year</small></span><span class="ds-event-main"><b>Dividend</b><small>Declared</small></span><span class="ds-event-end"><b>₹5.5</b><small>per share</small></span></span></summary><div class="ds-accordion-body"><p>For each share you hold, you will receive ₹5.5 for the financial year ending March 2025.</p></div></details><details class="ds-accordion ds-accordion--row"><summary><span class="ds-event"><span class="ds-event-date"><b>FY24</b><small>Year</small></span><span class="ds-event-main"><b>Dividend</b><small>Declared</small></span><span class="ds-event-end"><b>₹10</b><small>per share</small></span></span></summary><div class="ds-accordion-body"><p>For each share you hold, you will receive ₹10 for the financial year ending March 2024.</p></div></details><details class="ds-accordion ds-accordion--row"><summary><span class="ds-event"><span class="ds-event-date"><b>FY23</b><small>Year</small></span><span class="ds-event-main"><b>Dividend</b><small>Declared</small></span><span class="ds-event-end"><b>₹9</b><small>per share</small></span></span></summary><div class="ds-accordion-body"><p>For each share you hold, you will receive ₹9 for the financial year ending March 2023.</p></div></details><details class="ds-accordion ds-accordion--row"><summary><span class="ds-event"><span class="ds-event-date"><b>FY22</b><small>Year</small></span><span class="ds-event-main"><b>Dividend</b><small>Declared</small></span><span class="ds-event-end"><b>₹8</b><small>per share</small></span></span></summary><div class="ds-accordion-body"><p>For each share you hold, you will receive ₹8 for the financial year ending March 2022.</p></div></details></div>
+</div>
+<script src="../dist/design-system.js"></script>
+<script>(function(){var ID="components-accordion",MIN=0;function post(){parent.postMessage({ds:"h",id:ID,h:Math.max(document.documentElement.scrollHeight,MIN)},"*")}
+addEventListener("load",function(){post();setTimeout(post,400)});if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+addEventListener("message",function(e){if(e.data&&e.data.ds==="theme")document.documentElement.setAttribute("data-theme",e.data.theme)});
+document.addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()})})()</script>
+<script>if(location.search.indexOf("measure")>-1)addEventListener("load",function(){var s=document.createElement("script");s.src="../tools/measure.js";document.body.appendChild(s)})</script></body></html>

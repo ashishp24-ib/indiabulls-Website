@@ -1,0 +1,116 @@
+/* calculator v1.4.1 (fields in a folded group sit the grid gap apart, 16px on a phone and 24px on web, not 28 and 36; the chevron lines up with the boxes). v1.4.0 (a comparison: option cards that are tabs, bars for the income narrowing to the taxable income; typed fields without a track; the sentence follows the sliders on a phone). v1.3.0 (a card by type: a wide card puts the headline, its sentence and the figures on a tinted panel beside the sliders; a statement card shows how the whole divides as a split bar; a profit or loss colours the answer; the cost calculators keep the orange). v1.2.1 (a year-table heading wraps on a phone). v1.2.0 (a phone pins the headline and Reset under the header while its sliders move; bigger thumbs on a touch screen; the number in a box is selected when tapped). v1.1.0 (the headline and its sentence on top of the card, so a phone shows the answer while its sliders move; an amount in words under its box; Reset). v1.0.0. Spec: calculator.md. An investment or loan calculator: the answer on top (a headline and one sentence), sliders with a typed value beside each, a donut with its two parts, and a column per year underneath.
+   The card is a container: the inputs and the answer sit side by side from 640px of card width and stack below it, so the same markup fits a phone and a page with a side rail. */
+@layer ds{
+.ds-card.ds-calculator{container-type:inline-size;padding:0}   /* the card's own padding would sit outside the blocks' padding */
+.ds-calculator-body{display:grid;grid-template-columns:minmax(0,1fr)}   /* a phone: one column, in reading order (the answer, its sentence, the sliders, the figures, the chart). The panel has no box of its own here, so the answer can stay pinned over the sliders */
+.ds-calculator-panel{display:contents}
+.ds-calculator-top{order:1;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) var(--space-5);border-bottom:1px solid var(--border-default);border-radius:var(--rad-card) var(--rad-card) 0 0;background:var(--bg-surface)}   /* the answer on the left, Reset at the right */
+.ds-calculator-panel>.ds-calculator-note{order:4;padding:0 var(--space-5) var(--space-5)}   /* a phone: the sentence follows the sliders (the answer stays pinned above them), then the figures */
+.ds-calculator-in{order:3;display:grid;gap:var(--space-6);align-content:start;padding:var(--space-5)}
+.ds-calculator-in .ds-accordion{border-top:1px solid var(--border-default)}   /* a calculator with many inputs (income tax) keeps its choices on top and folds the rest into groups */
+.ds-calculator-in .ds-accordion>summary{font-weight:var(--fw-sb)}
+.ds-calculator-in .ds-accordion-body{display:grid;gap:var(--space-6);padding:var(--space-2) 0 var(--space-4)}
+.ds-calculator-in .ds-accordion-body>*{margin:0}   /* the grid gap sets the space between fields; the accordion's own 12px between its children was added on top (a 28px gap on a phone, 36px on web) */
+.ds-calculator-in .ds-accordion>summary::after{margin-right:calc(-1 * var(--space-1))}   /* the chevron's drawn edge lines up with the right edge of the boxes below */
+.ds-calculator-out{order:4;display:grid;gap:var(--space-5);align-content:start;padding:var(--space-5);border-top:1px solid var(--border-default);background:var(--bg-tint)}   /* the figures: a tinted band under the sliders on a phone, the right-hand panel on a wide card */
+.ds-calculator-head{display:grid;gap:var(--space-1);margin:0}
+.ds-calculator-head>span{font-size:var(--fs-label);line-height:var(--lh-label);font-weight:var(--fw-m);color:var(--text-muted)}
+.ds-calculator-head>b{font:var(--fw-sb) var(--fs-xl)/var(--lh-xl) var(--font-sans);letter-spacing:var(--ls-h);font-variant-numeric:tabular-nums;color:var(--text-primary);overflow-wrap:anywhere}
+.ds-calculator.has-pl .ds-calculator-head>b{color:var(--change-up-text)}   /* a profit is green and a loss is orange: the answer says which */
+.ds-calculator.has-pl.is-loss .ds-calculator-head>b{color:var(--change-down-text)}
+.ds-calculator-sum{display:flex;justify-content:space-between;gap:var(--space-4);margin:0;padding:var(--space-2) 0;border-top:1px solid var(--border-default);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-secondary)}
+.ds-calculator-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}   /* a comparison (income tax): each option is a card, and picking one opens its workings */
+.ds-calculator-opt{display:grid;justify-items:start;gap:var(--space-1);min-width:0;padding:var(--space-3) var(--space-4);border:1px solid var(--border-default);border-radius:var(--rad-card);background:var(--bg-surface);font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-secondary);text-align:left;cursor:pointer}
+.ds-calculator-opt[aria-pressed="true"]{border-color:var(--bg-brand-default);box-shadow:0 0 0 1px var(--bg-brand-default)}
+.ds-calculator-opt:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.ds-calculator-opt>b{font:var(--fw-sb) var(--fs-md)/var(--lh-md) var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-primary)}
+.ds-calculator-opt>small{font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted)}
+.ds-calculator-opt.is-best>small{font-weight:var(--fw-sb);color:var(--change-up-text)}   /* the better option says what it saves */
+.ds-calculator-opt .ds-bar{--bh:var(--space-1);--bar-fill:var(--chart-up);display:block;width:100%}
+.ds-calculator-pane:not([hidden]){display:grid;gap:var(--space-4)}
+.ds-calculator-bars{display:grid;gap:var(--space-3)}   /* the income narrowing to the taxable income: a line and a bar for each */
+.ds-calculator-bar{display:grid;gap:var(--space-1)}
+.ds-calculator-bar>.ds-calculator-sum{padding:0;border:0}
+.ds-calculator-bar .ds-bar{--bh:var(--space-2)}
+.ds-calculator-sum:last-child{padding-bottom:0}   /* the text sits midway between its rules; the band's own padding closes the list */
+.ds-calculator-sum>b{font-weight:var(--fw-sb);font-variant-numeric:tabular-nums;color:var(--text-primary)}
+.ds-calculator-out .ds-legend-card{gap:var(--space-5)}
+.ds-calculator-out .ds-donut--lg{margin:0 auto}
+.ds-calculator-out .ds-legend>li,.ds-calculator-out .ds-legend>li:not(:has(>.ds-change)){grid-template-columns:minmax(0,1fr) auto}   /* two columns, name and amount: the legend's own web rule keeps a column for a bar this legend does not have */
+.ds-calculator-split:not([hidden]){display:grid;gap:var(--space-4)}   /* a statement (tax, pay, charges, returns): how the whole divides, as a bar with its two named parts, over the ruled figures */
+.ds-calculator-split .ds-bar{--bh:var(--space-3)}
+.ds-calculator-split .ds-legend{gap:var(--space-2)}
+.ds-calculator:not(:has(.ds-calculator-chart)) .ds-calculator-out{border-radius:0 0 var(--rad-card) var(--rad-card)}   /* the tinted band closes the card: its corners follow the card's */
+.ds-calculator .ds-bar--split>i:first-child{background:var(--chart-1)}
+.ds-calculator .ds-bar--split>i:last-child{background:var(--chart-up)}
+.ds-calculator-note{margin:0;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-secondary)}
+.ds-calculator-chart{order:5;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);padding:var(--space-5);border-top:1px solid var(--border-default)}
+.ds-calculator-all{margin-top:var(--space-3)}
+.ds-calculator [data-o="rows"].is-cut>tr:nth-child(n+11):not(:last-child){display:none}   /* a long table shows its first ten years and the last; a button shows the rest */
+/* the year chart is the financials chart (bar-chart); the donut, the legend, the split bar and the chart share one pair of colours */
+.ds-calculator:is(.is-cost,.is-loss){--chart-up:var(--chart-2)}   /* the second part is green when it is a benefit to you (returns, gain, interest earned, the balance left: the financials chart's profit green) and orange when it is a cost (interest you pay on a loan, the extra cost of inflation, tax, charges, a loss): the chart's own colour is set here, so the bars, keys, donut, legend and split bar follow */
+.ds-calculator .ds-donut-slice--2{stroke:var(--chart-up)}
+.ds-calculator .ds-legend--2{--series:var(--chart-up)}
+@container (width<640px){.ds-js .ds-calculator-top{position:sticky;top:calc(var(--hdr) + var(--space-14));z-index:var(--z-raised)}}   /* a phone: the answer stays under the header and its section bar while a slider moves */
+@container (width<340px){.ds-calculator-head>b{font-size:var(--fs-lg);line-height:var(--lh-lg)}}   /* a 360px phone: a 13-digit total stays on one line */
+@container (width<640px){   /* a phone: the sliders and the result in one screen: tighter sliders without their end labels, the donut beside its two amounts */
+  .ds-calculator-in{gap:var(--space-4)}
+  .ds-calculator-in .ds-accordion-body{gap:var(--space-4)}
+  .ds-slider>.ds-slider-ends{display:none}
+  .ds-card.ds-calculator .ds-table :is(th,td){min-width:0;padding-inline:var(--space-2)}   /* the year column does not keep the stock tables' 168px */
+  .ds-card.ds-calculator .ds-table :is(th,td):first-child{padding-left:var(--space-3)}
+  .ds-card.ds-calculator .ds-table th{white-space:normal}   /* "Principal paid", "Interest earned": a heading takes two lines before the table scrolls */
+  .ds-calculator-out .ds-legend-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-5)}
+  .ds-calculator-out .ds-legend-value{grid-area:2/1;min-width:0;padding-left:var(--space-4);text-align:left}   /* each amount under its name */
+  .ds-calculator-split .ds-legend-value{grid-area:auto;padding:0;text-align:right}   /* the split bar's two rows keep name and amount on one line */
+  .ds-calculator-out .ds-donut--lg{width:calc(var(--space-8) * 4);height:calc(var(--space-8) * 4);margin:0 0 0 var(--space-1)}   /* the ring's stroke runs 4px outside its box: this puts its outer edge on the content edge */
+  .ds-calculator-out .ds-donut-label b{font-size:var(--fs-lg);line-height:var(--lh-lg)}   /* 100.0% stays inside the smaller ring */
+}
+@container (min-width:640px){   /* a wide card: the sliders on the left, the answer on a tinted panel on the right (the headline, its sentence and the figures), the year chart across the bottom */
+  .ds-calculator-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ds-calculator-panel{display:grid;grid-column:2;grid-row:1;align-content:start;gap:var(--space-5);padding:var(--space-8);border-left:1px solid var(--border-default);border-radius:0 var(--rad-card) var(--rad-card) 0;background:var(--bg-tint)}
+  .ds-calculator-body:has(>.ds-calculator-chart)>.ds-calculator-panel{border-radius:0 var(--rad-card) 0 0}
+  .ds-calculator-top{padding:0;border:0;border-radius:0;background:none}
+  .ds-calculator-top .ds-button{background:var(--bg-surface)}   /* Reset keeps its own fill on the tinted panel, in dark too */
+  .ds-calculator-panel>.ds-calculator-note{padding:0}
+  .ds-calculator-head>b{font-size:var(--fs-xxl);line-height:var(--lh-xxl)}
+  .ds-calculator-in{grid-column:1;grid-row:1;padding:var(--space-8)}
+  .ds-calculator-out{padding:0;border:0;background:none}
+  .ds-calculator-out .ds-legend-card{grid-template-columns:minmax(0,1fr);justify-items:stretch}
+  .ds-calculator-out .ds-legend-card>.ds-donut--lg{justify-self:center}   /* the ring is centred over its two rows */
+  .ds-calculator-chart{grid-column:1/-1;grid-row:2;padding:var(--space-6) var(--space-8) var(--space-8)}
+}
+/* a slider: the label and the typed value on one line, the track under them, the two ends of the range under the track */
+.ds-slider{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-1) var(--space-4)}
+.ds-slider>label{grid-column:1;font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-primary)}
+.ds-slider:has(>.ds-slider-hint)>label{align-self:end}
+.ds-slider:not(:has(>.ds-slider-hint))>label{grid-row:1/3}
+.ds-slider-hint{grid-column:1;align-self:start;font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted);font-variant-numeric:tabular-nums}   /* the amount in words: ₹25 lakh */
+.ds-slider>.ds-field-control{grid-column:2;grid-row:1/3;width:calc(var(--space-16) * 2 + var(--space-4))}
+.ds-slider .ds-field-control>input{text-align:right;padding-right:var(--space-3)}
+.ds-slider>input[type="range"]{grid-column:1/-1;--p:0%;-webkit-appearance:none;appearance:none;width:100%;height:var(--tap);margin:0;background:none;cursor:pointer}
+.ds-slider>input[type="range"]::-webkit-slider-runnable-track{height:var(--space-1);border-radius:var(--rad-pill);background:linear-gradient(to right,var(--bg-brand-default) var(--p),var(--bg-surface-elevated) var(--p))}
+.ds-slider>input[type="range"]::-moz-range-track{height:var(--space-1);border-radius:var(--rad-pill);background:linear-gradient(to right,var(--bg-brand-default) var(--p),var(--bg-surface-elevated) var(--p))}
+.ds-slider>input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:var(--space-5);height:var(--space-5);margin-top:calc(-1 * var(--space-2));border:2px solid var(--bg-brand-default);border-radius:var(--radius-circle);background:var(--bg-surface);box-shadow:var(--shadow-sm)}
+.ds-slider>input[type="range"]::-moz-range-thumb{width:var(--space-4);height:var(--space-4);border:2px solid var(--bg-brand-default);border-radius:var(--radius-circle);background:var(--bg-surface);box-shadow:var(--shadow-sm)}
+@media (pointer:coarse){.ds-slider>input[type="range"]::-webkit-slider-thumb{width:var(--space-7);height:var(--space-7);margin-top:calc(-1 * var(--space-3))}.ds-slider>input[type="range"]::-moz-range-thumb{width:var(--space-6);height:var(--space-6)}}   /* a finger needs a bigger handle */
+.ds-slider>input[type="range"]:focus-visible{outline:2px solid transparent}
+.ds-slider>input[type="range"]:is(:focus-visible,:active)::-webkit-slider-thumb{box-shadow:var(--shadow-sm),0 0 0 4px var(--focus-halo);border-color:var(--border-focus)}   /* the handle is what is selected or held: a glow round it, not a box round the whole track */
+.ds-slider>input[type="range"]:is(:focus-visible,:active)::-moz-range-thumb{box-shadow:var(--shadow-sm),0 0 0 4px var(--focus-halo);border-color:var(--border-focus)}
+.ds-slider-ends{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:calc(-1 * var(--space-2));font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted);font-variant-numeric:tabular-nums}
+/* the formula of a worked example: one centred line in a card */
+.ds-calculator-formula{margin:0;padding:var(--space-4) var(--space-5);overflow-x:auto;text-align:center;font:var(--fw-m) var(--fs-md)/var(--lh-md) var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-primary)}
+/* a list of calculators in a side card, and the hub's grid of calculators */
+.ds-calculator-more{display:grid;gap:var(--space-4);margin-top:var(--sp)}
+@media (min-width:1025px){.ds-calculator-more{display:none}.ds-calculator-side{position:sticky;top:var(--space-20)}}   /* the second side card stays in view once the first has scrolled away, as the stock page's offer card does */   /* the side cards are visible: only phone and tablet carry them at the end of the page */
+.ds-calculator-list{display:grid;margin:0;padding:0;list-style:none}
+.ds-calculator-list>li+li{border-top:1px solid var(--border-default)}
+.ds-calculator-list a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--pad);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-primary);text-decoration:none}
+.ds-calculator-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--space-3);margin:0;padding:0;list-style:none}
+.ds-calculator-grid>li>a>div{min-width:0;display:grid;gap:var(--space-1)}
+.ds-calculator-grid>li>a{box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--space-4);height:100%;padding:var(--space-4) var(--space-5);border:1px solid var(--border-default);border-radius:var(--rad-card);background:var(--bg-surface);text-decoration:none}
+.ds-calculator-grid h3{margin:0;font:var(--fw-sb) var(--fs-md)/var(--lh-md) var(--font-sans);color:var(--text-primary)}
+.ds-calculator-grid p{margin:0;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-secondary)}
+@media (hover:hover){.ds-calculator-list a:hover,.ds-calculator-grid>li>a:hover{background:var(--state-hover-row)}}
+.ds-calculator-list a:focus-visible,.ds-calculator-grid a:focus-visible{outline:var(--focus-ring);outline-offset:calc(-1 * var(--space-0-5))}
+}

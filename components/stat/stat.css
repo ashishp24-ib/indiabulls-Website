@@ -1,0 +1,34 @@
+/* stat v1.5.2 (four reading cards go 2 by 2 on a tablet). v1.5.1 (ds-stat-unit removed: the quick read cards no longer use it). v1.5.0 (the Quick read value sits at the sub-heading size, 16 phone / 18 web). v1.3.0 (type roles: --fs-data for the number, --fs-label for the label). v1.2.0 --ends. Spec: stat.md. A grid of label + value pairs (<dl>). Label 12/500 muted, value 16/550 tabular. --tiles: each pair in a hairline tile. */
+@layer ds{
+.ds-stats{--c:2;--cw:3;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:var(--space-3) var(--space-5);margin:0}
+.ds-stats--phone-1{--c:1}.ds-stats--phone-3{--c:3}
+.ds-stats--web-3{--cw:3}.ds-stats--web-4{--cw:4}.ds-stats--web-5{--cw:5}.ds-stats--web-7{--cw:7}
+.ds-stat{min-width:0}
+.ds-stat>dt{font-size:var(--fs-label);line-height:var(--lh-label);font-weight:var(--fw-m);color:var(--text-muted)}
+.ds-stat>dd{margin:var(--space-1) 0 0;font-size:var(--fs-data);line-height:var(--lh-data);font-weight:var(--fw-data);font-variant-numeric:tabular-nums;color:var(--text-primary);overflow-wrap:anywhere}
+.ds-stat>dd small{display:block;margin-top:var(--space-0-5);font-size:var(--fs-label);line-height:var(--lh-label);font-weight:var(--fw-r);color:var(--text-muted)}   /* sub-line: unit, year, "Consolidated" */
+.ds-stats--tiles{gap:var(--space-2)}
+.ds-stats--ends{display:flex;justify-content:space-between;gap:var(--space-4)}   /* two stats at the two ends of a row: buy orders left, sell orders right */
+.ds-stats--ends>.ds-stat:last-child{text-align:right}
+.ds-stats--read>.ds-stat{padding:var(--space-4) var(--space-5)}   /* quick-read card: label, the reading, one short note; nothing else */
+.ds-stats--read>.ds-stat>dd{font-size:var(--fs-h3);line-height:var(--lh-h3)}   /* the reading sits at sub-heading size: above the numbers, below the section title */
+.ds-stats--read>.ds-stat>dd small{margin-top:var(--space-1);font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:var(--fw-r);color:var(--text-muted)}
+.ds-stats--tiles>.ds-stat{padding:var(--space-3) var(--space-4);border:1px solid var(--border-default);border-radius:var(--rad-tile)}   /* hairline tile, as on the previous version */
+@media (min-width:641px){
+  .ds-stats{grid-template-columns:repeat(var(--cw),minmax(0,1fr));gap:var(--space-3) var(--space-6)}
+  .ds-stats--tiles{gap:var(--space-2)}
+}
+@media (min-width:641px) and (max-width:1024px){.ds-stats--read.ds-stats--web-4{--cw:2}}   /* four reading cards are 2 by 2 on a tablet: four across left 177px each, and "9 years 5 months" broke over two lines */
+.ds-stats--tiles>.ds-stat{display:flex;flex-direction:column}
+.ds-stats--tiles>.ds-stat>dd{margin-top:auto;padding-top:var(--space-1)}   /* a label that wraps to two lines pushes nothing: every value in the row sits on the same line */
+.ds-stats--ends>.ds-stat:not(:first-child):not(:last-child){text-align:center}   /* three stats: left, centre, right (each over its part of the bar below) */
+.ds-stat--wide{grid-column:span 2}   /* a long value (two auditors) takes two columns and breaks between names, never inside one */
+.ds-stats--tiles.ds-stats--read>.ds-stat>dd{display:flex;flex-direction:column;flex:1;margin:var(--space-2) 0 0;padding:0;font-weight:var(--fw-sb)}   /* quick read: the reading sits 8px under its label in every card, so the three line up from the top */
+.ds-stat-compare{display:grid;gap:var(--space-3);margin-top:auto;padding-top:var(--space-4);font-weight:var(--fw-r)}
+.ds-stat-compare>span{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:var(--space-1) var(--space-2);font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted)}
+.ds-stat-compare em{font-style:normal}
+.ds-stat-compare b{font-weight:var(--fw-m);color:var(--text-primary);font-variant-numeric:tabular-nums}
+.ds-stat-compare .ds-bar{grid-column:1/-1;--bar-fill:var(--chart-1)}
+.ds-stat-compare>span+span .ds-bar{--bar-fill:var(--chart-bar-selected)}   /* two bars at the foot of the card: this stock (or year) in the chart colour, what it is compared with in grey; they line up across the cards */
+.ds-stats--read>.ds-stat>dt{color:var(--text-muted)}
+}

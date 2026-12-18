@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>card demo</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js")</script></head>
+<body class="ds-page dd"><div class="dd-pad" data-reveal><h3>Card (padded) and a second card below it (16px gap)</h3>
+<div class="doc-stack">
+  <div class="ds-card"><p class="doc-text">Flat ₹11 per executed order. Statutory charges apply.</p></div>
+  <div class="ds-card"><p class="doc-text">SEBI registered stock broker.</p></div>
+</div>
+<h3>Flush card with a table and See more (two rows until it is pressed)</h3>
+<div class="ds-card ds-card--flush doc-card-wide" data-ds-more="2">
+  <div class="ds-table" role="region" aria-label="Mutual funds holding Reliance" tabindex="0">
+    <table><thead><tr><th scope="col">Fund name</th><th scope="col">AUM %</th></tr></thead>
+    <tbody><tr><td>SBI Bluechip Fund Direct Growth</td><td>8.12</td></tr><tr><td>HDFC Top 100 Fund Direct Growth</td><td>7.64</td></tr><tr><td>ICICI Prudential Bluechip Fund Direct Growth</td><td>7.21</td></tr></tbody></table>
+  </div>
+  <button class="ds-card-foot" type="button" data-ds-more-btn>See more</button>
+</div>
+<!-- from the pages: card-head -->
+<h3>Card head (market depth: buy and sell totals at the two ends, the split bar, then the table)</h3>
+<div class="ds-card-head"><dl class="ds-stats ds-stats--ends"><div class="ds-stat"><dt>Buy orders</dt><dd>57.56%</dd></div><div class="ds-stat"><dt>Sell orders</dt><dd>42.44%</dd></div></dl>
+<div class="ds-bar ds-bar--split" role="img" aria-label="Buy orders 58 percent, sell orders 42 percent"><i style="--v:57.56%"></i><i style="--v:42.44%"></i></div></div>
+</div>
+<script src="../dist/design-system.js"></script>
+<script>(function(){var ID="components-card",MIN=0;function post(){parent.postMessage({ds:"h",id:ID,h:Math.max(document.documentElement.scrollHeight,MIN)},"*")}
+addEventListener("load",function(){post();setTimeout(post,400)});if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+addEventListener("message",function(e){if(e.data&&e.data.ds==="theme")document.documentElement.setAttribute("data-theme",e.data.theme)});
+document.addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()})})()</script>
+<script>if(location.search.indexOf("measure")>-1)addEventListener("load",function(){var s=document.createElement("script");s.src="../tools/measure.js";document.body.appendChild(s)})</script></body></html>

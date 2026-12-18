@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>breadcrumbs demo</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js")</script></head>
+<body class="ds-page dd"><div class="dd-pad" data-reveal><h3>Default</h3>
+<nav aria-label="Breadcrumb"><ol class="ds-crumbs"><li><a href="#">Home</a></li><li><a href="#">Stocks</a></li><li><span aria-current="page">Reliance Industries</span></li></ol></nav>
+<h3>Long trail (wraps, never cut)</h3>
+<nav aria-label="Breadcrumb (long)"><ol class="ds-crumbs"><li><a href="#">Home</a></li><li><a href="#">Stocks</a></li><li><a href="#">Sectors</a></li><li><a href="#">Oil &amp; gas</a></li><li><span aria-current="page">Reliance Industries Limited</span></li></ol></nav>
+</div>
+<script src="../dist/design-system.js"></script>
+<script>(function(){var ID="components-breadcrumbs",MIN=0;function post(){parent.postMessage({ds:"h",id:ID,h:Math.max(document.documentElement.scrollHeight,MIN)},"*")}
+addEventListener("load",function(){post();setTimeout(post,400)});if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+addEventListener("message",function(e){if(e.data&&e.data.ds==="theme")document.documentElement.setAttribute("data-theme",e.data.theme)});
+document.addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()})})()</script>
+<script>if(location.search.indexOf("measure")>-1)addEventListener("load",function(){var s=document.createElement("script");s.src="../tools/measure.js";document.body.appendChild(s)})</script></body></html>

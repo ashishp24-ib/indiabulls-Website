@@ -1,0 +1,25 @@
+/* search v1.1.0 (simplified: soft fill, no border, no shortcut badge). Spec: search.md. A 44px search field: search icon, input, clear button (shown only once something is typed). */
+@layer ds{
+.ds-search{position:relative;display:flex;align-items:center}
+.ds-search>.ds-icon{position:absolute;left:var(--space-3);color:var(--text-muted);pointer-events:none}
+.ds-search>input{width:100%;height:var(--ctl-h);padding:0 var(--space-12) 0 var(--space-10);border:1px solid transparent;border-radius:var(--rad-ctl);background:var(--bg-surface-elevated);color:var(--text-primary);font:var(--fw-r) var(--fs-sm)/var(--lh-sm) var(--font-sans);-webkit-appearance:none;appearance:none;transition:border-color var(--duration-fast),background-color var(--duration-fast)}
+.ds-search>input::placeholder{color:var(--text-muted);opacity:1}
+.ds-search>input::-webkit-search-cancel-button{display:none}
+.ds-search>input:focus-visible{outline:2px solid transparent;box-shadow:var(--shadow-focus);background:var(--bg-surface)}   /* the same ring and glow as a field */
+.ds-search>input:disabled{opacity:var(--state-disabled-opacity);cursor:not-allowed}
+.ds-search>button{position:absolute;right:var(--space-1)}
+.ds-search>input:placeholder-shown~button{display:none}                 /* the clear button only shows once something is typed */
+/* results list (v1.2.0): a listbox under the field. The page (or its search service) fills it; the script handles arrows, Enter, Escape and the "/" and Cmd/Ctrl+K shortcuts */
+.ds-search>kbd{position:absolute;right:var(--space-3);padding:0 var(--space-1);border-radius:var(--radius-sm);background:var(--bg-surface);color:var(--text-muted);font:var(--fw-m) var(--fs-xs)/var(--lh-xs) var(--font-sans);pointer-events:none}
+@media (max-width:1024px){.ds-search>kbd{display:none}}   /* a shortcut hint means nothing on a phone */
+.ds-search>input:not(:placeholder-shown)~kbd,.ds-search>input:focus~kbd{display:none}
+.ds-search-results{position:absolute;top:calc(100% + var(--space-1));left:0;right:0;z-index:var(--z-dropdown);max-height:min(360px,60vh);margin:0;padding:var(--space-2);overflow-y:auto;list-style:none;border-radius:var(--rad-card);background:var(--bg-surface);box-shadow:var(--shadow-md)}
+.ds-search-results[hidden]{display:none}
+.ds-search-results>li>a{display:flex;align-items:center;gap:var(--space-3);min-height:var(--space-12);padding:var(--space-1) var(--space-2);border-radius:var(--rad-ctl);color:var(--text-primary);text-decoration:none}
+.ds-search-results b{display:block;font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans)}
+.ds-search-results small{display:block;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--text-muted)}
+.ds-search-results>li[aria-selected="true"]>a{background:var(--bg-surface-elevated)}
+.ds-search-results>li[hidden]{display:none}
+.ds-search-results>li:not([role="option"]){padding:var(--space-3) var(--space-2);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-muted)}   /* "No stocks found" */
+@media (hover:hover){.ds-search>input:hover:not(:disabled):not(:focus){background:var(--state-pressed)}.ds-search-results>li>a:hover{background:var(--bg-surface-elevated)}}
+}

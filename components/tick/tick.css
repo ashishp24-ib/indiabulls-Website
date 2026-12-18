@@ -1,0 +1,7 @@
+/* tick v1.0.0. Spec: tick.md. When a live number changes it flashes once: soft green for up, soft red for down. The script (DS.tick) adds the class; nothing else changes. */
+@layer ds{
+.is-tick-up{animation:ds-tick-up var(--duration-reveal) var(--ease-standard)}
+.is-tick-down{animation:ds-tick-down var(--duration-reveal) var(--ease-standard)}
+@keyframes ds-tick-up{from{background:var(--change-up-bg);box-shadow:0 0 0 var(--space-1) var(--change-up-bg)}to{background:transparent;box-shadow:0 0 0 var(--space-1) transparent}}
+@keyframes ds-tick-down{from{background:var(--change-down-bg);box-shadow:0 0 0 var(--space-1) var(--change-down-bg)}to{background:transparent;box-shadow:0 0 0 var(--space-1) transparent}}
+}

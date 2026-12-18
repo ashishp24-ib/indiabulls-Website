@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>column-chart demo</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js")</script></head>
+<body class="ds-page dd"><div class="dd-pad" data-reveal><h3>Delivery volume, last five sessions (inner part is delivery)</h3>
+<div class="ds-card"><ul class="ds-column-key"><li>Total volume</li><li>Delivery volume</li></ul>
+<ul class="ds-columns"><li class="ds-column"><b>1.22Cr</b><span class="ds-column-bar" style="--r:.47"><i style="--in:.56"></i></span><em>27 Nov</em><small>56%</small></li><li class="ds-column"><b>1.34Cr</b><span class="ds-column-bar" style="--r:.52"><i style="--in:.52"></i></span><em>30 Nov</em><small>52%</small></li><li class="ds-column"><b>2.06Cr</b><span class="ds-column-bar" style="--r:.8"><i style="--in:.49"></i></span><em>01 Dec</em><small>49%</small></li><li class="ds-column"><b>1.61Cr</b><span class="ds-column-bar" style="--r:.62"><i style="--in:.55"></i></span><em>02 Dec</em><small>55%</small></li><li class="ds-column"><b>2.58Cr</b><span class="ds-column-bar" style="--r:1"><i style="--in:.54"></i></span><em>03 Dec</em><small>54%</small></li></ul></div>
+<!-- from the pages: dividends -->
+<h3>Few columns (dividends per year: the latest column is picked out, the trend is up)</h3>
+<div class="ds-card" data-reveal><p class="ds-column-head"><b>Dividend per share</b><span>₹ per share, by financial year</span></p><ul class="ds-columns ds-columns--few ds-columns--latest ds-columns--up"><li class="ds-column"><b>₹8</b><span class="ds-column-bar" style="--r:0.800"></span><em>FY22</em></li><li class="ds-column"><b>₹9</b><span class="ds-column-bar" style="--r:0.900"></span><em>FY23</em></li><li class="ds-column"><b>₹10</b><span class="ds-column-bar" style="--r:1.000"></span><em>FY24</em></li><li class="ds-column"><b>₹5.5</b><span class="ds-column-bar" style="--r:0.550"></span><em>FY25</em></li></ul></div>
+
+</div>
+<script src="../dist/design-system.js"></script>
+<script>(function(){var ID="components-column-chart",MIN=0;function post(){parent.postMessage({ds:"h",id:ID,h:Math.max(document.documentElement.scrollHeight,MIN)},"*")}
+addEventListener("load",function(){post();setTimeout(post,400)});if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+addEventListener("message",function(e){if(e.data&&e.data.ds==="theme")document.documentElement.setAttribute("data-theme",e.data.theme)});
+document.addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()})})()</script>
+<script>if(location.search.indexOf("measure")>-1)addEventListener("load",function(){var s=document.createElement("script");s.src="../tools/measure.js";document.body.appendChild(s)})</script></body></html>

@@ -1,0 +1,5 @@
+/* asof v1.0.0. Spec: asof.md. The trust line under every data block: when the numbers are from, where, and how fresh. Same place, same wording, everywhere. */
+@layer ds{
+.ds-asof{margin:var(--space-4) 0 0;font-size:var(--fs-note);line-height:var(--lh-note);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.ds-asof b{font-weight:var(--fw-m);color:var(--text-secondary)}   /* the freshness word: Live, Delayed 15 min, Market closed */
+}

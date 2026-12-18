@@ -1,0 +1,13 @@
+/* prose v1.2.0 (--full: no measure; the text fills its column, for a page whose column is the measure, as the gold page). v1.1.0. Spec: prose.md. Readable running text: the key-takeaways list and the longer summary paragraph under it. Lines stay under about 70 characters; list dots are small and green. */
+@layer ds{
+.ds-prose{max-width:68ch;font-size:var(--fs-read);line-height:var(--lh-read);color:var(--text-secondary)}
+.ds-prose--full{max-width:none}   /* fills the column (the gold page: no empty band at the right of its text) */
+.ds-prose>*{margin:0}
+.ds-prose>*+*{margin-top:var(--space-4)}
+.ds-prose strong,.ds-prose b{color:var(--text-primary);font-weight:var(--fw-sb);font-variant-numeric:tabular-nums}
+.ds-prose>ul{display:grid;gap:var(--space-3);padding:0;list-style:none}
+.ds-prose>ul>li{position:relative;padding-left:var(--space-5)}
+.ds-prose>ul>li::before{content:"";position:absolute;left:var(--space-1);top:calc(var(--lh-read) / 2 - 2px);width:var(--space-1);height:var(--space-1);border-radius:var(--radius-circle);background:var(--bg-brand-default)}   /* green bullets, as on the previous version */
+.ds-prose a{color:var(--text-brand);text-decoration:underline;text-decoration-color:var(--border-link);text-underline-offset:var(--space-1)}
+@media (hover:hover){.ds-prose a:hover{text-decoration-color:currentColor}}
+}

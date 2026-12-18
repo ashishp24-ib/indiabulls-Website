@@ -1,0 +1,10 @@
+/* contract v1.0.0. Spec: contract.md. A traded contract as a card: name, expiry and lot on the left; price, change and premium on the right (futures). */
+@layer ds{
+.ds-contracts{display:grid;gap:var(--space-3)}
+@media (min-width:641px){.ds-contracts{grid-template-columns:1fr 1fr;gap:var(--space-4)}}
+.ds-contract{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) var(--pad);border:1px solid var(--border-default);border-radius:var(--rad-card);background:var(--bg-surface);font-variant-numeric:tabular-nums}
+.ds-contract>div{display:grid;align-content:start}
+.ds-contract>div:last-child{justify-items:end;text-align:right}
+.ds-contract b{font:var(--fw-sb) var(--fs-data)/var(--lh-data) var(--font-sans);color:var(--text-primary)}
+.ds-contract small{font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted)}
+}

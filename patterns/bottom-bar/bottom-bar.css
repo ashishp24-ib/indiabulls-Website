@@ -1,0 +1,13 @@
+/* bottom-bar v1.0.0. Spec: bottom-bar.md. The phone and tablet bottom bar: the stock and its price on the left, Buy now on the right. Hidden on web, where the side card does this job. */
+@layer ds{
+.ds-bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-mobbar);display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) max(var(--gutter),env(safe-area-inset-right,0px)) calc(var(--space-3) + env(safe-area-inset-bottom,0px)) max(var(--gutter),env(safe-area-inset-left,0px));background:var(--bg-surface);box-shadow:0 -1px 0 var(--border-default)}
+.ds-bottom-bar>div{min-width:0}
+.ds-bottom-bar small{display:block;color:var(--text-muted);font:var(--fw-m) var(--fs-xs)/var(--lh-xs) var(--font-sans)}
+.ds-bottom-bar b{display:block;color:var(--text-primary);font:var(--fw-data) var(--fs-md)/var(--lh-md) var(--font-sans);font-variant-numeric:tabular-nums}
+.ds-bottom-bar>.ds-button{flex:none;min-width:var(--space-24)}
+@media (max-width:1024px){
+  :root:has(.ds-bottom-bar){--bar-h:var(--space-18)}   /* floating buttons and toasts sit above the bar */
+  .ds-page:has(.ds-bottom-bar){padding-bottom:var(--bar-h)}
+}
+@media (min-width:1025px){.ds-bottom-bar{display:none}}
+}

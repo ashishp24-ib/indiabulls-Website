@@ -1,0 +1,25 @@
+/* meter v1.2.0 (neutral is grey; the signal bar grows in). Spec: meter.md. Signals from a group of indicators: a three-part bar, counts, and the list with each indicator's value and word (Bullish, Neutral, Bearish). */
+@layer ds{
+.ds-signal{display:grid;gap:var(--space-2)}
+.ds-signal-bar{display:flex;gap:var(--space-0-5);height:var(--space-2);margin:0}
+.ds-signal-bar>i{flex:var(--n,1);border-radius:var(--rad-pill);transform-origin:0 50%}
+.ds-js [data-reveal]:not(.is-in) .ds-signal-bar>i{transform:scaleX(0)}
+@media (prefers-reduced-motion:no-preference){.ds-js [data-reveal].is-in .ds-signal-bar>i{animation:ds-grow-x var(--duration-reveal) var(--ease-enter) both}}
+.ds-signal-bar>.ds-signal--bear{background:var(--change-down)}.ds-signal-bar>.ds-signal--neu{background:var(--chart-bar-selected)}.ds-signal-bar>.ds-signal--bull{background:var(--change-up)}
+.ds-signal-counts{display:flex;justify-content:space-between;gap:var(--space-3);margin:0;font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted)}
+.ds-signal-counts>span{display:inline-flex;align-items:center;gap:var(--space-1)}
+.ds-signal-counts>span::before{content:"";width:var(--space-2);height:var(--space-2);border-radius:var(--rad-pill);background:var(--series)}
+.ds-signal-counts>.ds-signal--bear{--series:var(--change-down)}.ds-signal-counts>.ds-signal--neu{--series:var(--chart-bar-selected)}.ds-signal-counts>.ds-signal--bull{--series:var(--change-up)}
+.ds-signal-counts b{font-weight:var(--fw-m);color:var(--text-primary);font-variant-numeric:tabular-nums}
+.ds-meters{display:grid;gap:var(--space-4)}
+@media (min-width:641px){.ds-meters{grid-template-columns:1fr 1fr}}
+.ds-meter{display:grid;gap:var(--space-4);align-content:start}
+.ds-meter-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3)}
+.ds-meter-head>h3{margin:0;font:var(--fw-sb) var(--fs-h3)/var(--lh-h3) var(--font-sans);letter-spacing:var(--ls-h)}
+.ds-meter-list{margin:0;padding:0;list-style:none}
+.ds-meter-list>li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(var(--space-16),auto);gap:var(--space-3);align-items:center;min-height:var(--space-9);border-top:1px solid var(--border-subtle);font-size:var(--fs-sm);line-height:var(--lh-sm);font-variant-numeric:tabular-nums}
+.ds-meter-list>li>b{font-weight:var(--fw-m)}
+.ds-signal-tag{text-align:right;font-weight:var(--fw-m)}
+.ds-signal-tag--bull,.ds-meter-head>.ds-signal-tag--bull{color:var(--change-up)}.ds-signal-tag--bear{color:var(--change-down)}.ds-signal-tag--neu{color:var(--text-muted)}
+.ds-meters>.ds-meter.ds-card{margin-top:0}   /* side by side in the grid: the stacked-card gap must not push the second card down */
+}

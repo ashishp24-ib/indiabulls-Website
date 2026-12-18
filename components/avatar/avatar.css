@@ -1,0 +1,9 @@
+/* avatar v1.2.0 (always a rounded square, never a circle). Spec: avatar.md. A tile for a person, fund house or company: an initial or a logo. One neutral look, no colour coding. */
+@layer ds{
+.ds-avatar{--s:var(--space-10);flex:none;display:inline-grid;place-items:center;width:var(--s);height:var(--s);overflow:hidden;border-radius:var(--rad-tile);background:var(--bg-surface);box-shadow:inset 0 0 0 1px var(--border-default);color:var(--text-brand);font:var(--fw-sb) var(--fs-sm)/var(--lh-sm) var(--font-sans);text-transform:uppercase}
+.ds-avatar>img{display:block;width:100%;height:100%;object-fit:cover}
+.ds-avatar--sm{--s:var(--space-8);font-size:var(--fs-xs);line-height:var(--lh-xs)}
+.ds-avatar--lg{--s:var(--space-12);font-size:var(--fs-md);line-height:var(--lh-md)}
+.ds-avatar--logo{background:var(--logo-tile);color:var(--logo-tx);box-shadow:inset 0 0 0 1px var(--border-default)}   /* company logo: rounded square, hairline; the tile stays white in dark so the logo's own white edge does not frame it */
+.ds-avatar--logo>img{box-sizing:border-box;object-fit:contain;padding:var(--space-1)}   /* border-box: the padding stays inside the tile, so the hairline shows on all four sides */
+}

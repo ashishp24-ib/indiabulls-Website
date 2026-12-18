@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>scale · Indiabulls design system</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js");try{var t=localStorage.getItem("dg-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+var q=new URLSearchParams(location.search);if(q.get("theme"))document.documentElement.setAttribute("data-theme",q.get("theme"));if(q.get("audit"))addEventListener("DOMContentLoaded",function(){var x=document.createElement("script");x.src="../tools/audit.js";document.body.appendChild(x)})</script></head>
+<body class="ds-page"><a class="ds-skip" href="#main">Skip to content</a>
+<header class="dg-top"><a class="dg-brand" href="index.html">Indiabulls design system</a>
+<button class="ds-icon-button" data-ds-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><i class="ds-icon ds-icon--dark-mode" aria-hidden="true"></i><i class="ds-icon ds-icon--light-mode" aria-hidden="true"></i></button></header>
+<div class="dg-shell">
+<details class="dg-side" open><summary>Menu</summary><div class="ds-search" role="search"><i class="ds-icon ds-icon--search" aria-hidden="true"></i><input type="search" id="dg-filter" placeholder="Find a component" aria-label="Find a component" autocomplete="off"><button type="button" class="ds-icon-button" aria-label="Clear"><i class="ds-icon ds-icon--close" aria-hidden="true"></i></button></div><nav class="dg-nav" aria-label="Documentation">
+<p class="dg-navh">Start</p>
+<a href="index.html">Overview</a>
+<a href="direction.html">Direction</a>
+<a href="process.html">Process and gates</a>
+<a href="changelog.html">Changelog</a>
+<a href="parity.html">Old page check</a>
+<a href="gold-pages.html">Gold pages</a>
+<p class="dg-navh">Foundations</p>
+<a href="foundations.html#colour">Colour</a>
+<a href="foundations.html#type">Typography</a>
+<a href="foundations.html#space">Spacing</a>
+<a href="foundations.html#shape">Shape and elevation</a>
+<a href="foundations.html#motion">Motion</a>
+<a href="foundations.html#layout">Layout and layers</a>
+<a href="foundations.html#icons">Icons</a>
+<p class="dg-navh">Components</p><a href="component-accordion.html">accordion</a><a href="component-asof.html">asof</a><a href="component-avatar.html">avatar</a><a href="component-bar.html">bar</a><a href="component-bar-chart.html">bar-chart</a><a href="component-breadcrumbs.html">breadcrumbs</a><a href="component-button.html">button</a><a href="component-calc.html">calc</a><a href="component-calculator.html">calculator</a><a href="component-card.html">card</a><a href="component-change.html">change</a><a href="component-chips.html">chips</a><a href="component-clamp.html">clamp</a><a href="component-column-chart.html">column-chart</a><a href="component-contract.html">contract</a><a href="component-cta.html">cta</a><a href="component-donut.html">donut</a><a href="component-dots.html">dots</a><a href="component-event.html">event</a><a href="component-features.html">features</a><a href="component-field.html">field</a><a href="component-gauge.html">gauge</a><a href="component-globe.html">globe</a><a href="component-icon-button.html">icon-button</a><a href="component-illustration.html">illustration</a><a href="component-info.html">info</a><a href="component-layout.html">layout</a><a href="component-legend.html">legend</a><a href="component-link.html">link</a><a href="component-meter.html">meter</a><a href="component-news.html">news</a><a href="component-option-chain.html">option-chain</a><a href="component-price-chart.html">price-chart</a><a href="component-prose.html">prose</a><a href="component-range.html">range</a><a href="component-scale.html" aria-current="page">scale</a><a href="component-search.html">search</a><a href="component-sparkline.html">sparkline</a><a href="component-stat.html">stat</a><a href="component-steps.html">steps</a><a href="component-table.html">table</a><a href="component-tabs.html">tabs</a><a href="component-tick.html">tick</a><a href="component-to-top.html">to-top</a><a href="component-toast.html">toast</a>
+<p class="dg-navh">Patterns</p><a href="pattern-bottom-bar.html">bottom-bar</a><a href="pattern-footer.html">footer</a><a href="pattern-header.html">header</a><a href="pattern-hero.html">hero</a><a href="pattern-price-block.html">price-block</a><a href="pattern-section-bar.html">section-bar</a>
+</nav></details>
+<main id="main" class="dg-main"><p class="dg-crumb">Components</p>
+<h1>scale</h1>
+<p class="dg-meta"><span class="dg-badge">beta</span><span>v1.3.0</span><span>since 0.4.0</span></p>
+<p class="dg-lead">Shows where the price sits between a low and a high: today&#x27;s range, the 52-week range. The track runs red to amber to green (owner decision: kept from the old pages). The pointer marks a position; it is not an up or down signal. Use <strong>bar</strong> for a share of a whole.</p>
+<h2 id="preview">Live preview</h2>
+<div class="dg-tool"><div class="ds-chips" role="group" aria-label="Preview width" data-dg-size><button type="button" aria-pressed="false" data-w="360">Phone 360</button><button type="button" aria-pressed="false" data-w="768">Tablet 768</button><button type="button" aria-pressed="true" data-w="1280">Web 1280</button></div>
+<small>The preview is a real page at that width, so the layout changes as it would for a visitor. The theme button above switches it too.</small></div>
+<div class="dg-stage"><div class="dg-frame"><iframe title="scale preview" src="demo-components-scale.html" data-id="components-scale" height="320"></iframe></div></div>
+<details class="dg-code"><summary>Markup of this demo</summary><pre><code>&lt;h3&gt;Today&#x27;s range and 52-week range (the pointer sits at the price; the value is written as text)&lt;/h3&gt;
+&lt;div class=&quot;doc-stack&quot;&gt;
+  &lt;div class=&quot;ds-scale&quot; style=&quot;--p:51.9%&quot;&gt;
+    &lt;div class=&quot;ds-scale-ends&quot;&gt;&lt;div&gt;&lt;span&gt;Today&#x27;s low&lt;/span&gt;&lt;b&gt;1,322.60&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;Today&#x27;s high&lt;/span&gt;&lt;b&gt;1,346.70&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;ds-scale-track&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span class=&quot;ds-scale-value&quot;&gt;₹1,335.10&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-scale&quot; style=&quot;--p:39.8%&quot;&gt;
+    &lt;div class=&quot;ds-scale-ends&quot;&gt;&lt;div&gt;&lt;span&gt;52-week low&lt;/span&gt;&lt;b&gt;1,152.20&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;52-week high&lt;/span&gt;&lt;b&gt;1,611.80&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;ds-scale-track&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span class=&quot;ds-scale-value&quot;&gt;₹1,335.10&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;h3&gt;Edge cases: at the low (0%) and at the high (100%). Label stays inside the track&lt;/h3&gt;
+&lt;div class=&quot;doc-stack&quot;&gt;
+  &lt;div class=&quot;ds-scale&quot; style=&quot;--p:0%&quot;&gt;&lt;div class=&quot;ds-scale-ends&quot;&gt;&lt;div&gt;&lt;span&gt;52-week low&lt;/span&gt;&lt;b&gt;1,152.20&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;52-week high&lt;/span&gt;&lt;b&gt;1,611.80&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ds-scale-track&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span class=&quot;ds-scale-value&quot;&gt;₹1,152.20&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;ds-scale&quot; style=&quot;--p:100%&quot;&gt;&lt;div class=&quot;ds-scale-ends&quot;&gt;&lt;div&gt;&lt;span&gt;52-week low&lt;/span&gt;&lt;b&gt;1,152.20&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;52-week high&lt;/span&gt;&lt;b&gt;1,611.80&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ds-scale-track&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span class=&quot;ds-scale-value&quot;&gt;₹1,611.80&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;doc-text&quot;&gt;The sentence beside it carries the meaning: &quot;17.2% below the 52-week high, 15.8% above the 52-week low.&quot;&lt;/p&gt;</code></pre></details>
+<h2 id="anatomy">Anatomy</h2>
+<p>Low and high labels (top) · track · pointer (small triangle under the track) · value under the pointer. The wording carries the meaning in a sentence beside it (&quot;17.2% below the 52-week high&quot;).</p>
+<h2 id="variants-and-states">Variants and states</h2>
+<p>One look. The pointer position comes from <code>style=&quot;--p:51.9%&quot;</code> on <code>.ds-scale</code> (0% to 100%). Inside a <code>data-reveal</code> section the pointer starts at 0 and glides to the value when the section scrolls into view; reduced motion makes it instant.</p>
+<h2 id="spec">Spec</h2>
+<p>Track <code>--bh</code> (4px), <code>linear-gradient</code> from <code>--change-down</code> through <code>--bg-warning-default</code> to <code>--chart-up</code>. Pointer 16 by 8px in <code>--text-primary</code>. Value 12/600 tabular, centred under the pointer and kept inside the track at either end (at 0% it left-aligns, at 100% it right-aligns).</p>
+<h2 id="themes">Themes</h2>
+<p>Pointer and value use <code>--text-primary</code>; track is decorative. Both pass in light and dark.</p>
+<h2 id="responsive">Responsive</h2>
+<p>Fills its container; labels never collide because they sit on the far ends.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>The scale is decorative (<code>aria-hidden</code> on the track) because low, high and value are all written as text. Do not rely on the pointer alone.</p>
+<h2 id="content">Content</h2>
+<p>Compute <code>--p = (value - low) / (high - low)</code>, clamped 0 to 100. If low equals high, show no scale.</p>
+<h2 id="do-don-t">Do / don&#x27;t</h2>
+<ul><li>Do: write low, high and the current price as text. Do: add the one-sentence reading. Do: use for today&#x27;s and 52-week range only.</li><li>Don&#x27;t: use up or down arrows. Don&#x27;t: add a second colour scale elsewhere; this track is the one place colour shows position. Don&#x27;t: show a scale without real low and high.</li></ul>
+<h2 id="owner-decision">Owner decision</h2>
+<p>I first made the track neutral so colour would mean change only. The owner asked to keep the coloured track from the old pages: it is part of the site&#x27;s character. The exception is recorded in DIRECTION.md. The reading sentence beside the bar stays neutral wording.</p>
+<h2 id="changed-in-0-18-0">Changed in 0.18.0</h2>
+<p>44px under the track (was 36), so the pointer value keeps 24px from the next scale and 28px from the line after it.</p>
+<h2 id="changed-in-0-25-0">Changed in 0.25.0</h2>
+<p>Two stacked ranges are 24px apart (16px), so the first pointer label does not run into the second range&#x27;s ends.</p>
+<h2 id="code">Code</h2>
+<p><code>&lt;div class=&quot;ds-scale&quot; style=&quot;--p:51.9%&quot;&gt;&lt;div class=&quot;ds-scale-ends&quot;&gt;…&lt;/div&gt;&lt;div class=&quot;ds-scale-track&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span class=&quot;ds-scale-value&quot;&gt;₹1,335.10&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></p>
+<h2 id="in-code">In the code</h2><p>Classes (4): <code>ds-scale</code> <code>ds-scale-ends</code> <code>ds-scale-track</code> <code>ds-scale-value</code></p><p>Used on the pages (8 of 80): <a href="../pages/gold-rates/gold-rate-today-in-lucknow/index.html">gold-rates/gold-rate-today-in-lucknow</a>, <a href="../pages/gold-rates/gold-rate-today-in-mumbai/index.html">gold-rates/gold-rate-today-in-mumbai</a>, <a href="../pages/gold-rates/gold-rate-today-in-pune/index.html">gold-rates/gold-rate-today-in-pune</a>, <a href="../pages/gold-rates/gold-rate-today-in-thiruvananthapuram/index.html">gold-rates/gold-rate-today-in-thiruvananthapuram</a>, <a href="../pages/indices/nifty-50/index.html">indices/nifty-50</a>, <a href="../pages/silver-rates/silver-rate-today-in-mumbai/index.html">silver-rates/silver-rate-today-in-mumbai</a>, <a href="../pages/silver-rates/silver-rate-today-in-pune/index.html">silver-rates/silver-rate-today-in-pune</a>, <a href="../pages/stock/reliance-industries-ltd/index.html">stock/reliance-industries-ltd</a></p>
+<p class="dg-src">Source: <code>components/scale/scale.css</code>, <code>.html</code>, <code>.md</code>. This page is generated; edit those files, not this one.</p></main></div>
+<script src="../dist/design-system.js"></script><script src="docs.js"></script></body></html>

@@ -1,0 +1,56 @@
+/* section-bar v1.2.2 (the section in view takes --bg-tint, so its chip shows in dark too). v1.2.1 (--plain on web: the name left and the sections at the right edge, as the stock pages do). v1.2.0 (--plain: a page with no price and no sibling pages shows only its name and the section links). v1.1.0 (as on the old pages: a plain page switcher with room after it, and on web a short section list, at most 432px, set to the right). v1.0.0. Spec: section-bar.md. The bar that slides in under the header once the page tabs have scrolled away (as on the old pages): who you are looking at and the live price, a page switcher, and the sections of this page with the one in view marked.
+   No script: a plain row of section links under the page tabs. */
+@layer ds{
+.ds-secbar{margin-top:var(--space-4);box-shadow:inset 0 -1px 0 var(--border-default)}
+html:not(.ds-js) .ds-secbar>.ds-wrap{max-width:none;padding-inline:0}   /* no script: the row sits inside the page column */
+.ds-secbar-in{display:flex;align-items:center;gap:var(--space-3);min-height:var(--space-14)}
+.ds-secbar-id,.ds-secbar-pgw,.ds-secbar-arrow{display:none}
+.ds-secbar-list{position:relative;display:flex;flex:1;gap:var(--space-1);min-width:0;overflow-x:auto;scrollbar-width:none;padding-inline:var(--space-2);scroll-padding-inline:var(--space-7)}
+.ds-secbar-list::-webkit-scrollbar{display:none}
+.ds-secbar-list>a{flex:none;display:inline-flex;align-items:center;height:var(--space-8);padding:0 var(--space-3);border-radius:var(--rad-pill);color:var(--text-secondary);font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans);white-space:nowrap;text-decoration:none;transition:background-color var(--duration-fast),color var(--duration-fast)}
+.ds-secbar-list>a.is-on,.ds-secbar-list>a[aria-current]{background:var(--bg-tint);color:var(--text-primary)}
+.ds-secbar-list>a:active{background:var(--state-pressed)}
+.ds-secbar-list>a:focus-visible,.ds-secbar-pg:focus-visible,.ds-secbar-menu a:focus-visible,.ds-secbar-arrow:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+@media (hover:hover){.ds-secbar-list>a:hover{background:var(--state-hover);color:var(--text-primary)}}
+/* a soft edge where more sections wait out of sight (set by the script as .fl and .fr) */
+.ds-secbar-list.fr{-webkit-mask-image:linear-gradient(90deg,var(--mask) calc(100% - var(--space-8)),transparent);mask-image:linear-gradient(90deg,var(--mask) calc(100% - var(--space-8)),transparent)}
+.ds-secbar-list.fl{-webkit-mask-image:linear-gradient(270deg,var(--mask) calc(100% - var(--space-8)),transparent);mask-image:linear-gradient(270deg,var(--mask) calc(100% - var(--space-8)),transparent)}
+.ds-secbar-list.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,var(--mask) var(--space-8),var(--mask) calc(100% - var(--space-8)),transparent);mask-image:linear-gradient(90deg,transparent,var(--mask) var(--space-8),var(--mask) calc(100% - var(--space-8)),transparent)}
+
+/* with script: fixed under the header, hidden until the page tabs reach the header */
+.ds-js .ds-secbar{position:fixed;left:0;right:0;top:var(--hdr);z-index:var(--z-subnav);margin:0;background:var(--bg-header);box-shadow:0 1px 0 var(--border-default);transform:translateY(calc(-1 * var(--space-3)));opacity:0;visibility:hidden;transition:transform var(--duration-normal) var(--ease-enter),opacity var(--duration-fast),visibility 0s linear var(--duration-fast)}
+.ds-js .ds-secbar.is-on{transform:none;opacity:1;visibility:visible;transition-delay:0s}
+.ds-js .ds-secbar-pgw{display:block;position:relative;flex:none;margin-right:var(--space-6)}   /* space, not a rule, between the page switcher and the sections */
+.ds-secbar-pg{display:inline-flex;align-items:center;gap:var(--space-1);height:var(--space-8);padding:0 var(--space-3);border:0;border-radius:var(--rad-pill);background:none;color:var(--text-primary);font:var(--fw-m) var(--fs-sm)/1 var(--font-sans);cursor:pointer;transition:background-color var(--duration-fast)}
+.ds-secbar-pg>.ds-icon{color:var(--text-muted);transition:transform var(--duration-fast)}
+.ds-secbar-pg[aria-expanded="true"]>.ds-icon{transform:rotate(180deg)}
+@media (hover:hover){.ds-secbar-pg:hover{background:var(--state-hover)}}
+.ds-secbar-menu{position:absolute;left:0;top:calc(100% + var(--space-2));z-index:var(--z-dropdown);min-width:168px;padding:var(--space-2);background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+.ds-secbar-menu[hidden]{display:none}
+.ds-secbar-menu a{text-decoration:none;display:flex;align-items:center;min-height:var(--tap);padding:0 var(--space-3);border-radius:var(--rad-ctl);color:var(--text-secondary);font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans)}
+.ds-secbar-menu a[aria-current="page"]{color:var(--text-brand);background:var(--state-selected)}
+@media (hover:hover){.ds-secbar-menu a:hover{background:var(--state-hover);color:var(--text-primary)}}
+:root[data-theme="dark"] .ds-secbar-menu{background:var(--bg-surface-subtle)}
+/* the identity: symbol, price and change; room for it only on a wide screen */
+.ds-secbar-id{align-items:baseline;gap:var(--space-3);flex:none;min-width:0;font-variant-numeric:tabular-nums}
+.ds-secbar-id>b{font:var(--fw-sb) var(--fs-md)/var(--lh-md) var(--font-sans);color:var(--text-primary);white-space:nowrap}
+.ds-secbar-id>span{font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-primary)}
+.ds-secbar-id>.ds-change{font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans)}
+.ds-secbar-arrow{flex:none;align-items:center;justify-content:center;width:var(--space-8);height:var(--space-8);padding:0;border:0;border-radius:var(--radius-circle);background:none;color:var(--text-secondary);cursor:pointer}
+@media (hover:hover){.ds-secbar-arrow:hover{background:var(--state-hover);color:var(--text-primary)}}
+.ds-secbar-arrow[hidden]{display:none}
+@media (min-width:641px){
+  .ds-secbar-in{min-height:60px;gap:var(--space-4)}
+  .ds-secbar-list>a,.ds-secbar-pg{height:var(--space-9)}
+  .ds-js .ds-secbar-pgw{margin-right:var(--space-8)}
+  .ds-secbar-arrow:not([hidden]){display:inline-flex}
+}
+@media (min-width:1025px){
+  .ds-js .ds-secbar-id{display:flex}
+  .ds-js .ds-secbar-id+.ds-secbar-pgw{padding-left:var(--space-4);border-left:1px solid var(--border-default)}
+  .ds-js .ds-secbar-pgw{margin-right:auto}   /* the sections move to the right edge */
+  .ds-js .ds-secbar--plain .ds-secbar-id{margin-right:auto}   /* the plain bar: the name stays left, the sections sit at the right edge, as on the stock pages */
+  .ds-js .ds-secbar-list{flex:0 1 auto;max-width:432px}   /* about three sections in view, the rest behind the arrow, so the bar does not read as a second menu */
+}
+@media (prefers-reduced-motion:reduce){.ds-js .ds-secbar{transition:none}}
+}

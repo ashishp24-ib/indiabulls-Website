@@ -1,0 +1,33 @@
+/* field v1.3.1 (the divider beside a unit (₹, %, Yr) is a short line inside the box, 8px clear of the top and bottom edge, so it no longer cuts into the outline). v1.3.0 (a selected field is one 2px ring on its own edge with a soft glow, the unit cells and the caret follow, a selected number has a brand tint, a disabled field is filled). v1.2.0 (--chip: a select the size of a chip track, beside chips). v1.1.0 (a suffix, a select and a number input, for the gold page tools). v1.0.0 (0.22.0, for the Open Demat Account hero). Spec: field.md. A labelled text input: label above, a 44px box with an optional fixed prefix (+91), and the browser's own checks
+   (required, pattern). It turns red only after the visitor has typed and left it wrong (:user-invalid), never on load. */
+@layer ds{
+.ds-field{display:grid;gap:var(--space-2);min-width:0}
+.ds-field>:is(label,.ds-field-label){color:var(--text-primary);font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans)}
+.ds-field-control{display:flex;align-items:center;height:var(--ctl-h);border-radius:var(--rad-ctl);background:var(--bg-surface);box-shadow:inset 0 0 0 1px var(--border-strong);transition:box-shadow var(--duration-fast)}   /* the edge is an inset ring, so the input keeps the full 44px tap height */
+.ds-field-prefix{flex:none;align-self:center;height:calc(100% - var(--space-4));display:grid;place-items:center;padding:0 var(--space-3);border-right:1px solid var(--border-default);color:var(--text-secondary);font:var(--fw-m) var(--fs-md)/var(--lh-md) var(--font-sans);font-variant-numeric:tabular-nums}
+.ds-field-suffix{flex:none;align-self:center;height:calc(100% - var(--space-4));display:grid;place-items:center;padding:0 var(--space-3);border-left:1px solid var(--border-default);color:var(--text-secondary);font:var(--fw-m) var(--fs-md)/var(--lh-md) var(--font-sans)}
+.ds-field-control>:is(input,select){flex:1;min-width:0;height:100%;padding:0 var(--space-3);border:0;border-radius:var(--rad-ctl);background:none;color:var(--text-primary);font:var(--fw-r) var(--fs-md)/var(--lh-md) var(--font-sans);font-variant-numeric:tabular-nums;letter-spacing:.02em;-webkit-appearance:none;appearance:none}   /* 16px text: phones do not zoom into the field */
+.ds-field-control>input[type="number"]{appearance:textfield}
+.ds-field-control>input::-webkit-inner-spin-button,.ds-field-control>input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ds-field-control>select{padding-right:var(--space-10);cursor:pointer}
+.ds-field-control--select{position:relative}
+.ds-field-control--select::after{content:"";position:absolute;right:var(--space-3);top:50%;width:var(--icon-md);height:var(--icon-md);translate:0 -50%;background:var(--text-secondary);-webkit-mask:var(--ic-expand-more) center/contain no-repeat;mask:var(--ic-expand-more) center/contain no-repeat;pointer-events:none}
+.ds-field-control>input::placeholder{color:var(--text-muted);opacity:1;letter-spacing:0}
+.ds-field-control>:is(input,select):focus{outline:none}
+.ds-field-control:focus-within{outline:2px solid transparent;box-shadow:var(--shadow-focus)}   /* selected: one ring on the box's own edge and a soft glow (the transparent outline keeps a ring in forced-colour modes); it was an edge plus a ring floating 2px away */
+.ds-field-control:focus-within>:is(.ds-field-prefix,.ds-field-suffix){border-color:var(--border-focus);color:var(--text-primary)}   /* the unit cells join the ring */
+.ds-field-control>input{caret-color:var(--border-focus)}
+.ds-field-control>input::selection{background:var(--bg-brand-subtle);color:var(--text-primary)}   /* a number selected on focus (the calculators) reads as selected, not as the browser's blue */
+.ds-field-control:has(input:user-invalid){box-shadow:inset 0 0 0 1px var(--border-danger)}
+.ds-field-control:has(input:user-invalid):focus-within{box-shadow:var(--shadow-focus-danger)}
+.ds-field-control:has(:is(input,select):disabled){background:var(--bg-surface-elevated);box-shadow:inset 0 0 0 1px var(--border-default);cursor:not-allowed}   /* not available: filled, no strong edge */
+.ds-field-control>:is(input,select):disabled{color:var(--text-muted);cursor:not-allowed}
+@media (hover:hover){.ds-field-control:hover:not(:focus-within){box-shadow:inset 0 0 0 1px var(--text-secondary)}}
+/* chip: a select drawn as a 32px chip track inside a 44px tap row, to sit beside a chips group (the gold page's Weight on a phone) */
+.ds-field-control--chip{position:relative;height:var(--tap);background:none;box-shadow:none}
+.ds-field-control--chip::before{content:"";position:absolute;inset:calc(var(--space-1) + var(--space-0-5)) 0;border-radius:var(--rad-pill);background:var(--chip-track);pointer-events:none}
+.ds-field-control--chip>select{position:relative;padding:0 var(--space-8) 0 var(--space-4);border-radius:var(--rad-pill);color:var(--chip-selected-text);font:var(--fw-m) var(--fs-xs)/var(--lh-xs) var(--font-sans)}
+.ds-field-control--chip::after{right:var(--space-3);width:var(--icon-sm);height:var(--icon-sm);z-index:var(--z-raised)}
+.ds-field-control--chip:focus-within{outline:var(--focus-ring);outline-offset:var(--focus-offset);box-shadow:none;border-radius:var(--rad-pill)}
+@media (hover:hover){.ds-field-control--chip:hover:not(:focus-within){box-shadow:none}.ds-field-control--chip:hover::before{background:var(--state-hover)}}
+}

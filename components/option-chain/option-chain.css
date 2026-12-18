@@ -1,0 +1,31 @@
+/* option-chain v1.2.0 (fixed column widths, no overlap on a phone). Spec: option-chain.md. Calls on the left, puts on the right, strikes in the middle; bars behind the open interest, in-the-money cells shaded, a spot row between the strikes. */
+@layer ds{
+.ds-chain table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--fs-sm);line-height:var(--lh-sm);font-variant-numeric:tabular-nums}
+.ds-chain :is(th,td){padding:0 var(--space-2);border-bottom:1px solid var(--border-subtle);text-align:right;vertical-align:middle}
+.ds-chain th{height:var(--space-10);font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:var(--fw-m);color:var(--text-muted)}
+.ds-chain td{height:var(--space-10);font-weight:var(--fw-r)}
+.ds-chain th:is(:nth-child(2),:nth-child(4)){padding-inline:var(--space-1);white-space:nowrap}   /* "Call LTP" and "Put LTP" stay on one line */
+.ds-chain :is(th,td){box-sizing:border-box}   /* a column's width includes its padding, so the five columns always add up to 100% and never sit on top of each other */
+.ds-chain :is(th,td):nth-child(1),.ds-chain :is(th,td):nth-child(5){width:26%}
+.ds-chain :is(th,td):nth-child(2),.ds-chain :is(th,td):nth-child(4){width:17%}
+.ds-chain :is(th,td):nth-child(3){width:14%;text-align:center}
+.ds-chain :is(th,td):nth-child(4),.ds-chain :is(th,td):nth-child(5){text-align:left}
+.ds-chain :is(th,td):first-child{padding-left:var(--pad)}.ds-chain :is(th,td):last-child{padding-right:var(--pad)}
+.ds-chain td.ds-chain-strike{background:var(--bg-tint);font-weight:var(--fw-sb)}
+.ds-chain td.is-itm{background:var(--bg-tint)}
+.ds-chain tr.is-atm td.ds-chain-strike{color:var(--text-brand)}
+.ds-chain td:is(:nth-child(1),:nth-child(5)){position:relative}
+.ds-chain-bar{position:absolute;inset:var(--space-1) 0;width:var(--v);max-width:calc(100% - var(--space-1));background:color-mix(in srgb,var(--chart-1) 28%,transparent);pointer-events:none}   /* the widest bar stops 4px short of the card edge */
+.ds-chain td:nth-child(1) .ds-chain-bar{right:0;left:auto;border-radius:var(--radius-xs) 0 0 var(--radius-xs)}
+.ds-chain td:nth-child(5) .ds-chain-bar{left:0;background:color-mix(in srgb,var(--chart-2) 28%,transparent);border-radius:0 var(--radius-xs) var(--radius-xs) 0}
+.ds-chain td>b{position:relative;font-weight:var(--fw-m)}
+.ds-chain-spot>td{height:auto;padding:var(--space-1) var(--pad);text-align:center;background:var(--bg-brand-subtle);color:var(--text-brand);font:var(--fw-m) var(--fs-xs)/var(--lh-xs) var(--font-sans);border-bottom:0}
+.ds-chain[data-collapsed] tr[data-far]{display:none}
+.ds-chain-key{display:flex;gap:var(--space-4);margin:0;padding:var(--space-3) var(--pad) 0;list-style:none;font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted)}
+.ds-chain-key>li{display:inline-flex;align-items:center;gap:var(--space-2)}
+.ds-chain-key>li::before{content:"";width:var(--space-2);height:var(--space-2);border-radius:var(--radius-xs);background:var(--chart-1)}
+.ds-chain-key>li+li::before{background:var(--chart-2)}
+/* two spellings of one number: 1,64,34,548 on web, 1.64Cr on phone */
+.ds-dual-full{display:none}
+@media (min-width:641px){.ds-dual-full{display:inline}.ds-dual-short{display:none}}
+}

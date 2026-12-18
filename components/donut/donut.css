@@ -1,0 +1,19 @@
+/* donut v1.3.0 (arcs draw in over 1s). Spec: donut.md. Shares of a whole as arcs (shareholding). Each slice sets --s (its share, 0 to 100) and --o (shares before it). Slices need not add to 100: the rest shows as the soft track. */
+@layer ds{
+.ds-donut{position:relative;display:inline-grid;place-items:center;width:var(--space-24);height:var(--space-24)}
+.ds-donut>svg{overflow:visible;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:5}
+.ds-donut-track{stroke:var(--bg-surface-elevated)}
+.ds-donut-slice{stroke:var(--chart-1);stroke-dasharray:var(--s) calc(100 - var(--s));stroke-dashoffset:calc(var(--o) * -1);transition:stroke-dasharray var(--duration-data) var(--ease-enter)}
+@keyframes ds-donut-in{from{stroke-dasharray:0 100}}
+.ds-js [data-reveal]:not(.is-in) .ds-donut-slice{stroke-dasharray:0 100}   /* arcs sweep in on reveal */
+@media (prefers-reduced-motion:no-preference){.ds-js [data-reveal].is-in .ds-donut-slice{animation:ds-donut-in 1s var(--ease-enter) both}}
+.ds-donut-slice--1{stroke:var(--chart-1)}.ds-donut-slice--2{stroke:var(--chart-2)}.ds-donut-slice--3{stroke:var(--chart-3)}.ds-donut-slice--4{stroke:var(--chart-4)}
+.ds-donut--lg{display:grid;margin:var(--space-2) auto var(--space-6);width:calc(var(--space-10) * 4);height:calc(var(--space-10) * 4)}
+.ds-donut--lg>svg{stroke-width:6.5}
+.ds-donut--lg .ds-donut-label b{font-size:var(--fs-xl);line-height:var(--lh-xl)}   /* the large ring's centre value reads first */   /* the large ring (shareholding card) has a heavier stroke, as on the previous version */
+.ds-donut-slice{stroke-linecap:butt;transition:stroke-dasharray 1s var(--ease-enter),opacity var(--duration-fast)}
+.ds-donut.has-focus .ds-donut-slice:not(.is-on){opacity:.35}
+.ds-donut-label{position:relative;text-align:center}
+.ds-donut-label b{display:block;font-size:var(--fs-md);line-height:var(--lh-md);font-weight:var(--fw-sb);font-variant-numeric:tabular-nums}
+.ds-donut-label span{display:block;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--text-muted)}
+}

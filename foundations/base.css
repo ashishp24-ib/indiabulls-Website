@@ -1,0 +1,31 @@
+/* ===== 2. Base and type ============================================== */
+.ds-page{margin:0;background:var(--bg-canvas);color:var(--text-primary);font:var(--fw-r) var(--fs-sm)/var(--lh-sm) var(--font-sans);-webkit-font-smoothing:antialiased}
+.ds-section:first-child{margin-top:var(--space-8)}            /* first section under the page tabs (40 web) */
+@media (min-width:641px){.ds-section:first-child{margin-top:var(--space-10)}}
+.ds-num{font-variant-numeric:tabular-nums}
+.ds-page :is(sup,sub){font-size:max(var(--fs-xs),.8em);line-height:0}   /* a power or an index in a formula (1.12^(1/12), N(d1)): 80% of the line, never under the 12px note size (the browser's own 83% gave 11.7px in 14px text) */
+/* type roles (v9.5): one class sets size, line-height, weight and letter-spacing together. Colour is separate (text-* tokens). */
+.ds-t-display-lg{font:var(--type-display-lg-weight) var(--type-display-lg-size)/var(--type-display-lg-lh) var(--font-sans);letter-spacing:var(--type-display-lg-ls)}
+.ds-t-display-sm{font:var(--type-display-sm-weight) var(--type-display-sm-size)/var(--type-display-sm-lh) var(--font-sans);letter-spacing:var(--type-display-sm-ls)}
+.ds-t-heading-xl{font:var(--type-heading-xl-weight) var(--type-heading-xl-size)/var(--type-heading-xl-lh) var(--font-sans);letter-spacing:var(--type-heading-xl-ls)}
+.ds-t-heading-lg{font:var(--type-heading-lg-weight) var(--type-heading-lg-size)/var(--type-heading-lg-lh) var(--font-sans);letter-spacing:var(--type-heading-lg-ls)}
+.ds-t-heading-md{font:var(--type-heading-md-weight) var(--type-heading-md-size)/var(--type-heading-md-lh) var(--font-sans);letter-spacing:var(--type-heading-md-ls)}
+.ds-t-heading-sm{font:var(--type-heading-sm-weight) var(--type-heading-sm-size)/var(--type-heading-sm-lh) var(--font-sans);letter-spacing:var(--type-heading-sm-ls)}
+.ds-t-body-lg{font:var(--type-body-lg-weight) var(--type-body-lg-size)/var(--type-body-lg-lh) var(--font-sans);letter-spacing:var(--type-body-lg-ls)}
+.ds-t-body-md{font:var(--type-body-md-weight) var(--type-body-md-size)/var(--type-body-md-lh) var(--font-sans);letter-spacing:var(--type-body-md-ls)}
+.ds-t-body-sm{font:var(--type-body-sm-weight) var(--type-body-sm-size)/var(--type-body-sm-lh) var(--font-sans);letter-spacing:var(--type-body-sm-ls)}
+.ds-t-label-md{font:var(--type-label-md-weight) var(--type-label-md-size)/var(--type-label-md-lh) var(--font-sans);letter-spacing:var(--type-label-md-ls)}
+.ds-t-label-sm{font:var(--type-label-sm-weight) var(--type-label-sm-size)/var(--type-label-sm-lh) var(--font-sans);letter-spacing:var(--type-label-sm-ls)}
+.ds-t-caption{font:var(--type-caption-weight) var(--type-caption-size)/var(--type-caption-lh) var(--font-sans);letter-spacing:var(--type-caption-ls)}
+.ds-t-code{font:var(--type-code-weight) var(--type-code-size)/var(--type-code-lh) var(--font-mono);letter-spacing:var(--type-code-ls)}
+@layer base{:where(.ds-page) :focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}}   /* in the base layer so a component can set its own focus offset (chips draw it inside) */
+/* Reduced motion: one global switch. Unlayered on purpose: unlayered rules beat every @layer, so no !important.
+   Focus rings and state colours do not move, so nothing is lost; a loading spinner shows as a still ring. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms;animation-delay:0s;animation-iteration-count:1;transition-duration:1ms;transition-delay:0s;scroll-behavior:auto}
+}
+/* Theme switch (foundations/ds.js): one picture of the page, the new theme revealed in a circle from the theme button. Unlayered so it beats the browser's default cross-fade. */
+.ds-vt-theme::view-transition-old(root),.ds-vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@keyframes ds-grow-x{from{transform:scaleX(0)}}   /* bars growing in (the old pages' growx / growy) */
+@keyframes ds-grow-y{from{transform:scaleY(0)}}
+@layer utilities{.ds-sr-only{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}   /* visually hidden, still read by screen readers */

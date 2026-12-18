@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>section-bar demo</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js")</script></head>
+<body class="ds-page dd"><div data-reveal><h3>Section bar (scroll: it slides in under the header when the page tabs reach the header; the pill follows the section in view)</h3>
+<div class="ds-wrap">
+  <p><b id="sn-price">₹1,334.70</b> <span class="ds-change ds-change--up ds-change--plain" id="sn-chg">+12.40 (0.94%)</span></p>
+  <nav class="ds-tabs" id="sn-tabs" aria-label="Pages"><a href="#sn-a" aria-current="page">Overview</a><a href="#sn-b">Technicals</a><a href="#sn-c">F&amp;O</a><a href="#sn-d">News</a></nav>
+</div>
+<div class="ds-secbar" data-ds-watch="#sn-tabs"><div class="ds-wrap ds-secbar-in">
+  <div class="ds-secbar-id" aria-hidden="true"><b>Reliance</b><span data-ds-mirror="#sn-price">₹1,334.70</span><span class="ds-change ds-change--up ds-change--plain" data-ds-mirror-change="#sn-chg">+12.40 (0.94%)</span></div>
+  <div class="ds-secbar-pgw"><button class="ds-secbar-pg" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="sn-menu">Overview<i class="ds-icon ds-icon--expand-more" aria-hidden="true"></i></button>
+    <div class="ds-secbar-menu" id="sn-menu" role="menu" hidden><a role="menuitem" href="#sn-a" aria-current="page">Overview</a><a role="menuitem" href="#sn-b">Technicals</a><a role="menuitem" href="#sn-c">F&amp;O</a><a role="menuitem" href="#sn-d">News</a></div></div>
+  <button class="ds-secbar-arrow" type="button" hidden data-dir="-1" aria-label="Scroll sections left"><i class="ds-icon ds-icon--chevron-left" aria-hidden="true"></i></button><nav class="ds-secbar-list" aria-label="Sections of this page"><a href="#sn-a">Performance</a><a href="#sn-b">Market depth</a><a href="#sn-c">Fundamentals</a><a href="#sn-d">Financials</a><a href="#sn-e">Shareholding</a><a href="#sn-f">FAQs</a></nav><button class="ds-secbar-arrow" type="button" hidden data-dir="1" aria-label="Scroll sections right"><i class="ds-icon ds-icon--chevron-right" aria-hidden="true"></i></button>
+</div></div>
+<div class="ds-wrap">
+  <section class="ds-section" id="sn-a"><h2>Performance</h2><p class="ds-prose">Today's range, 52-week range and trading details sit here.</p><p class="ds-prose">Prices are delayed by 15 minutes.</p><p class="ds-prose">The bar above stays under the header once the page tabs have scrolled away.</p></section>
+  <section class="ds-section" id="sn-b"><h2>Market depth</h2><p class="ds-prose">Best bids and offers.</p><p class="ds-prose">Five levels each side.</p><p class="ds-prose">Updated with every trade.</p></section>
+  <section class="ds-section" id="sn-c"><h2>Fundamentals</h2><p class="ds-prose">Valuation and size.</p><p class="ds-prose">Consolidated, in ₹ crore.</p><p class="ds-prose">Source: exchange filings.</p></section>
+  <section class="ds-section" id="sn-d"><h2>Financials</h2><p class="ds-prose">Revenue and profit by year.</p><p class="ds-prose">Quarter by quarter.</p><p class="ds-prose">Annual and quarterly views.</p></section>
+  <section class="ds-section" id="sn-e"><h2>Shareholding</h2><p class="ds-prose">Promoters, institutions and the public.</p><p class="ds-prose">Data as per the latest exchange filings.</p><p class="ds-prose">Quarter by quarter.</p></section>
+  <section class="ds-section" id="sn-f"><h2>FAQs</h2><p class="ds-prose">Answers to common questions.</p><p class="ds-prose">Each answer carries its date.</p><p class="ds-prose">More questions below.</p></section>
+</div>
+<h3>Plain (a page with no price and no sibling pages: the page name and its section links; it slides in once the first section reaches the header)</h3>
+<div class="ds-secbar ds-secbar--plain" data-ds-watch="#sp-a"><div class="ds-wrap ds-secbar-in">
+  <div class="ds-secbar-id" aria-hidden="true"><b>Open Demat Account</b></div>
+  <button class="ds-secbar-arrow" type="button" hidden data-dir="-1" aria-label="Scroll sections left"><i class="ds-icon ds-icon--chevron-left" aria-hidden="true"></i></button><nav class="ds-secbar-list" aria-label="Sections of this page"><a href="#sp-a">Why us</a><a href="#sp-b">Steps</a><a href="#sp-c">Charges</a></nav><button class="ds-secbar-arrow" type="button" hidden data-dir="1" aria-label="Scroll sections right"><i class="ds-icon ds-icon--chevron-right" aria-hidden="true"></i></button>
+</div></div><div class="ds-wrap"><p id="sp-a">Why us</p><p id="sp-b">Steps</p><p id="sp-c">Charges</p></div>
+</div>
+<script src="../dist/design-system.js"></script>
+<script>(function(){var ID="patterns-section-bar",MIN=0;function post(){parent.postMessage({ds:"h",id:ID,h:Math.max(document.documentElement.scrollHeight,MIN)},"*")}
+addEventListener("load",function(){post();setTimeout(post,400)});if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+addEventListener("message",function(e){if(e.data&&e.data.ds==="theme")document.documentElement.setAttribute("data-theme",e.data.theme)});
+document.addEventListener("click",function(e){if(e.target.closest('a[href="#"]'))e.preventDefault()})})()</script>
+<script>if(location.search.indexOf("measure")>-1)addEventListener("load",function(){var s=document.createElement("script");s.src="../tools/measure.js";document.body.appendChild(s)})</script></body></html>

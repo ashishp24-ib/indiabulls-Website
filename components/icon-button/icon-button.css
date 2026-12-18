@@ -1,0 +1,14 @@
+/* icon-button v1.2.0 (plain by default; --outline restores the old pages' ringed round button). Spec: icon-button.md. 40px circle with a 44px tap area. Always needs aria-label. */
+@layer ds{
+.ds-icon-button{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--ctl-sm);height:var(--ctl-sm);padding:0;border:0;border-radius:var(--radius-circle);background:none;color:var(--text-primary);cursor:pointer;transition:background-color var(--duration-fast),transform var(--duration-fast)}
+.ds-icon-button::after{content:"";position:absolute;inset:calc(-1 * var(--space-0-5))}   /* 40 + 2 + 2 = 44px tap */
+.ds-icon-button--outline{box-shadow:inset 0 0 0 1px var(--border-default)}   /* the ring the old pages used for share, alert, watchlist and theme */
+.ds-icon-button--floating{background:var(--bg-surface);box-shadow:var(--shadow-md)}   /* floats over content: the one place a shadow is allowed */
+.ds-icon-button[aria-pressed="true"]{color:var(--text-brand)}
+.ds-icon-button:active{transform:scale(.96)}
+.ds-icon-button:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.ds-icon-button:is(:disabled,[aria-disabled="true"]){opacity:var(--state-disabled-opacity);cursor:not-allowed;pointer-events:none}
+/* theme toggle: both icons in the markup, the one for the other theme shows */
+:root:not([data-theme="dark"]) .ds-icon-button[data-ds-theme-toggle] .ds-icon--light-mode,:root[data-theme="dark"] .ds-icon-button[data-ds-theme-toggle] .ds-icon--dark-mode{display:none}
+@media (hover:hover){.ds-icon-button:hover{background:var(--state-hover)}}
+}
