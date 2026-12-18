@@ -1,8 +1,8 @@
 """The preview's home page: a dashboard of the pages chosen in preview.json, built only from design-system components.   (tools/make_site.py calls it)
 
-It reuses the header and footer of a built page as they are, and prints: the page title block, four figures counted from the built site (stats tiles), a section bar, a filter
-(chips) over the groups, each group's pages as cards, and a short "how to review" list (features). Nothing here is styled by hand: every class is the system's."""
-import glob, gzip, html, json, os, re
+It reuses the header and footer of a built page as they are, and prints: the page title block, four figures counted from the built site (stats tiles), and one table of every page
+(name, area, address, an Open button) that sorts by name, area or address and filters by area (chips). Nothing here is styled by hand: every class is the system's."""
+import glob, html, os, re
 
 E = html.escape
 
@@ -37,15 +37,11 @@ def count(site, pattern): return len(glob.glob(os.path.join(site, pattern), recu
 def stat(label, value, note): return f'<div class="ds-stat"><dt>{E(label)}</dt><dd><span>{value}</span><small>{E(note)}</small></dd></div>'
 
 
-def feature(icon, title, text): return f'<li><span class="ds-features-icon" aria-hidden="true"><i class="ds-icon ds-icon--{icon}"></i></span><div><h3>{E(title)}</h3><p>{E(text)}</p></div></li>'
-
-
-def card(href, title, note, icon, external=False):
-    ic = f'<span class="ds-features-icon" aria-hidden="true"><i class="ds-icon ds-icon--{icon}"></i></span>' if icon else ''
-    return f'<a href="{E(href)}"{" rel=" + chr(34) + "noopener" + chr(34) if external else ""}>{ic}<div><h3>{E(title)}</h3><p>{E(note)}</p></div></a>'
-
-
-def gz_kb(f): return f'{len(gzip.compress(open(f, "rb").read(), 9)) / 1024:.1f} KB'
+def row(gid, area, path, title, note):
+    """One table row: the name (a real link: the whole row opens it), the area, the address and an Open button."""
+    return (f'<tr data-filter="{gid}" data-n="{E(title)}" data-a="{E(area)}" data-u="{E(path)}"><td><span class="ds-table-name"><span><a class="ds-link" href="{E(path)}">{E(title)}</a>'
+            f'<small>{E(note)}</small></span></span></td><td>{E(area)}</td><td>{E(path)}</td>'
+            f'<td><a class="ds-button ds-button--secondary ds-button--sm" href="{E(path)}" aria-label="Open {E(title)}">Open</a></td></tr>')
 
 
 def build(root, site, cfg, page_file, version):
@@ -54,56 +50,34 @@ def build(root, site, cfg, page_file, version):
     head = re.search(r'<a class="ds-skip".*?</header>', tpl, re.S).group(0)
     foot = re.search(r'<footer class="ds-footer">.*?</footer>', tpl, re.S).group(0)
     totop = re.search(r'<a class="ds-icon-button[^"]*ds-to-top".*?</a>', tpl, re.S).group(0)
-    missing = []; chips = ''; secs = ''; shown = 0; repo = cfg['repo']; br = cfg['branch']
-    for g in cfg['groups']:
-        gid = re.sub(r'[^a-z0-9]+', '-', g['title'].lower()).strip('-'); li = ''
+    missing = []; chips = ''; rows = ''; shown = 0
+    hub = open(os.path.join(site, 'calculators', 'index.html'), encoding='utf-8').read()
+    info = {}   # a calculator's address -> (its name, what it does) as the hub's cards say it: the page's own h1 is the long search title
+    for h, name, blurb in re.findall(r'<li data-filter="\w+"><a href="([^"]+)">.*?<h3>(.*?)</h3><p>(.*?)</p></div></a></li>', hub, re.S): info[h.rstrip('/')] = (html.unescape(name), html.unescape(blurb))
+    for g in cfg['groups'] + [dict(title='Design system', pages=cfg['design_system'])]:
+        gid = re.sub(r'[^a-z0-9]+', '-', g['title'].lower()).strip('-'); n = 0
         pages = list(g.get('pages', []))
-        if g.get('auto', '').startswith('/'): pages += auto_pages(site, g['auto'], g.get('icon', ''), g.get('page_note', ''))
+        if g.get('auto', '').startswith('/'): pages += auto_pages(site, g['auto'], '', g.get('page_note', ''))
+        if g.get('auto') == 'calculators':   # every calculator, read from the built site, so a new one appears here without editing preview.json
+            for f in sorted(glob.glob(os.path.join(site, 'calculators', '*', 'index.html'))):
+                path = '/calculators/' + os.path.basename(os.path.dirname(f)) + '/'
+                name, blurb = info.get(path.rstrip('/'), (heading(f), 'Calculator')); pages.append(dict(path=path, title=name, note=blurb))
         for p in pages:
             if not page_file(p['path']): missing.append(p['path']); continue
-            li += f'<li data-filter="{gid}">{card(p["path"], p["title"], p.get("note", ""), p.get("icon"))}</li>'; shown += 1
-        more = ''
-        if g.get('auto') == 'calculators':   # every calculator, in the hub's groups: read from the built hub page, so a new calculator appears here without editing preview.json
-            hub = open(os.path.join(site, 'calculators', 'index.html'), encoding='utf-8').read()
-            for sid, title, blurb, items in re.findall(r'<section class="ds-section" id="(\w+)" data-ds-filter-group><h2>(.*?)</h2><p class="ds-prose">(.*?)</p><ul class="ds-calculator-grid">(.*?)</ul></section>', hub, re.S):
-                items = re.sub(r'data-filter="\w+"', f'data-filter="{gid}"', items); shown += items.count('<li ')
-                more += f'<h3>{title}</h3><p class="ds-prose">{blurb}</p><ul class="ds-calculator-grid">{items}</ul>'
-        chips += f'<button type="button" aria-pressed="false" data-value="{gid}">{E(g["title"])}</button>'
-        secs += f'<section class="ds-section" id="{gid}" data-ds-filter-group><h2>{E(g["title"])}</h2><p class="ds-prose">{E(g.get("note", ""))}</p><ul class="ds-calculator-grid">{li}</ul>{more}</section>\n'
-    ds = ''
-    for p in cfg['design_system']:
-        if not page_file(p['path']): missing.append(p['path']); continue
-        ds += f'<li>{card(p["path"], p["title"], p["note"], p.get("icon"))}</li>'
+            rows += row(gid, g['title'], p['path'], p['title'], p.get('note', '')); n += 1
+        shown += n
+        chips += f'<button type="button" aria-pressed="false" data-value="{gid}">{E(g["title"])} <small>{n}</small></button>'
     pages_n = len([f for f in glob.glob(os.path.join(site, '**', '*.html'), recursive=True) if os.path.relpath(f, site) != 'index.html' and not os.path.relpath(f, site).startswith(('docs' + os.sep, 'dist' + os.sep))])   # the home page itself is not counted
-    comps = len(glob.glob(os.path.join(root, 'components', '*', '*.css'))); pats = len(glob.glob(os.path.join(root, 'patterns', '*', '*.css')))
     stats = ('<dl class="ds-stats ds-stats--tiles ds-stats--read ds-stats--phone-1 ds-stats--web-4">'
              + stat('Pages built', f'{pages_n}', 'in 7 page families')
              + stat('Calculators', f'{count(site, "calculators/*/index.html")}', 'and the hub that lists them')
              + stat('Gold and silver rates', f'{count(site, "gold-rates/**/*.html") + count(site, "silver-rates/**/*.html")}', 'pages: cities, states and India')
-             + stat('Design system', f'{comps} components', f'and {pats} patterns, in light and dark')
+             + stat('Stocks and indices', f'{count(site, "stock/**/*.html") + count(site, "indices/**/*.html")}', 'one stock with five tabs, four indices')
              + '</dl>')
-    dev_stats = ('<dl class="ds-stats ds-stats--tiles ds-stats--read ds-stats--phone-1 ds-stats--web-4">'
-                 + stat('Stylesheet', gz_kb(os.path.join(site, 'dist', 'design-system.css')), 'gzipped, the whole system; budget 35 KB')
-                 + stat('Script', gz_kb(os.path.join(site, 'dist', 'design-system.js')), 'gzipped, no framework')
-                 + stat('Build', 'Python 3', 'no Node and no packages to install')
-                 + stat('Branches', '3', 'main, develop and all-files (with the research folder)')
-                 + '</dl>')
-    dev = ''.join(f'<li>{card(h, t, n, i, True)}</li>' for h, t, n, i in [
-        (repo, 'Repository', 'The code on GitHub. Sign-in needed: it is a private repository.', 'link'),
-        (f'{repo}/blob/{br}/DEVELOPMENT.md', 'Development guide', 'Setup, folders, where to change what, the rules the build enforces and the pull request flow.', 'edit'),
-        (f'{repo}/blob/{br}/vercel.json', 'Preview setup', 'How this preview is built: tools/make_site.py and vercel.json.', 'upload-file'),
-        (f'{repo}/tree/{br}/src', 'Page generators', 'One script for each page family, the calculator engine and the wording.', 'tune')])
-    todo = '<ul class="ds-features ds-features--web-2">' + ''.join(feature(x['icon'], x['title'], x['text']) for x in cfg['before_launch']) + '</ul>'
-    roles = ''.join(f'<li>{card(h, t, n, i)}</li>' for h, t, n, i in [
-        ('#find', 'I am reviewing the pages', f'All {shown} pages, grouped by area, with a filter.', 'visibility'),
-        ('#design-system', 'I design or test', 'Components, patterns, tokens and the rules.', 'tune'),
-        ('#developers', 'I build or run it', 'Repository, setup guide and the build.', 'link'),
-        ('#before-launch', 'What is left before launch', 'Live data, figures to verify and what is not built.', 'info')])
-    links = ''.join(f'<a href="#{i}">{E(t)}</a>' for i, t in [('find', 'Review the pages'), ('design-system', 'Design system'), ('developers', 'For developers'), ('before-launch', 'Before launch')])
-    bar = ('<div class="ds-secbar ds-secbar--plain" data-ds-watch="#find"><div class="ds-wrap ds-secbar-in"><div class="ds-secbar-id" aria-hidden="true"><b>Preview</b></div>'
-           '<button class="ds-secbar-arrow" type="button" hidden data-dir="-1" aria-label="Scroll sections left"><i class="ds-icon ds-icon--chevron-left" aria-hidden="true"></i></button>'
-           f'<nav class="ds-secbar-list" aria-label="Sections of this page">{links}</nav>'
-           '<button class="ds-secbar-arrow" type="button" hidden data-dir="1" aria-label="Scroll sections right"><i class="ds-icon ds-icon--chevron-right" aria-hidden="true"></i></button></div></div>')
+    table = ('<div class="ds-card ds-card--flush"><div class="ds-table ds-table--text" role="region" aria-label="Every page in this preview" tabindex="0"><table data-ds-sort data-ds-rowlink><caption class="ds-sr-only">Every page in this preview, with its area and address</caption>'
+             '<thead><tr><th scope="col" aria-sort="none"><button type="button" data-key="n">Page</button></th><th scope="col" aria-sort="none"><button type="button" data-key="a">Area</button></th>'
+             '<th scope="col" aria-sort="none"><button type="button" data-key="u">Address</button></th><th scope="col"><span class="ds-sr-only">Open</span></th></tr></thead>'
+             f'<tbody>{rows}</tbody></table></div></div>')
     foot_note = 'Preview' + (f' of commit {version}' if version else '') + '. Figures are estimates for the inputs entered, not advice. Investments in the securities market are subject to market risks.'
     doc = ('<!DOCTYPE html>\n<html lang="en-IN" data-theme="light">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n'
            f'<title>{E(cfg["title"])} | Indiabulls Securities</title>\n<meta name="robots" content="noindex, nofollow">\n'
@@ -113,13 +87,9 @@ def build(root, site, cfg, page_file, version):
            '<link rel="stylesheet" href="/dist/design-system.css">\n</head>\n<body class="ds-page">\n<a class="ds-skip" href="#main">Skip to main content</a>\n'
            + head.split('</a>', 1)[1] + '\n<div class="ds-wrap"><div class="ds-layout ds-layout--full ds-layout--spacious">\n<main id="main">\n'
            f'<section id="top" aria-label="Preview"><div class="ds-price-block"><h1 class="ds-price-block-title">{E(cfg["title"])} <span>{E(cfg.get("subtitle", ""))}</span></h1><p class="ds-price-block-lead">{E(cfg["intro"])}</p></div></section>\n'
-           f'<section class="ds-section" id="start"><h2 class="ds-sr-only">Where to start</h2><ul class="ds-calculator-grid">{roles}</ul></section>\n'
-           f'<section class="ds-section" id="overview"><h2 class="ds-sr-only">Overview</h2>{stats}</section>\n{bar}\n'
-           f'<section class="ds-section" id="find"><h2>Review the pages</h2><p class="ds-prose">Every page built so far. Pick an area, or show all.</p><div class="ds-chips" data-ds-chipfilter="#preview-list" role="group" aria-label="Filter pages by area"><button type="button" aria-pressed="true" data-value="all">All {shown}</button>{chips}</div></section>\n'
-           f'<div id="preview-list">{secs}</div>\n<p class="ds-asof" data-ds-empty hidden>No pages match this filter.</p>\n'
-           f'<section class="ds-section" id="design-system"><h2>Design system</h2><p class="ds-prose">For designers and testers: the components, patterns and rules every page is built from.</p><ul class="ds-calculator-grid">{ds}</ul></section>\n'
-           f'<section class="ds-section" id="developers"><h2>For developers</h2><p class="ds-prose">The code, how to run it and what it weighs.</p>{dev_stats}<ul class="ds-calculator-grid">{dev}</ul></section>\n'
-           f'<section class="ds-section" id="before-launch"><h2>Before launch</h2><p class="ds-prose">What this preview does not yet have, so nobody mistakes it for the finished site.</p>{todo}</section>\n'
+           f'<section class="ds-section" id="overview"><h2 class="ds-sr-only">Overview</h2>{stats}</section>\n'
+           f'<section class="ds-section" id="pages"><h2>All pages</h2><div class="ds-chips" data-ds-chipfilter="#preview-list" role="group" aria-label="Filter pages by area"><button type="button" aria-pressed="true" data-value="all">All <small>{shown}</small></button>{chips}</div>\n'
+           f'<div id="preview-list">{table}</div>\n<p class="ds-asof" data-ds-empty hidden>No pages match this filter.</p></section>\n'
            f'<p class="ds-asof">{E(foot_note)}</p>\n</main>\n</div></div>\n'
            f'{foot}\n{totop}\n<script src="/dist/design-system.js"></script>\n</body>\n</html>\n')
     return doc, missing

@@ -1,9 +1,9 @@
 {
   "title": "Preview dashboard",
-  "intro": "One place for everyone: review the pages, explore the design system or find the code. This is a preview, not the live site.",
+  "intro": "Every page built so far. Sort by page or area, filter by area, and open any page.",
   "groups": [
     {
-      "title": "Start here",
+      "title": "Product pages",
       "note": "The two product pages.",
       "pages": [
         {
@@ -48,7 +48,7 @@
       "page_note": "Rates, chart, tables and FAQs"
     },
     {
-      "title": "Stock overview",
+      "title": "Stocks",
       "note": "Reliance Industries, with its five tabs.",
       "auto": "/stock",
       "icon": "candlestick-chart",
@@ -62,7 +62,7 @@
       "page_note": "Indian and global indices"
     }
   ],
-  "subtitle": "pages, design system and code",
+  "subtitle": "pages built so far",
   "repo": "https://github.com/ashishp24-ib/indiabulls-Website",
   "branch": "develop",
   "design_system": [
@@ -107,28 +107,6 @@
       "title": "Changelog",
       "note": "What changed in each release.",
       "icon": "event"
-    }
-  ],
-  "before_launch": [
-    {
-      "icon": "monitoring",
-      "title": "Live data is not connected",
-      "text": "Quotes, charts, indices and gold and silver rates are figures built into the pages. The feeds are not connected yet."
-    },
-    {
-      "icon": "check-circle",
-      "title": "Figures need a review",
-      "text": "Tax slabs, interest rates and scheme figures in the calculators need a finance and compliance check before launch."
-    },
-    {
-      "icon": "calendar-month",
-      "title": "Two calculators are not built",
-      "text": "Currency Converter needs an exchange-rate source and APY needs the official contribution chart."
-    },
-    {
-      "icon": "link",
-      "title": "Some links do not open here",
-      "text": "Links to the blog, mutual funds and other pages of the live site lead nowhere on this preview. A few city rate pages link to tabs that are not built."
     }
   ]
 }
