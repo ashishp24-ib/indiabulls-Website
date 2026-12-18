@@ -3,38 +3,30 @@
 
 Writes site/ from the built pages and the design system: every page folder of pages/ at the root (site/calculators/..., site/gold-rates/...) and dist/ as site/dist.
 A page links to its CSS and script with a path that climbs out of its folder and enters dist/ (../../../dist/design-system.css); on a site whose root holds the page
-folders and dist/, that path lands on /dist whatever the depth, so no page needs rewriting. A landing page lists the pages chosen in preview.json for a reviewer. The check at the end
+folders and dist/, that path lands on /dist whatever the depth, so no page needs rewriting. docs/ (the documentation site) is copied with its links rewritten. A landing page, a dashboard for reviewers, designers and developers, is built from preview.json. The check at the end
 opens every page's relative file links: a missing file under dist/ fails the build; a link to a page that was not built (the gold and silver pages are written for a sample of
 places, so a city outside it links to tabs that do not exist) is listed as a warning. Root links (/blog, /mf) point at other parts of the live site and are only counted.
 This copies the pages as they are in the repository: run python3 build.py (or --no-audit) first when the sources changed."""
 import glob, html, json, os, posixpath, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PAGES, DIST, SITE = (os.path.join(ROOT, d) for d in ('pages', 'dist', 'site'))
 
 def page_file(path):
     """The built file for an address (/calculators/sip-calculator is site/calculators/sip-calculator/index.html), or None."""
+    if path.endswith('.html') and os.path.isfile(SITE + path): return SITE + path
     for f in (os.path.join(SITE, path.strip('/'), 'index.html'), os.path.join(SITE, path.strip('/') + '.html')):
         if os.path.isfile(f): return f
 
 
 def landing():
-    """The page a reviewer opens first: the pages listed in preview.json, in its groups and order. Edit that file to change what the preview shows; an address that is not built fails the build.
-    Every built page is still served (the pages link to each other), the list only says where to start."""
-    cfg = json.load(open(os.path.join(ROOT, 'preview.json'), encoding='utf-8')); gone = []; secs = ''
-    for g in cfg['groups']:
-        li = ''
-        for p in g['pages']:
-            if not page_file(p['path']): gone.append(p['path']); continue
-            icon = f'<span class="ds-features-icon" aria-hidden="true"><i class="ds-icon ds-icon--{p["icon"]}"></i></span>' if p.get('icon') else ''
-            li += f'<li><a href="{html.escape(p["path"])}">{icon}<div><h3>{html.escape(p["title"])}</h3><p>{html.escape(p.get("note", ""))}</p></div></a></li>'
-        secs += f'<section class="ds-section"><h2>{html.escape(g["title"])}</h2><p class="ds-prose">{html.escape(g.get("note", ""))}</p><ul class="ds-calculator-grid">{li}</ul></section>\n'
-    if gone: sys.exit('preview.json lists pages that are not built:\n  ' + '\n  '.join(gone))
-    ver = os.environ.get('VERCEL_GIT_COMMIT_SHA', '')[:7]
-    foot = 'Preview' + (f' of commit {ver}' if ver else '') + '. Figures are estimates for the inputs entered, not advice. Investments in the securities market are subject to market risks.'
-    return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">'
-            f'<title>{html.escape(cfg["title"])}</title><link rel="stylesheet" href="/dist/design-system.css"></head><body class="ds-page"><div class="ds-wrap"><div class="ds-layout ds-layout--full ds-layout--spacious"><main id="main">'
-            f'<section id="top"><div class="ds-price-block"><h1 class="ds-price-block-title">{html.escape(cfg["title"])}</h1><p class="ds-price-block-lead">{html.escape(cfg["intro"])}</p></div></section>\n'
-            f'{secs}<p class="ds-asof">{html.escape(foot)}</p></main></div></div></body></html>')
+    """The page a reviewer opens first: a dashboard of the pages listed in preview.json (tools/preview_page.py prints it, from design-system components only).
+    Edit preview.json to change what it shows; an address that is not built fails the build. Every built page is still served (the pages link to each other): the list only says where to start."""
+    import preview_page
+    cfg = json.load(open(os.path.join(ROOT, 'preview.json'), encoding='utf-8'))
+    doc, missing = preview_page.build(ROOT, SITE, cfg, page_file, os.environ.get('VERCEL_GIT_COMMIT_SHA', '')[:7])
+    if missing: sys.exit('preview.json lists pages that are not built:\n  ' + '\n  '.join(missing))
+    return doc
 
 
 def check():
@@ -42,7 +34,7 @@ def check():
     bad = []; roots = 0; n = 0
     for f in glob.glob(os.path.join(SITE, '**', '*.html'), recursive=True):
         rel = '/' + os.path.relpath(f, SITE).replace(os.sep, '/'); here = posixpath.dirname(rel); n += 1
-        for u in re.findall(r'(?:href|src)="([^"#?]+)', open(f, encoding='utf-8').read()):
+        for u in re.findall(r'(?:href|src)="([^"#?]+)', re.sub(r'&lt;.*?&gt;', '', open(f, encoding='utf-8').read())):   # markup shown as an example is text, not a link
             if re.match(r'(?:[a-z]+:|//|data:|mailto:|tel:)', u): continue
             if u.startswith('/'): roots += 1; continue
             p = posixpath.normpath(posixpath.join(here, u))
@@ -51,10 +43,25 @@ def check():
     return n, roots, bad
 
 
+def copy_docs():
+    """The documentation site, for designers and developers: links to pages become the preview's addresses, links to source files become links into the repository."""
+    cfg = json.load(open(os.path.join(ROOT, 'preview.json'), encoding='utf-8')); repo = f"{cfg['repo']}/blob/{cfg['branch']}/"
+    shutil.copytree(os.path.join(ROOT, 'docs'), os.path.join(SITE, 'docs'), ignore=shutil.ignore_patterns('*.md', '*.py', '.DS_Store'))
+    os.makedirs(os.path.join(SITE, 'tools'), exist_ok=True); [shutil.copyfile(os.path.join(ROOT, 'tools', n), os.path.join(SITE, 'tools', n)) for n in ('audit.js', 'measure.js')]   # the docs and their demos load these on request
+    for f in glob.glob(os.path.join(SITE, 'docs', '**', '*.html'), recursive=True):
+        t = open(f, encoding='utf-8').read()
+        t = re.sub(r'(href|src)="(?:\.\./)+pages/([^"#]*?)(?:/index)?\.html(#[^"]*)?"', lambda m: f'{m.group(1)}="/{m.group(2)}{m.group(3) or ""}"', t)
+        t = re.sub(r'(href|src)="(?:\.\./)+pages/([^"#]*)"', lambda m: f'{m.group(1)}="/{m.group(2)}"', t)   # the pictures the demos load from the pages' folders
+        t = re.sub(r'href="(?:\.\./)+((?:components|foundations|patterns|tools|src)/[^"]*|[A-Za-z_]+\.md)"', lambda m: f'href="{repo}{m.group(1)}" rel="noopener"', t)
+        t = re.sub(r'href="([A-Za-z_]+\.md)"', lambda m: f'href="{repo}{"docs/" if os.path.exists(os.path.join(ROOT, "docs", m.group(1))) else ""}{m.group(1)}" rel="noopener"', t)   # a document named without a folder
+        open(f, 'w', encoding='utf-8').write(t)
+
+
 def main():
     shutil.rmtree(SITE, ignore_errors=True)
     shutil.copytree(PAGES, SITE, ignore=shutil.ignore_patterns('*.py', '*.txt', '*.json', '.DS_Store'))
     shutil.copytree(DIST, os.path.join(SITE, 'dist'))
+    copy_docs()
     open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8').write(landing())
     n, roots, bad = check()
     print(f'site/: {n} pages, dist/ and a landing page; {roots:,} root links point at other parts of the live site')
