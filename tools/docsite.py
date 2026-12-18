@@ -304,6 +304,7 @@ def doc_page(title, mdfile, items, current, intro=''):
 
 def index_page(items):
     css = open(os.path.join(ROOT, 'dist', 'design-system.css'), 'rb').read() if os.path.exists(os.path.join(ROOT, 'dist', 'design-system.css')) else b''
+    budget = re.search(r'^BUDGET_KB = (\d+)', open(os.path.join(ROOT, 'build.py')).read(), re.M).group(1)   # one source for the number: build.py
     gz = len(gzip.compress(css, 9)) / 1024
     ver = (re.search(r'## (\d+\.\d+\.\d+)', read('CHANGELOG.md')) or [0, ''])[1]
     prim, light, dark, shared = tokens(); icons = json.load(open(os.path.join(ROOT, 'foundations', 'icons', 'icons.json')))
@@ -311,7 +312,7 @@ def index_page(items):
     rows = ''.join('<tr><td><a href="%s">%s</a></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (i['href'], i['name'], i['kind'][:-1], esc(i['ver']), esc(i['status']), esc(i['since'])) for i in items)
     body = f"""<h1>Indiabulls Securities design system</h1>
 <p class="dg-lead">One set of tokens, components and patterns for the stock pages. Simple and clean, with honest data, meaning next to every number, speed, accessibility, and a few signature features of our own: the dotted price chart, the coloured range scale and the motion. Version {esc(ver)}.</p>
-<div class="dg-stats"><div><b>{nc}</b><span>components</span></div><div><b>{npat}</b><span>patterns</span></div><div><b>{len(icons)}</b><span>icons</span></div><div><b>{len(light) + len(shared)}</b><span>design tokens</span></div><div><b>{gz:.1f} KB</b><span>CSS, gzipped (budget 30)</span></div></div>
+<div class="dg-stats"><div><b>{nc}</b><span>components</span></div><div><b>{npat}</b><span>patterns</span></div><div><b>{len(icons)}</b><span>icons</span></div><div><b>{len(light) + len(shared)}</b><span>design tokens</span></div><div><b>{gz:.1f} KB</b><span>CSS, gzipped (budget {budget})</span></div></div>
 <h2 id="start">Start</h2><ul class="dg-links"><li><a href="foundations.html">Foundations</a>: colour, type, spacing, shape, motion, layout, icons</li><li><a href="direction.html">Direction</a>: what the design should feel like, and where we aim to beat other brokers</li><li><a href="process.html">Process and gates</a>: how a component is finished, and the checks that run on every build</li><li><a href="changelog.html">Changelog</a> · <a href="parity.html">Old page check</a></li></ul>
 <h2 id="use">Use it in a page</h2><pre><code>&lt;head&gt;
   &lt;link rel="stylesheet" href="dist/design-system.css"&gt;
