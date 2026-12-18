@@ -3,7 +3,7 @@
 
 Writes site/ from the built pages and the design system: every page folder of pages/ at the root (site/calculators/..., site/gold-rates/...) and dist/ as site/dist.
 A page links to its CSS and script with a path that climbs out of its folder and enters dist/ (../../../dist/design-system.css); on a site whose root holds the page
-folders and dist/, that path lands on /dist whatever the depth, so no page needs rewriting. docs/ (the documentation site) is copied with its links rewritten. A landing page, a dashboard for reviewers, designers and developers, is built from preview.json. The check at the end
+folders and dist/, that path lands on /dist whatever the depth, so no page needs rewriting. docs/ (the documentation site) is copied with its links rewritten. A landing page, a dashboard of figures and a table of every page, is built from preview.json. The check at the end
 opens every page's relative file links: a missing file under dist/ fails the build; a link to a page that was not built (the gold and silver pages are written for a sample of
 places, so a city outside it links to tabs that do not exist) is listed as a warning. Root links (/blog, /mf) point at other parts of the live site and are only counted.
 This copies the pages as they are in the repository: run python3 build.py (or --no-audit) first when the sources changed."""
