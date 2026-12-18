@@ -56,6 +56,13 @@ Open a page straight from disk, for example `pages/calculators/sip-calculator/in
 ## Stock and indices pages need the previous project
 Their data comes from the old project, expected beside this folder as `../Website`. If it is not there, the build says so and keeps the stock and indices pages already in `pages/`. Everything else (calculators, gold, silver, pricing, open demat) rebuilds without it.
 
+## Preview on Vercel
+`python3 tools/make_site.py` writes `site/` (the pages at the root and `dist/` as `/dist`, plus a landing page) and checks that every page finds its CSS, script, fonts and images. `vercel.json` runs it as the build command, serves `site/` with clean URLs (`/calculators/sip-calculator`) and sends `X-Robots-Tag: noindex, nofollow` on every response.
+- In Vercel: Add New Project, import this repository, framework preset Other; leave the build settings as they are (they come from `vercel.json`). Each branch and pull request then gets its own preview address.
+- The script copies the pages as committed: run `python3 build.py --no-audit` and commit the result first when a source changed.
+- Remove the `noindex` header from `vercel.json` only when the pages go live on the real domain. Every page's canonical link already names `https://www.indiabullssecurities.com/...`.
+- Links to other parts of the live site (`/blog`, `/mf`, `/stocks`) do not exist in a preview. The gold and silver pages are built for a sample of places, so a few city pages (Pune) link to tabs that were not built; the script lists them as a warning.
+
 ## Pull requests
 1. Branch from `develop`: `git checkout -b feature/<short-name>`.
 2. Make the change in the source (never in a generated file), add a line to `CHANGELOG.md` and bump the version in the component's spec if a component changed.

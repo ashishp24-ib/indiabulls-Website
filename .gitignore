@@ -5,3 +5,6 @@ __pycache__/
 __*
 *.check.html
 node_modules/
+
+# The folder a static host serves, written by tools/make_site.py
+site/
