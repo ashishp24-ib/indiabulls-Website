@@ -25,7 +25,7 @@ def auto_pages(site, prefix, icon, page_note):
         files = sorted(folders[d], key=lambda f: (os.path.basename(f) != 'index.html', f))
         for f in files:
             rel = '/' + os.path.relpath(f, site).replace(os.sep, '/'); stem = os.path.basename(f)[:-5]
-            url = rel[:-len('/index.html')] if stem == 'index' else rel[:-5]
+            url = rel[:-len('index.html')] if stem == 'index' else rel   # a folder's own page at its folder address (with the slash), a tab as its file: the pages' tab links are relative files
             note = page_note if len(files) == 1 else (f'Overview, with {len(files) - 1} tabs' if stem == 'index' else 'Tab: ' + TABS.get(stem, stem.replace('-', ' ').capitalize()))
             out.append(dict(path=url or '/', title=heading(f), note=note, icon=icon))
     return out
