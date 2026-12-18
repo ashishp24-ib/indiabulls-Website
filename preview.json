@@ -1,0 +1,47 @@
+{
+  "title": "Indiabulls Securities: pages for review",
+  "intro": "Built from the new design system. Open a page, try the calculators and tell us what to change. This is a preview, not the live site.",
+  "groups": [
+    {
+      "title": "Start here",
+      "note": "The two product pages.",
+      "pages": [
+        { "path": "/open-demat-account", "title": "Open Demat Account", "note": "Product page: why open, the steps, the charges and the FAQs.", "icon": "account-balance-wallet" },
+        { "path": "/pricing", "title": "Pricing", "note": "Brokerage and charges, with a worked example.", "icon": "info" }
+      ]
+    },
+    {
+      "title": "Calculators",
+      "note": "44 calculators; these are the ones to try first.",
+      "pages": [
+        { "path": "/calculators", "title": "All calculators", "note": "The hub: five groups and a filter.", "icon": "tune" },
+        { "path": "/calculators/sip-calculator", "title": "SIP Calculator", "note": "Monthly SIP: chart, table and what-if cards.", "icon": "calendar-month" },
+        { "path": "/calculators/step-up-sip-calculator", "title": "Step-Up SIP Calculator", "note": "A SIP that rises every year.", "icon": "show-chart" },
+        { "path": "/calculators/lumpsum-calculator", "title": "Lumpsum Calculator", "note": "A one-time investment.", "icon": "pie-chart" },
+        { "path": "/calculators/home-loan-emi-calculator", "title": "Home Loan EMI Calculator", "note": "EMI, interest and the yearly split.", "icon": "home" },
+        { "path": "/calculators/income-tax-calculator", "title": "Income Tax Calculator", "note": "Old and new regime, deductions and tax already paid.", "icon": "account-balance-wallet" },
+        { "path": "/calculators/in-hand-salary-calculator", "title": "In-Hand Salary Calculator", "note": "From CTC to take-home pay.", "icon": "person" },
+        { "path": "/calculators/brokerage-calculator", "title": "Brokerage Calculator", "note": "The cost of a trade before you place it.", "icon": "candlestick-chart" }
+      ]
+    },
+    {
+      "title": "Gold and silver rates",
+      "note": "Rate pages with chart, tabs and calculators.",
+      "pages": [
+        { "path": "/gold-rates", "title": "Gold rates in India", "note": "The India page, with every city and state.", "icon": "star" },
+        { "path": "/gold-rates/gold-rate-today-in-mumbai", "title": "Gold rate in Mumbai", "note": "The full five-tab city page.", "icon": "star" },
+        { "path": "/silver-rates", "title": "Silver rates in India", "note": "The India page for silver.", "icon": "star" }
+      ]
+    },
+    {
+      "title": "Markets",
+      "note": "Stock and index pages.",
+      "pages": [
+        { "path": "/stock/reliance-industries-ltd", "title": "Stock overview: Reliance Industries", "note": "Price, chart, financials, shareholding and FAQs.", "icon": "candlestick-chart" },
+        { "path": "/stock/reliance-industries-ltd/technicals", "title": "Reliance Industries: technicals", "note": "Meters, pivots and moving averages.", "icon": "monitoring" },
+        { "path": "/indices", "title": "Indices", "note": "Indian and global indices, with the globe.", "icon": "bar-chart" },
+        { "path": "/indices/nifty-50", "title": "Nifty 50", "note": "Overview, technicals and F&O tabs.", "icon": "show-chart" }
+      ]
+    }
+  ]
+}

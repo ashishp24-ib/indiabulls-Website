@@ -3,22 +3,38 @@
 
 Writes site/ from the built pages and the design system: every page folder of pages/ at the root (site/calculators/..., site/gold-rates/...) and dist/ as site/dist.
 A page links to its CSS and script with a path that climbs out of its folder and enters dist/ (../../../dist/design-system.css); on a site whose root holds the page
-folders and dist/, that path lands on /dist whatever the depth, so no page needs rewriting. A landing page lists the families for a reviewer. The check at the end
+folders and dist/, that path lands on /dist whatever the depth, so no page needs rewriting. A landing page lists the pages chosen in preview.json for a reviewer. The check at the end
 opens every page's relative file links: a missing file under dist/ fails the build; a link to a page that was not built (the gold and silver pages are written for a sample of
 places, so a city outside it links to tabs that do not exist) is listed as a warning. Root links (/blog, /mf) point at other parts of the live site and are only counted.
 This copies the pages as they are in the repository: run python3 build.py (or --no-audit) first when the sources changed."""
-import glob, html, os, posixpath, re, shutil, sys
+import glob, html, json, os, posixpath, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES, DIST, SITE = (os.path.join(ROOT, d) for d in ('pages', 'dist', 'site'))
-FAMILIES = [('Calculators', '/calculators'), ('Gold rates', '/gold-rates'), ('Silver rates', '/silver-rates'), ('Indices', '/indices'),
-            ('Stock overview', '/stock/reliance-industries-ltd'), ('Pricing', '/pricing'), ('Open demat account', '/open-demat-account')]
+
+def page_file(path):
+    """The built file for an address (/calculators/sip-calculator is site/calculators/sip-calculator/index.html), or None."""
+    for f in (os.path.join(SITE, path.strip('/'), 'index.html'), os.path.join(SITE, path.strip('/') + '.html')):
+        if os.path.isfile(f): return f
 
 
 def landing():
-    items = ''.join(f'<li><a href="{u}">{html.escape(n)}</a></li>' for n, u in FAMILIES if os.path.exists(os.path.join(SITE, u.lstrip('/'), 'index.html')))
+    """The page a reviewer opens first: the pages listed in preview.json, in its groups and order. Edit that file to change what the preview shows; an address that is not built fails the build.
+    Every built page is still served (the pages link to each other), the list only says where to start."""
+    cfg = json.load(open(os.path.join(ROOT, 'preview.json'), encoding='utf-8')); gone = []; secs = ''
+    for g in cfg['groups']:
+        li = ''
+        for p in g['pages']:
+            if not page_file(p['path']): gone.append(p['path']); continue
+            icon = f'<span class="ds-features-icon" aria-hidden="true"><i class="ds-icon ds-icon--{p["icon"]}"></i></span>' if p.get('icon') else ''
+            li += f'<li><a href="{html.escape(p["path"])}">{icon}<div><h3>{html.escape(p["title"])}</h3><p>{html.escape(p.get("note", ""))}</p></div></a></li>'
+        secs += f'<section class="ds-section"><h2>{html.escape(g["title"])}</h2><p class="ds-prose">{html.escape(g.get("note", ""))}</p><ul class="ds-calculator-grid">{li}</ul></section>\n'
+    if gone: sys.exit('preview.json lists pages that are not built:\n  ' + '\n  '.join(gone))
+    ver = os.environ.get('VERCEL_GIT_COMMIT_SHA', '')[:7]
+    foot = 'Preview' + (f' of commit {ver}' if ver else '') + '. Figures are estimates for the inputs entered, not advice. Investments in the securities market are subject to market risks.'
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">'
-            '<title>Preview: Indiabulls Securities pages</title><link rel="stylesheet" href="/dist/design-system.css"></head>'
-            f'<body><main class="ds-prose"><h1>Preview</h1><p>Pages built from the design system. Not the live site.</p><ul>{items}</ul></main></body></html>')
+            f'<title>{html.escape(cfg["title"])}</title><link rel="stylesheet" href="/dist/design-system.css"></head><body class="ds-page"><div class="ds-wrap"><div class="ds-layout ds-layout--full ds-layout--spacious"><main id="main">'
+            f'<section id="top"><div class="ds-price-block"><h1 class="ds-price-block-title">{html.escape(cfg["title"])}</h1><p class="ds-price-block-lead">{html.escape(cfg["intro"])}</p></div></section>\n'
+            f'{secs}<p class="ds-asof">{html.escape(foot)}</p></main></div></div></body></html>')
 
 
 def check():
