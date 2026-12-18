@@ -1,0 +1,299 @@
+######## angelone-kc.html
+TITLE: How to Open Demat Account Online? Account Opening Process | Angel One
+META: Complete guide on How to open demat account online in simple steps. Read on to learn demat account opening procedure at Angel One and start investing in share market.
+CANON: https://www.angelone.in/knowledge-center/demat-account/how-to-open-demat-account | ROBOTS: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1
+H1 How to Open Demat Account: Step-by-Step Guide, Benefits, Why You Need It
+H2 Key Takeaways | Who can Open a Demat Account? | Documents Needed to Open Demat Account | How to Open Demat Account Online: Step-by-Step Guide | Understanding Demat Account Number Formats: CDSL vs NSDL | Optional Authorisations: PoA vs DDPI | Demat Account Opening Charges | Do You Need a Broker to Open Demat Account? | Depository vs Depository Participant: What is the Difference? | How Is a BSDA Different From a Regular Demat Account? | Nomination, Regulatory Compliance and Security | How to Check Your Demat Account Balance, Holdings? | Unbundling Demat and Trading Accounts | Conclusion | FAQs | Open Free Demat Account! | Enjoy ₹0 Account Opening Charges
+H3 Step 1: Select Depository Participant (DP) | Step 2: Initiate Online Application | Step 3: Submit Mandatory KYC Details | Step 4: Complete Aadhaar e-KYC Verification | Step 5: Do In-Person Verification (IPV) | Step 6: e-Sign Application Form | First option: Via Broker Trading App | Second option: Via Depository Portals (CDSL / NSDL) | Third option: Download Consolidated Account Statement (CAS) | What is a Demat account? | Can I open a Demat account myself? | Is it necessary to open a Demat account with a broker? | What is the difference between a Demat account and Trading account? | What documents are needed for a Demat account? | Can you trade using a Demat account? | What is Power of Attorney (POA) in Demat account? | How can an NRI open a Repatriable or Non-Repatriable Demat Account?
+SCHEMA: ['Answer', 'Article', 'FAQPage', 'ImageObject', 'Organization', 'Person', 'Question', 'VideoObject', 'WebPage']
+FAQ-LD (8): What is a Demat account? || Can I open a Demat account myself? || Is it necessary to open a Demat account with a broker? || What is the difference between a Demat account and Trading account? || What documents are needed for a Demat account? || Can you trade using a Demat account? || What is Power of Attorney (POA) in Demat account? || How can an NRI open a Repatriable or Non-Repatriable Demat Account?
+WORDS: 3709
+FORMS: 2 INPUTS: [(None, None, None), ('number', 'mobile', 'Enter Mobile Number'), ('submit', None, None), ('number', 'mobile', 'Enter your mobile number'), ('submit', None, None), ('image', None, None)]
+BUTTONS: ['View More', 'Trade & Invest', 'Learn', 'Products', 'News', 'More', 'Trade & Invest', 'Learn', 'Products', 'News', 'More']
+IFRAMES: ['https://www.googletagmanager.com/ns.html?id=GTM-NNZ26S'] VIDEO: 0 youtube refs: 3
+TABLES: 5
+
+######## angelone.html
+TITLE: Open Demat Account - Free Demat & Trading Account Online | Angel One
+META: Open a Free Demat Account online with Angel One. Join 4 Cr+ happy customers with free paperless account opening and brokerage starting at ₹20 per order.
+CANON: https://www.angelone.in/open-demat-account | ROBOTS: index, follow, max-video-preview:max-video-preview:-1, max-image-preview:max-image-preview:large, max-snippet:max-snippet:-1
+H1 Open Demat Account
+H2 Why Open Demat Account with AngelOne | How to Open Demat Account Online? | Documents Required for Opening Demat Account | Investment Options | Start your investment journey with AngelOne | Benefits & Features of Opening an Angel One Demat Account | Learn More About Angel One Demat Account | What People Say About Us | FAQs | Open Free Demat Account!
+H3 Trust | Quick Onboarding | Simplified Trading | Advisory | Competent Brokerage | Demat Account Explained | Demat Account Charges | How to Transfer Shares | What types of Demat and trading accounts can I open with Angel One? | What are the charges for opening an account? Is it free? | Who can open a Demat Account? | Can an NRI Open Demat Account? | Is nomination facility available in Demat Account? | Can I open multiple demat accounts? | Can Demat Account be open jointly? | Can Demat Account be transferred? | Do I require a demat account for SIP? | What are the types of securities one can hold in a Demat account? | Can I hold mutual funds in a Demat account? | Can we withdraw money from the Demat account? | Can I apply for IPOs using a Demat Account? | What Is the Difference Between a Demat and a Trading Account? | Can I open a demat account without a bank account?
+SCHEMA: ['Answer', 'FAQPage', 'HowTo', 'HowToStep', 'ImageObject', 'Organization', 'PARSE-ERR', 'Question', 'VideoObject', 'WebPage']
+FAQ-LD (15): What types of Demat and trading accounts can I open with Angel One? || What are the charges for opening an account? Is it free? || Who can open a Demat Account? || Can an NRI Open Demat Account? || Is nomination facility available in Demat Account? || Can I open multiple demat accounts? || Can Demat Account be open jointly? || Can Demat Account be transferred? || Do I require a demat account for SIP? || What are the types of securities one can hold in a Demat account? || Can I hold mutual funds in a Demat account? || Can we withdraw money from the Demat account? || Can I apply for IPOs using a Demat Account? || What Is the Difference Between a Demat and a Trading Account? || Can I open a demat account without a bank account?
+WORDS: 2314
+FORMS: 3 INPUTS: [('tel', 'mobile', 'Enter your Mobile no'), ('submit', None, None), ('tel', 'mobile', 'Enter Mobile Number'), ('number', 'mobile', 'Enter Mobile Number')]
+BUTTONS: ['►', 'Proof of Identity', 'Proof of Address', 'Get Free Demat Account', '×', 'Open Free Demat Account', 'Get Free Demat Account', 'Get Free Demat Account', 'Trade & Invest', 'Learn', 'Products', 'News', 'More', 'Trade & Invest', 'Learn', 'Products', 'News', 'More']
+IFRAMES: ['https://www.googletagmanager.com/ns.html?id=GTM-NNZ26S'] VIDEO: 0 youtube refs: 10
+TABLES: 0
+
+######## bajaj.html
+TITLE: Open Demat Account Online - Start Investing Today
+META: Open a demat account online in minutes. zero account opening charge, low brokerage from Rs. 10/order*, NSE and BSE access. Trusted by 3M+ active investors.
+CANON: https://www.bajajfinserv.in/open-demat-account | ROBOTS: index, follow
+H1 Open a Demat Account
+H2 Key Features | Key Features | Features and benefits of opening a Demat account | Eligibility criteria and documents required to open a Demat account | How to open a Demat account | Fees and charges for opening a Demat account online | Common terms of Demat account | Facilities offered by a Demat account | Additional features of Demat account | Things to know before you open Demat account online | Frequently asked questions | Standard Disclaimer
+H3 You are here | Related Links | Disclaimer
+SCHEMA: ['Answer', 'BreadcrumbList', 'FAQPage', 'ListItem', 'Question']
+FAQ-LD (14): What is a Demat account? || What are the types of Demat accounts that you can open? || Are shares held in a Demat account transferable? || What kind of securities can be kept in a Demat account? || Do you need a Demat account to apply for an IPO in India? || Is there an option to open a joint Demat account? || Do I need a Demat account for SIP? || Can I open a Demat account online? || Is Demat tax-free? || Can I delete my Demat account? || Can I transfer my Demat account? || How do I open a Demat account? || How much time does it take to open a Demat account on Bajaj Broking? || Am I eligible to open a Demat account on Bajaj Broking?
+WORDS: 3610
+FORMS: 1 INPUTS: [('text', None, 'Search Bajaj Finance')]
+BUTTONS: ['Notifications', 'English', 'Notifications', 'Partners', 'Menu', 'Menu', 'Get on EMI', 'Loan', 'Personal Loan', 'Bajaj Pay', 'Electronics & Appliances', 'Two Wheeler World', 'EMI Card', 'Hot Deals', 'Share Market', 'Home Loan World', 'Discover with AI', 'Insurance', 'MSME World', 'Gold Loan', 'Investments', 'Auto World', 'Easy EMI Loan', 'Calculators', 'Lifestyle']
+IFRAMES: ['https://www.googletagmanager.com/ns.html?id=GTM-W76HVTM'] VIDEO: 2 youtube refs: 0
+TABLES: 1
+
+######## bajajbroking.html
+TITLE: Open Demat Account Online for Free | Bajaj Broking
+META: Open a free Demat account online in minutes. Secure and paperless demat account with hassle-free investing in stocks, bonds and mutual funds. Start trading today!
+CANON: https://www.bajajbroking.in/open-demat-account | ROBOTS: index, follow
+H1 Open Free Demat Account Online
+H2 Popular Searches | How to Open a Demat Account Online | What is a Demat Account? | Why Open a Demat Account with Bajaj Broking | What Can You Do with a Demat Account? | Documents Required to Open a Demat Account | Transparent Pricing and 360° Services | Get Free Demat Account* | Frequently Asked Questions | Our Offerings | What Our Customers Say | Bajaj Broking Regulatory Details | Our Secure Trading Platforms | Scan to download | 1 M+ Users | 4.8 App Rating | 4 Languages | ₹8,422 Cr+ MTF Book | Products | Calculators | Mutual Funds & SIP | Important Links | Explore | Corporate | Discover | Popular Stocks | Indian Indices | Global Indices | Sector Wise Stocks | IPO | BAJAJ BROKING
+H3 100% Digital Process | Low Brokerage Rates | Zero Account Opening | Dedicated Support | Freedom Pack with Advance Brokerage | Professional Pack | Signature | What exactly is a Demat account and why do I need one? | What is the difference between a Demat account and a trading account? | How much time does it take to open a Demat account online? | Is there any charge to open a Demat account with Bajaj Broking? | What documents are needed for KYC, exactly? | Can I open a Demat account if my Aadhaar is not linked with my mobile? | Is a PAN card required to open a Demat account? | Who can open a Demat account? | Stocks | Futures & Options | IPOs | MTF | Mutual Funds | Commodities | ESOP Funding | Algo Trading | Bonds | NPS | US Investing | Manojkumar Pillai | Ruksar Shaikh | Gurpreet Sandhu | Neelima Redd | Bhupesh Sao | Download App Now | Follow Us : | Useful Links
+SCHEMA: ['Organization', 'PARSE-ERR', 'VideoObject', 'WatchAction']
+FAQ-LD (0): 
+WORDS: 2398
+FORMS: 4 INPUTS: [('text', 'searchapicall', ''), ('tel', 'Mobile Number', 'Enter Mobile Number'), ('text', 'Date of Birth', 'Date of Birth (DD/MM/YYYY)'), ('checkbox', ' ', None), ('text', 'Full name', 'Enter OTP'), ('tel', None, 'Your mobile number*'), ('tel', None, 'Enter OTP*'), ('tel', 'phone-input', 'Enter Mobile Number'), ('tel', 'otp-input-next', 'Enter OTP'), ('tel', 'phone-input-mobile', 'Enter Mobile Number'), ('tel', 'otp-input-next-mobile', 'Enter OTP')]
+BUTTONS: ['Show More Results', 'Products', 'Market', 'Tools & Platform', 'Private Client Group (PCG)', 'Open Demat Account', 'Verify OTP', 'Resend OTP', 'OPEN AN ACCOUNT', 'OPEN AN ACCOUNT', 'GET A CALLBACK', 'Open Demat Account', 'Resend OTP', 'Verify OTP', 'view more', 'NO THANKS', 'ALLOW', 'Open Account', 'Download App', 'Sign Up', 'Resend OTP', 'Verify', 'Open Demat Account', 'Resend OTP']
+IFRAMES: ['https://www.youtube.com/embed/WbDzkhAapZM'] VIDEO: 0 youtube refs: 2
+TABLES: 0
+
+######## groww-howto.html
+TITLE: How to Open a Demat Account Online
+META: For starting stock trading, one of the most important things to do is to open a Demat account. Here is a step-by-step guide on how to open a Demat account online.
+CANON: https://groww.in/blog/how-to-open-demat-account-online | ROBOTS: index, max-image-preview:large
+H1 How to Open a Demat Account Online
+H2 Procedure for Opening A Demat Account | Steps for Opening A Demat Account Online | How to Open Demat Account Offline | Conclusion
+H3 Step 1: Choose a DP Website | Step 2: Choose the Option 'Open Demat Account' | Step 3: Fill Out the Demat Account Opening Form with Proper Details and Submit It | Step 4: You Will Receive a One Time OTP | Step 5: Submit the Required Documents for Demat Account Opening | Step 6: Finish The E-KYC Process, Digitally Authenticate Your KYC Information, and Get Your Demat Account Number | Step 1: Choose a Depository Participant (DP) | Step 2: Keeping the Required Documents Ready | Step 3: Signing & Submitting A Contract That Details All of the Requirements, Limitations, and Rights Related to Having A Demat Account | Step 4: Unique Client ID | Step 5: Instruction Sheets
+SCHEMA: ['BreadcrumbList', 'ImageObject', 'ListItem', 'NewsArticle', 'Organization', 'Person', 'WebPage']
+FAQ-LD (0): 
+WORDS: 2517
+FORMS: 0 INPUTS: []
+BUTTONS: ['LEAVE A FEEDBACK', 'Open free Demat Account', 'Show More']
+IFRAMES: [] VIDEO: 0 youtube refs: 1
+TABLES: 2
+
+######## groww-huf-demat-account.html
+TITLE: Open Free HUF Demat Account Online with Groww – 100% Digital Onboarding
+META: Open a Free HUF Demat Account online with zero paperwork. Quick & seamless digital onboarding with Groww. Enjoy tax benefits, centralized family investment tracking, and more.
+CANON: https://groww.in/open-huf-demat-account | ROBOTS: index
+H1 Open free HUFdemat account online
+H2 Double your tax savings with independent tax exemptions for your HUF | Why open HUF demat account on Groww? | Calculate your HUF advantage | How to open your HUF demat account? | Only 4 documents required for HUF demat setup | FAQs | Understand HUF demat with easy videos
+H3 About Groww
+SCHEMA: ['Answer', 'BreadcrumbList', 'FAQPage', 'ImageObject', 'ListItem', 'Organization', 'Question', 'WebPage']
+FAQ-LD (11): What is HUF? || Can HUF invest in Mutual Funds? || How to open a HUF Demat account? || What is a HUF deed? || Who can open a HUF Demat account? || Can I have both individual and HUF Demat on Groww? || Can we convert an existing individual Demat account into a HUF Demat account? || Which financial products can HUFs invest in? || How to transfer securities between my individual and HUF Demat account? || Who can be the members of HUF? || What are the benefits of having a HUF Demat Account?
+WORDS: 2830
+FORMS: 0 INPUTS: []
+BUTTONS: ['Open HUF demat account', '₹25,00,000', '₹25,00,000', 'Show More', 'Logout and create new account', 'Continue with individual account']
+IFRAMES: [] VIDEO: 0 youtube refs: 1
+TABLES: 1
+
+######## groww-minor.html
+TITLE: Open Minor Demat Account Online in India with Groww
+META: Open a minor demat account online with Groww and invest in your child's name. Zero account opening and annual maintenance charges. Fully digital KYC via DigiLocker.
+CANON: https://groww.in/open-minor-demat-account | ROBOTS: index
+H1 Open free onlineminor demat account
+H2 Start building their wealth early. 100% paperless setup, zero account opening fees, and no annual maintenance charges | Why open a minor demat account on Groww? | How to open your minor demat account? | Only 4 documents required for minor demat setup | FAQs
+H3 Who can open a minor demat account on Groww? | Can I use my existing Groww email ID and mobile number? | Does the guardian need a Groww account already? | What can a minor invest in? | Does the minor need their own bank account? | How do I get a PAN card for a minor? | How long does it take to open a minor demat account? | Who pays tax on income earned in a minor demat account? | How can a minor apply for an IPO? | About Groww
+SCHEMA: ['Answer', 'BreadcrumbList', 'FAQPage', 'ImageObject', 'ListItem', 'Organization', 'Question', 'WebPage']
+FAQ-LD (9): Who can open a minor demat account on Groww? || Can I use my existing Groww email ID and mobile number? || Does the guardian need a Groww account already? || What can a minor invest in? || Does the minor need their own bank account? || How do I get a PAN card for a minor? || How long does it take to open a minor demat account? || Who pays tax on income earned in a minor demat account? || How can a minor apply for an IPO?
+WORDS: 3086
+FORMS: 0 INPUTS: []
+BUTTONS: ['Open minor demat account', 'Show More']
+IFRAMES: [] VIDEO: 0 youtube refs: 1
+TABLES: 0
+
+######## groww-nri-demat-account.html
+TITLE: Open NRI Demat Account Online in India with Groww
+META: Open an NRI Demat Account online with Groww and invest in Indian stocks, Mutual funds, IPOs, ETFs and more. Complete your KYC digitally and start investing.
+CANON: https://groww.in/open-nri-demat-account | ROBOTS: index
+H1 Open Your NRI Demat AccountWith Groww
+H2 Groww now offers NRI investing on the Non-PIS NRO route, no PIS letter, no bank hassles. | Why Choose Groww for Your NRI Demat Account? | Why Invest in India? | Open Your NRI Demat Account With Just 4 Documents | FAQs
+H3 What is an NRI Demat Account? | What documents are required to open an NRI Demat Account? | Who is eligible to open an NRI demat account with Groww? | What can I trade in from my NRI demat account? | What is the Non-PIS NRO, route and why does it matter? | Do I need a new bank account to open an NRI demat on Groww? | How is taxation handled for NRI Demat Account? | About Groww
+SCHEMA: ['Answer', 'BreadcrumbList', 'FAQPage', 'ImageObject', 'ListItem', 'Organization', 'Question', 'WebPage']
+FAQ-LD (7): What is an NRI Demat Account? || What documents are required to open an NRI Demat Account? || Who is eligible to open an NRI demat account with Groww? || What can I trade in from my NRI demat account? || What is the Non-PIS NRO, route and why does it matter? || Do I need a new bank account to open an NRI demat on Groww? || How is taxation handled for NRI Demat Account?
+WORDS: 2994
+FORMS: 0 INPUTS: []
+BUTTONS: ['Open NRI Demat Account', 'Show More']
+IFRAMES: [] VIDEO: 0 youtube refs: 1
+TABLES: 0
+
+######## groww-pricing.html
+TITLE: Brokerage Charges & Pricing | Groww
+META: Invest in Mutual Funds with Zero Commission and Enjoy Free Account Opening with Zero Annual Maintenance Charges on Stock Demat Account at Groww.
+CANON: https://groww.in/pricing/ | ROBOTS: index
+H1 Zero Hidden Charges
+H2 
+H3 About Groww
+SCHEMA: []
+FAQ-LD (0): 
+WORDS: 3010
+FORMS: 0 INPUTS: []
+BUTTONS: ['START INVESTING', 'Show More']
+IFRAMES: [] VIDEO: 0 youtube refs: 1
+TABLES: 1
+
+######## groww-whatis.html
+TITLE: What is Demat Account - Meaning, Features, Types, Benefits
+META: A demat account helps investors to hold their shares and securities in an electronic format. Know its meaning, features, types, benefits, and more on Groww.
+CANON: https://groww.in/p/what-is-demat-account | ROBOTS: index
+H1 What is Demat Account? Full Form, Features, Documents Required
+H2 Demat Full Form | Demat History | Features of Demat Account | How Does A Demat Account Work? | Documents Required for Opening a Demat Account | Types of Demat Account | Benefits of Demat Accounts | Demat Account Number and DP ID | Demat Account Charges
+H3 Easy Access | Easy Dematerialization of Securities | Receiving Stock Dividends & Benefits | Easy Share Transfers | Liquidity of Shares | Loan Against Securities | Freezing Demat Account | Regular Demat Account | Repatriable Demat Account | Non-repatriable Demat Account | Annual Maintenance Charges | Custodian Fees | Demat and Remat charges
+SCHEMA: ['Answer', 'BreadcrumbList', 'FAQPage', 'ImageObject', 'ListItem', 'Organization', 'Question', 'WebPage']
+FAQ-LD (5): Who can open a Demat account? || Can Demat accounts be opened jointly? || Is a Demat account compulsory to apply for an IPO? || Is a Demat account compulsory for availing a systematic investment plan? || What is a demat account used for?
+WORDS: 2653
+FORMS: 0 INPUTS: []
+BUTTONS: ['DOWNLOAD NOW', 'Show More']
+IFRAMES: [] VIDEO: 0 youtube refs: 1
+TABLES: 0
+
+######## groww.html
+TITLE: Open Demat Account - Free Demat Account Opening Online
+META: Open Demat Account with Groww - trusted by 1 crore active customers. Complete Paperless Online Demat Account Opening for Free at Groww with Zero Brokerage & Start Trading at Rs.20 or 0.05% Per Executed Order on Equity.
+CANON: https://groww.in/open-demat-account | ROBOTS: index
+H1 Open a FreeDemat Account
+H2 Start investing in Stocks, Mutual Funds, ETFs & more. 100% paperless, instant account opening. | Why open a Demat account on Groww? | How to open your Demat account? | One account. Many ways to invest. | Need a Demat account for a HUF, Trust or Company? | Only 4 documents required for Demat setup | FAQs | Start your investment journey today
+H3 What is a demat account? | Why is demat account necessary? | What are the documents required on Groww? | Does Groww charge for opening a demat account? | How much time does it take to open a demat account on Groww? | Am I eligible to open a demat account on Groww? | Is a demat account necessary for applying for an IPO? | Do I need a demat account for SIP? | When will the stocks be delivered to my demat account? | Where can I see my DP ID, demat details, and other such details? | About Groww
+SCHEMA: ['Answer', 'BreadcrumbList', 'FAQPage', 'ImageObject', 'ListItem', 'Organization', 'Question', 'WebPage']
+FAQ-LD (10): What is a demat account? || Why is demat account necessary? || What are the documents required on Groww? || Does Groww charge for opening a demat account? || How much time does it take to open a demat account on Groww? || Am I eligible to open a demat account on Groww? || Is a demat account necessary for applying for an IPO? || Do I need a demat account for SIP? || When will the stocks be delivered to my demat account? || Where can I see my DP ID, demat details, and other such details?
+WORDS: 3257
+FORMS: 0 INPUTS: []
+BUTTONS: ['Open Free Demat Account', 'Open Free Demat Account', 'Show More']
+IFRAMES: [] VIDEO: 0 youtube refs: 1
+TABLES: 0
+
+######## hdfcbank.html
+META: Open Demat Account Online at HDFC Bank in 3 Steps. Get benefits like Free Demat AMC for first year, 4x Margin Trading Facility, ₹20 per trade for derivatives investment etc.
+CANON: https://www.hdfc.bank.in/open-demat-account | ROBOTS: index,follow
+H1 Start with a Demat Account
+H2 Types of Demat Account | How to Open Demat with HDFC Bank | Know More About Demat Accounts | Frequently Asked Questions | Here’s how to reach us
+H3 InvestRight | HDFC SKY | Standalone Demat Account | How to Open a Demat Account online? | Who Can open a Demat Account Online? | Features of Demat Account | Fee & Charges | Who needs a Demat Account? | What are the features & benefits of a Demat Account? | What are the types of Demat Accounts? | What is the minimum balance in a Demat Account? | Can a Demat Account be transferred? | Is the nomination facility available in a Demat Account? | What is HDFC SKY? | What are the benefits of using HDFC SKY? | What types of investments can I make through HDFC SKY? | What is HDFC Bank InvestRight? | How can I create a watchlist on InvestRight? | How can I open a joint Demat account? | What are the demat account and trading account charges? | About Us | Useful Links | Resources | Contact Us & Need Help | Others | Core Products | Finance Calculators | Online applications | Services | Recent Launches | Other Segments | Offers
+SCHEMA: ['Action', 'Answer', 'BankAccount', 'BreadcrumbList', 'FAQPage', 'FinancialProduct', 'ImageObject', 'ItemList', 'ListItem', 'LoanOrCredit', 'Organization', 'Question', 'SiteNavigationElement', 'WebPage']
+FAQ-LD (13): Who needs a Demat Account? || What are the features & benefits of a Demat Account? || What are the types of Demat Accounts? || What is the minimum balance in a Demat Account? || Can a Demat Account be transferred? || Is the nomination facility available in a Demat Account? || What is HDFC SKY? || What are the benefits of using HDFC SKY? || What types of investments can I make through HDFC SKY? || What is HDFC Bank InvestRight? || How can I create a watchlist on InvestRight? || How can I open a joint Demat account? || What are the demat account and trading account charges?
+WORDS: 6744
+FORMS: 0 INPUTS: []
+BUTTONS: ['Skip To Main Content', 'Login', 'Login', 'Show Transcript', 'Who needs a Demat Account?', 'What are the features & benefits of a Demat Account?', 'What are the types of Demat Accounts?', 'What is the minimum balance in a Demat Account?', 'Can a Demat Account be transferred?', 'Is the nomination facility available in a Demat Account?', 'What is HDFC SKY?', 'What are the benefits of using HDFC SKY?', 'What types of investments can I make through HDFC SKY?', 'What is HDFC Bank InvestRight?', 'How can I create a watchlist on InvestRight?', 'How can I open a joint Demat account?', 'What are the demat account and trading account charges?', 'View More', 'View More']
+IFRAMES: [] VIDEO: 0 youtube refs: 0
+TABLES: 0
+
+######## hdfcsec.html
+TITLE: Open Demat Account Online: Types & Features of Demat Account | HDFC Securities
+META: Trade F&O at ₹ 20/order with Zero A/c opening charges with HDFC Demat Account Online. Know all about the Types, Benefits; Features of a Demat Account visit HDFC sec.
+CANON: open-demat-account | ROBOTS: None
+H1 Open Demat Account
+H2 __Heading__ | What is a Demat Account? | Why is Opening a Demat Account Important? | Understanding Depositories and Depository Participants | Types of Demat Accounts | Features and Workings of a Demat Account | How to Use a Demat account? | How to Choose a DP? | Preparing to Open a Demat Account? | The Procedure to Open a Demat Account | Demat Account Opening FAQs
+H3 __title__
+SCHEMA: ['PARSE-ERR']
+FAQ-LD (0): 
+WORDS: 5556
+FORMS: 2 INPUTS: [('text', 'search', 'Quotes, Nav'), ('button', None, None)]
+BUTTONS: ['Toggle navigation']
+IFRAMES: ['https://www.googletagmanager.com/ns.html?id=GTM-58KQGG5'] VIDEO: 0 youtube refs: 1
+TABLES: 3
+
+######## hdfcsky.html
+TITLE: Open Demat Account - Trusted Trading Platform By HDFC Bank | HDFC SKY
+META: Open a Free Demat Account with HDFC SKY backed by HDFC Bank. Enjoy zero AMC for the first year, flat ₹20/order, and a 100% paperless process
+CANON: https://hdfcsky.com/open-demat-account | ROBOTS: index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1
+H1 Open Free Demat Account Online
+H2 How to Open Demat Account Online with HDFC Sky | Why Open a Demat Account with HDFC SKY | Open 3 in 1 Account | Documents Required To Open A Demat Account with HDFC SKY | What is Demat Account? | Features of Opening Demat Account Online | Benefits of Opening Demat Account Online | What are Charges Applicable for Demat Account? | What are the Eligibility Criteria to Open Demat Account Online? | Learn More About Demat Account | Customer Stories | FAQs on Demat Account Opening | Invest Anytime, Anywhere | Open Free Demat Account Online
+H3 Zero Account Opening Charges | Zero Maintenance Charges | From the House of HDFC | ₹20 Brokerage on ETFs | Free Research based Recommendations | ₹20 Brokerage | Free Trading & Demat Account | Zero Account Opening Charges | Zero Maintenance Charges | From the House of HDFC | ₹20 Brokerage on ETFs | Free Research based Recommendations | ₹20 Brokerage | Free Trading & Demat Account | What are DP Charges in Demat Accounts & How To Calculate DP Charges? | How to Transfer Shares from One Demat Account to Another? | What is the Difference Between Demat and Trading Account? | How do I open a Demat account? | What is the difference between a Demat and a trading account? | How can I track the performance of my investments in the Demat account? | Is Demat account a zero balance account? | Who can open a Demat account? | What is a Demat account used for? | What are the Types of Account that I can Open? | Can an NRI Open Demat Account? | How can I open a 3-in-1 account with HDFC SKY? | Can I apply for IPOs using a Demat Account? | How to transfer physical shares to a Demat account? | How to know your Demat account number? | What is the minimum amount required to open a Demat Account? | Can I open two/multiple Demat Accounts? | How to open an online/paperless Demat Account? | Do I require a Demat Account for SIP? | How to check Demat Account balance? | Can I open a Demat Account without opening a Trading Account? | Can a Demat Account be opened in the name of Joint Holders? | What are the charges for opening a Demat Account? | What documents are required to open a Demat Account? | How long does it take to open a Demat Account? | Can I open a minor Demat account for my child? | Can I link my Demat and Trading Account? | Can I close my Demat account online? | What happens if my Demat account remains inactive for a long time? | Can I change my registered mobile number and email in my Demat account? | Can I change my linked bank account after account opening?
+SCHEMA: ['Answer', 'Brand', 'BreadcrumbList', 'Country', 'FAQPage', 'FinancialProduct', 'FinancialService', 'HowTo', 'HowToStep', 'HowToSupply', 'HowToTool', 'ImageObject', 'ListItem', 'MonetaryAmount', 'Offer', 'Organization', 'PeopleAudience', 'PostalAddress', 'PropertyValue', 'QuantitativeValue', 'Question', 'UnitPriceSpecification', 'WebPage', 'WebSite']
+FAQ-LD (28): How do I open a Demat account? || What is the difference between a Demat and a trading account? || How can I track the performance of my investments in the Demat account? || Is Demat account a zero balance account? || Who can open a Demat account? || What is a Demat account used for? || What are the Types of Account that I can Open? || Can an NRI Open Demat Account? || How can I open a 3-in-1 account with HDFC SKY? || Can I apply for IPOs using a Demat Account? || How to transfer physical shares to a Demat account? || How to know your Demat account number? || What is the minimum amount required to open a Demat Account? || Can I open two/multiple Demat Accounts? || How to open an online/paperless Demat Account? || Do I require a Demat Account for SIP? || How to check Demat Account balance? || Can I open a Demat Account without opening a Trading Account? || Can a Demat Account be opened in the name of Joint Holders? || What are the charges for opening a Demat Account? || What documents are required to open a Demat Account? || How long does it take to open a Demat Account? || Can I open a minor Demat account for my child? || Can I link my Demat and Trading Account? || Can I close my Demat account online? || What happens if my Demat account remains inactive for a long time? || Can I change my registered mobile number and email in my Demat account? || Can I change my linked bank account after account opening?
+WORDS: 4893
+FORMS: 3 INPUTS: [('text', None, 'Search'), ('tel', 'mobileInputV1', 'Enter Self Mobile No'), ('tel', 'mobileInputV1', 'Enter Self Mobile No'), ('text', 'mobile', 'Enter Self Mobile No')]
+BUTTONS: ['Start Investing', 'Start Investing', 'Mandatory Documents', 'Additional Documents', 'View More', 'Start Investing', 'Markets', 'Upcoming IPOs', 'Nifty Indices', 'BSE Indices', 'Sectoral Indices', 'Sectors', 'Nifty 50 Stocks', 'Nifty Next 50 Stocks', 'Nifty Midcap 50 Stocks', 'Nifty Smallcap 50 Stocks', 'Nifty Bank Stocks', 'Nifty IT Stocks', 'Nifty Auto Stocks', 'Finnifty Stocks', 'Nifty FMCG Stocks', 'Nifty Pharma Stocks', 'Corporate Actions', 'Financial Calculators', 'Mutual Fund AMCs']
+IFRAMES: ['https://www.googletagmanager.com/ns.html?id=GTM-5RFGX5FD'] VIDEO: 0 youtube refs: 3
+TABLES: 0
+
+######## icicidirect.html
+TITLE: Open Demat Account Online - ICICI Direct
+META: Open a Demat account online with ICICI Direct’s 100% paperless journey. Enjoy 0.07% delivery brokerage & diversify across Stocks, MF, and ETFs. Backed by 70 years of trust.
+CANON: https://www.icicidirect.com/open-a-demat-account | ROBOTS: index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1
+H1 Open Demat Account
+H2 Why Choose a Demat Account with ICICI Direct? | How to Open a Demat Account | Documents Required to Open a Demat Account with ICICI Direct | Get Expert Advice, When you Need it | Choose a Pricing Plan that Suits your Style of Investing | Trusted by Millions of Investors | Download ICICI Direct app | Download ICICI Direct app | Frequently Asked Questions | Products | Popular Stock/Share Companies | Services | Popular Stock/Share Companies | iLearn | Calculators | Account Opening | Indices | ICICI Bank Group websites | Learning | Tools and Platforms
+H3 Paperless Journey | Multiple Investment Options | Steady Foundation | Low Brokerage | Increased Buying Capacity | Step 1: Verify Contact Details | Step 2: Enter PAN number and Bank Details | Step 3: Personal and Financial Details | Step 4: Set Preferences & Select Plan | Step 5: Esign & Verify KRA | PAN & Aadhaar Number | Bank Details | Signature | Financial Proofs (Optional) | Stocks | IPO | Future & Options | Mutual Funds | Commodities | Fixed Income | Insurance | NPS | What is a Demat account and how does it work? | What is the difference between a Demat account and a trading account? | What are the types of Demat accounts available with ICICI Direct? | Who Can Open a Demat Account with ICICI Direct? | Can NRIs open Demat account in India with ICICI Direct? | What is an ICICI 3-in-1 account and what are its benefits? | Get Social | Download ICICI Direct App
+SCHEMA: ['BreadcrumbList', 'HowTo', 'HowToStep', 'ImageObject', 'ListItem', 'Organization', 'PARSE-ERR', 'WebPage']
+FAQ-LD (0): 
+WORDS: 3078
+FORMS: 0 INPUTS: [('text', 'searchStock', 'Search Stocks and NAV'), ('checkbox', 'online', None), ('checkbox', 'online', None), ('checkbox', 'online', None), ('tel', 'ISD', 'ISD'), ('tel', 'TrackingMobileNo', 'Enter mobile number'), ('text', 'TrackingPAN', None)]
+BUTTONS: ['All', 'A-', 'A', 'A+', 'Short Term Picks', 'Medium Term Picks', 'Long Term Picks', 'Basket Picks', 'Disclaimer : +', '✕', 'Proceed', '✕']
+IFRAMES: ['https://www.googletagmanager.com/ns.html?id=GTM-WF9LTLZ'] VIDEO: 1 youtube refs: 0
+TABLES: 0
+
+######## kotakneo.html
+TITLE: Open Free Demat Account in 5 Minutes | Kotak Neo
+META: Open a free Demat account with Kotak Neo in 5 minutes. ₹0 brokerage for first 30 days, ₹0 AMC charges, paperless KYC. Trade stocks, IPOs, F&O and more.
+CANON: https://www.kotakneo.com/open-demat-account/ | ROBOTS: all
+H1 Open Demat Account
+H2 How to Open Demat Account Online? | Why Open Demat Account with Kotak Neo? | Pricing, without any fine print | Trade Your Way, With Kotak Neo | What is a Demat Account? | How to Open Demat Account with Kotak Neo? | Documents Required to Open Demat Account | Advantages of Opening a Demat account | Demat Account Basics | About Us | TESTIMONIALS | FAQs on Demat Account
+H3 Just 4 easy steps to open your demat account | Experience The Kotak Neo Advantage | Transparent charges that help you stay focused on your strategy, not your statements. | Trade Free Youth | Trade Free Plan | Trade Free Pro Plan | Explore our diverse Product portfolio | Desktop | Nest Trading Terminal | Neo Trade API | Why choose Kotak Neo? | What are the types of demat account? | Is a Demat account mandatory for trading? | What documents are required for demat account? | How to transfer shares from one demat account to another​? | Can you open a Demat account without opening a trading account? | Can I have two Demat accounts? | Which mobile app should I use to open a Demat account? | Is the demat account part of a 3-in-1 account? | Can an NRI open a Demat Account? | What is a joint demat account? | Can a demat account be opened in the name of Joint Holders? | What are the uses of a demat account? | How long does it take to open a demat account? | Is it compulsory to assign a nominee in a Demat account?
+SCHEMA: ['AggregateRating', 'Answer', 'BreadcrumbList', 'FAQPage', 'HowTo', 'HowToStep', 'ListItem', 'Person', 'Product', 'Question', 'Rating', 'Review', 'VideoObject', 'WebPage']
+FAQ-LD (14): What are the types of demat account? || Is a Demat account mandatory for trading? || What documents are required for demat account? || How to transfer shares from one demat account to another​? || Can you open a Demat account without opening a trading account? || Can I have two Demat accounts? || Which mobile app should I use to open a Demat account? || Is the demat account part of a 3-in-1 account? || Can an NRI open a Demat Account? || What is a joint demat account? || Can a demat account be opened in the name of Joint Holders? || What are the uses of a demat account? || How long does it take to open a demat account? || Is it compulsory to assign a nominee in a Demat account?
+WORDS: 1995
+FORMS: 1 INPUTS: [('search', 'search', 'Search Stocks'), ('tel', 'mobile_no', 'Enter Phone Number*'), ('checkbox', None, None)]
+BUTTONS: ['+91-', 'Get OTP', 'Read more', 'What are the types of demat account?', 'Is a Demat account mandatory for trading?', 'What documents are required for demat account?', 'How to transfer shares from one demat account to another\u200b?', 'Can you open a Demat account without opening a trading account?', 'Can I have two Demat accounts?', 'Which mobile app should I use to open a Demat account?', 'Is the demat account part of a 3-in-1 account?', 'Can an NRI open a Demat Account?', 'What is a joint demat account?', 'Can a demat account be opened in the name of Joint Holders?', 'What are the uses of a demat account?', 'How long does it take to open a demat account?', 'Is it compulsory to assign a nominee in a Demat account?', 'More Information']
+IFRAMES: [] VIDEO: 0 youtube refs: 1
+TABLES: 0
+
+######## sbisec-diy.html
+TITLE: Open Demat Account - Demat & Trading Account Online for Free | SBI Securities
+META: Open a free Demat and Trading Account online with SBI Securities. Enjoy ₹0 brokerage on intraday, flat ₹20/order*, and zero AMC for the first year with premium trading tools and wide investment choices.
+CANON:  https://diy.sbisecurities.in/open-demat-accout/ | ROBOTS: None
+H1 
+H2 
+H3 
+SCHEMA: []
+FAQ-LD (0): 
+WORDS: 14
+FORMS: 0 INPUTS: []
+BUTTONS: []
+IFRAMES: ['https://www.googletagmanager.com/ns.html?id=GTM-KQXD2JST'] VIDEO: 0 youtube refs: 0
+TABLES: 0
+
+######## sbisec-www-home.html
+TITLE: Online Share Market Trading | Stock Market Trading & Investment in India - SBI Securities
+META: Experience secure online share market trading with SBI Securities. Leading trading platform for stock market trading & investment in India! Open Demat & trading account and start investing online in Stocks, IPOs, Mutual Funds, SIPs and many more.
+CANON: None | ROBOTS: None
+H1 
+H2 
+H3 
+SCHEMA: ['ContactPoint', 'Corporation', 'Organization']
+FAQ-LD (0): 
+WORDS: 15
+FORMS: 0 INPUTS: []
+BUTTONS: []
+IFRAMES: ['https://www.googletagmanager.com/ns.html?id=GTM-WZ2F44N'] VIDEO: 0 youtube refs: 0
+TABLES: 0
+
+######## zerodha-support.html
+TITLE: What is a demat account?: Meaning, Benefits & Process
+META: A demat account allows investors to hold securities electronically. Learn everything you need to know about demat accounts in simple terms.
+CANON: None | ROBOTS: None
+H1 What is a demat account?
+H2 When were demat accounts introduced? | How do demat accounts work? | Benefits of a demat account | Common questions about demat accounts | How to open a demat account
+H3 Digital security and convenience | Investment flexibility | Hassle-free payouts | Simple ownership transfers | Do I need a demat account? | Do I need a lot of money to open a demat account? | What is a Basic Services Demat Account (BSDA)? | Resident individual | Non-Resident Individual (NRI) | How are demat and trading accounts different from each other? | Can I only keep shares in my demat account?
+SCHEMA: ['Article', 'ContactPoint', 'ImageObject', 'Organization', 'SearchAction', 'URL', 'VideoObject', 'WebSite']
+FAQ-LD (0): 
+WORDS: 1622
+FORMS: 2 INPUTS: [('text', 'searchInput', 'Eg: How do I open my account, How do i activate F&O...')]
+BUTTONS: ['Open main menu', '×', '×']
+IFRAMES: ['https://www.youtube.com/embed/YTGJlnktCjA?si=wE3M_uQCLQxVFVBN'] VIDEO: 0 youtube refs: 2
+TABLES: 2
+
+######## zerodha.html
+TITLE: Open a free demat and trading account online at Zerodha
+META: Easily sign up for a free Zerodha demat and trading account online. Start trading and investing with ease.
+CANON: https://zerodha.com/open-account/ | ROBOTS: None
+H1 Open a free demat and trading account online
+H2 Utilities | Updates | Education | Investment options with Zerodha demat account | Steps to open a demat account with Zerodha | Benefits of opening a Zerodha demat account | Explore different account types | FAQs | Open a Zerodha account | Account | Support | Company | Quick links
+H3 Stocks | Mutual funds | IPO | Futures & options | Unbeatable pricing | Best investing experience | No spam or gimmicks | The Zerodha universe | Individual Account | HUF Account | NRI Account | Minor Account | Corporate / LLP/ Partnership | What is a Zerodha account | What documents are required to open a demat account? | Is Zerodha account opening free? | Are there any AMC (Account Maintenance Charges) for a demat account? | Can I open a demat account without a bank account? | What is a Basic Services Demat Account (BSDA)? | Can I open a demat and trading account using the mobile app?
+SCHEMA: ['Answer', 'ContactPoint', 'FAQPage', 'Organization', 'PostalAddress', 'Question', 'VideoObject']
+FAQ-LD (7): What is a Zerodha account? || What documents are required to open a demat account? || Is Zerodha account opening free? || Are there any AMC (Account Maintenance Charges) for a demat account? || Can I open a demat account without a bank account? || What is a Basic Services Demat Account (BSDA)? || Can I open a demat and trading account using the mobile app?
+WORDS: 1320
+FORMS: 1 INPUTS: [('number', 'mobile', 'Enter your mobile number')]
+BUTTONS: ['Get OTP']
+IFRAMES: [] VIDEO: 0 youtube refs: 1
+TABLES: 0
+

@@ -5,6 +5,3 @@ __pycache__/
 __*
 *.check.html
 node_modules/
-
-# Research, competitor screenshots and vendor files: kept on disk, not in the repo
-Reference/
