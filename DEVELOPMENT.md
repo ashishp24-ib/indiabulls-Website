@@ -1,0 +1,68 @@
+# Development guide
+
+For developers joining the project. Read this first, then `PROCESS.md` (the rules) and `DIRECTION.md` (what the design should feel like).
+
+## What this is
+A design system (CSS and one vanilla script) and the website built from it: 80 static pages (stock, indices, 44 calculators and the hub, gold and silver rates, pricing, open demat account). Pages are written by Python scripts in `src/`. There is no Node, no npm and no framework: you need Python 3.9 or newer and, for the browser checks, Google Chrome.
+
+## Branches
+| Branch | Use |
+|---|---|
+| `main` | The approved base. Do not commit to it directly. |
+| `develop` | Where development happens. Branch from it, open pull requests into it. |
+| `all-files` | Everything, including `Reference/` (research and competitor screenshots). Read-only knowledge. |
+
+## Get it running
+```
+git clone git@github.com:ashishp24-ib/indiabulls-Website.git   # or the https URL
+cd indiabulls-Website
+git checkout develop
+python3 build.py --no-audit      # the gates and the pages, no browser; fast
+python3 build.py                 # everything, with the browser checks (30 to 60 minutes)
+```
+Chrome is expected at `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`; set `CHROME=/path/to/chrome` for another place. Without Chrome the browser checks skip themselves.
+
+Open a page straight from disk, for example `pages/calculators/sip-calculator/index.html`, or the documentation site at `docs/index.html`. Links are relative, so no server is needed.
+
+## Folders
+| Folder | What lives there |
+|---|---|
+| `foundations/` | Tokens (`tokens.css`), icons, fonts, base styles and `ds.js`, the only script. |
+| `components/<name>/` | One folder for each component: CSS, a spec (`.md`) and a demo (`.html`). |
+| `patterns/` | Header, footer, hero, price block, section bar, bottom bar. |
+| `src/` | The page generators, one for each page family, plus `shell.py` (the shared page chrome), `calc_engine.py` and `calc_content*.py` (the calculators). |
+| `tools/` | The gates: tokens and contrast, CSS lint, markup check, accessibility, smoke tests, calculator check. |
+| `pages/`, `dist/`, `docs/*.html` | **Generated.** Never edit by hand; the build rewrites them. |
+
+## Where to change what
+| To change | Edit | Then |
+|---|---|---|
+| A colour, size, space or font | `foundations/tokens.css` | `python3 build.py --no-audit` |
+| A component's look | `components/<name>/<name>.css`, its `.md` spec and its `.html` demo together | build |
+| A page's text or layout | the generator in `src/` | `python3 src/<name>.py`, or build |
+| A calculator's maths | `src/calc_engine.py` **and** `initCalculator` in `foundations/ds.js` (the same formulas twice) | `python3 tools/calcverify.py` must show 0 differences |
+| A calculator's words | `src/calc_content*.py` | build |
+
+## Rules the build enforces
+- Colours only as tokens; raw colour values live in `foundations/tokens.css` and nowhere else.
+- Lengths are 0, 1px, 2px or multiples of 4px. No `!important`. No raw `z-index` (use `--z-*`).
+- No inline `style` except custom properties (`--x:`).
+- Pages use only `ds-` classes plus `is-` and `has-` state classes. A page needing something new gets a component first.
+- No dead CSS: every class is used by a page, a demo, a script or the docs. Every `data-ds-*` hook is in a demo and named in a spec under "Script hooks".
+- Gzipped CSS stays under 35 KB (`BUDGET_KB` in `build.py`).
+- Content: never write the words sample, placeholder or demo in pages, data or code names. Do not copy competitor data or visuals. No invented figures for real securities.
+- Pages win over the design system: when a page and a demo differ, change the demo and spec to match the page.
+
+## Stock and indices pages need the previous project
+Their data comes from the old project, expected beside this folder as `../Website`. If it is not there, the build says so and keeps the stock and indices pages already in `pages/`. Everything else (calculators, gold, silver, pricing, open demat) rebuilds without it.
+
+## Pull requests
+1. Branch from `develop`: `git checkout -b feature/<short-name>`.
+2. Make the change in the source (never in a generated file), add a line to `CHANGELOG.md` and bump the version in the component's spec if a component changed.
+3. Run `python3 build.py --no-audit` (and the full build if you touched CSS, `ds.js` or a calculator).
+4. Open a pull request into `develop`.
+
+## Not built yet, and content that needs a human check
+- Currency Converter and APY calculators: they need an exchange-rate source and the official APY contribution chart.
+- Live data (quotes, charts, indices, order and account flows) is not connected; pages show the data built into them.
+- Tax slabs, rebates, capital gains rates, scheme interest rates and similar figures in the calculators were written from memory of the rules. A finance or compliance reviewer should confirm them before launch.

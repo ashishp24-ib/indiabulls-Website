@@ -5,7 +5,7 @@ Content and numbers come from the previous version's generator (../Website/pages
 so the quote, ratios, returns, financials, shareholding, FAQ answers and JSON-LD are the same as the live page. This file only prints v2 markup.
 Page rule: built from components and patterns only, no page-only classes, no inline style except custom properties.
 Output: pages/stock/reliance-industries-ltd/index.html"""
-import html, json, os, random, re, sys
+import glob, html, json, os, random, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import render as R
@@ -316,13 +316,29 @@ def build():
     return pages
 
 
+V1 = os.path.abspath(os.path.join(ROOT, '..', 'Website'))   # the previous project, the source of the stock and indices data (see DEVELOPMENT.md)
+
+
+def keep_existing():
+    """Without the previous project beside this one, the stock and indices pages cannot be rebuilt: the ones already in pages/ are kept as they are."""
+    rel = lambda f: os.path.relpath(f, os.path.join(ROOT, 'pages'))[:-len('.html')]
+    stock = sorted(rel(f) for f in glob.glob(os.path.join(ROOT, 'pages', 'stock', '**', '*.html'), recursive=True))
+    ind = sorted(rel(f) for f in glob.glob(os.path.join(ROOT, 'pages', 'indices', '**', '*.html'), recursive=True))
+    print('previous project not found at ' + V1 + ': keeping the ' + str(len(stock)) + ' stock and ' + str(len(ind)) + ' indices pages already in pages/ (put the previous project beside this one to rebuild them)')
+    return stock, ind
+
+
 def write():
     out = os.path.join(ROOT, 'pages', 'stock', 'reliance-industries-ltd'); os.makedirs(out, exist_ok=True)
-    pages = build(); n = 0
-    for name, page in pages.items():
-        open(os.path.join(out, name + '.html'), 'w').write(page); n += len(page)
-    import indices   # the indices pages share the chrome (src/shell.py) and the shared blocks (tools/render.py)
-    m, inames = indices.write()
+    if os.path.isdir(os.path.join(V1, 'pages', 'stock-details')) and os.path.isdir(os.path.join(V1, 'pages', 'indices')):
+        pages = build(); n = 0
+        for name, page in pages.items():
+            open(os.path.join(out, name + '.html'), 'w').write(page); n += len(page)
+        import indices   # the indices pages share the chrome (src/shell.py) and the shared blocks (tools/render.py)
+        m, inames = indices.write()
+        stock_names, ind_names = ['stock/reliance-industries-ltd/' + k for k in sorted(pages)], ['indices/' + k for k in inames]
+    else:
+        stock_names, ind_names = keep_existing(); n = m = 0
     import demat     # Open Demat Account: the same chrome; reads the footer link tabs from the stock page written above
     d, dnames = demat.write()
     import pricing     # Pricing: the Open Demat Account page's chrome, rhythm and hero family
@@ -333,7 +349,7 @@ def write():
     g, gnames = gold_pages.write()
     import silver_pages   # Silver Rate Today: the gold pages' layout for silver (the India page, the 15 priced cities and the states)
     sv, snames = silver_pages.write()
-    return n + m + d + pr + c + g + sv, ['stock/reliance-industries-ltd/' + k for k in sorted(pages)] + ['indices/' + k for k in inames] + dnames + pnames + cnames + gnames + snames
+    return n + m + d + pr + c + g + sv, stock_names + ind_names + dnames + pnames + cnames + gnames + snames
 
 
 if __name__ == '__main__':
