@@ -63,8 +63,12 @@ def main():
     shutil.copytree(DIST, os.path.join(SITE, 'dist'))
     copy_docs()
     open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8').write(landing())
+    import sitemap
+    xml, n_urls = sitemap.build(PAGES)
+    open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8').write(xml)
+    open(os.path.join(SITE, 'robots.txt'), 'w', encoding='utf-8').write('# The preview is closed to search engines. At launch: remove this file and the noindex header in vercel.json, serve sitemap.xml and submit it.\nUser-agent: *\nDisallow: /\n')
     n, roots, bad = check()
-    print(f'site/: {n} pages, dist/ and a landing page; {roots:,} root links point at other parts of the live site')
+    print(f'site/: {n} pages, dist/, a landing page and a sitemap of {n_urls} addresses; {roots:,} root links point at other parts of the live site')
     gone = sorted(set(b for b in bad if b.endswith(tuple(['.css', '.js', '.png', '.woff2', '.woff', '.svg'])) or '/dist/' in b))
     if gone: sys.exit('files that do not exist:\n  ' + '\n  '.join(gone[:20]))
     if bad: print(f'warning: {len(set(bad))} links go to pages that were not built, from {len(set(b.split(": ")[0] for b in bad))} pages (first: {sorted(set(bad))[0]})')
