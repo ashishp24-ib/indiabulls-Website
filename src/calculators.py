@@ -4,7 +4,7 @@
 Each calculator page: title and lead, the calculator (components/calculator: sliders, headline, donut with its two parts, a column for each year, the year table), then the sections
 of src/calc_content.py, the FAQs, a card to open an account (a side card on web, an inline card on phone and tablet) and links to the next calculators. The page prints a
 first answer with the arithmetic of src/calc_engine.py; foundations/ds.js repeats it in the browser; tools/calcverify.py checks the two agree.
-The hub lists 44 calculators in five groups, with a filter: the live site's 25, simple and compound interest, and 17 more (returns, savings schemes, salary and tax, trading, option value, position size). A calculator without a page here keeps its address on the live site."""
+The hub lists 114 calculators in nine groups, with a filter: 44 calculators in five groups (the live site's 25, simple and compound interest, and 17 more: returns, savings schemes, salary and tax, trading, option value, position size) and 70 for a bank, the Post Office or a fund house (src/calc_brands.py). A calculator without a page here keeps its address on the live site."""
 import html, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -15,6 +15,7 @@ import demat as D
 import pricing as P
 import calc_engine as E
 import calc_content as C
+import calc_brands as B   # the bank, Post Office and fund house pages: base pages with the brand's name, in B.PAGES and B.SPECS
 
 ROOT = os.path.dirname(HERE)
 EH = html.escape
@@ -247,7 +248,11 @@ def chrome(crumb_items, bar=True):
 def rail_card(slug):
     """The side cards, as on Groww: "Popular Calculators" (twelve, most used first) and a second card for this calculator's own topic: the fund houses' SIP calculators beside a fund calculator, the others of its group beside the rest."""
     group = next(r[3] for r in C.REG if r[0] == slug)
-    second = C.FUNDS if group == 'invest' else [(r[0], r[1]) for r in C.REG if r[3] == group and r[0] != slug]
+    bank = {'fd-calculator': 'fd', 'rd-calculator': 'rd', 'ppf-calculator': 'ppf'}.get(slug)   # the main FD, RD and PPF calculators point to the same calculator at each bank
+    if bank: group = bank
+    if group in ('invest', 'funds'): second = [x for x in C.FUNDS if x[0] != slug]
+    elif group in ('fd', 'rd', 'ppf'): second = [(r[0], r[1]) for r in C.REG if r[3] == group and r[0] != slug][:10]   # the same calculator at the other banks, the most searched first
+    else: second = [(r[0], r[1]) for r in C.REG if r[3] == group and r[0] != slug]
     skip = {slug} | {s for s, _ in second}
     popular = [(s, C.NAME[s]) for s in C.ORDER if s not in skip][:12]
     card = lambda title, items, foot='', cls='': (f'<div class="ds-card ds-card--flush{cls}"><div class="ds-card-head"><h3>{title}</h3></div><ul class="ds-calculator-list">'
@@ -256,7 +261,7 @@ def rail_card(slug):
 
 
 def page(slug):
-    pg = C.PAGES[slug]; spec = E.SPECS[slug]; res = E.run(spec, {}); w = E.words(spec, res)
+    pg = B.PAGES.get(slug) or C.PAGES[slug]; spec = B.SPECS.get(slug) or E.SPECS[slug]; res = E.run(spec, {}); w = E.words(spec, res)
     url = f'/calculators/{slug}'
     hdr, cr, foot, bar = chrome([('Home', '/'), ('Calculators', '/calculators'), (spec['name'], None)])
     tabs = S.page_tabs([(f'/calculators/{s}', C.NAME[s].replace(' Calculator', ''), s == slug) for s in pg['family']], 'Related calculators') if len(pg['family']) > 1 else ''
@@ -284,7 +289,7 @@ def page(slug):
 
 # ---------------------------------------------------------------- the hub
 HUB_TITLE = 'Financial Calculators: SIP, Lumpsum, EMI and More | Indiabulls'
-HUB_DESC = 'Free financial calculators from Indiabulls Securities: SIP, lumpsum, SWP, FD, PPF, EMI, brokerage, margin and more. Plan investments and know your costs.'
+HUB_DESC = 'Free financial calculators from Indiabulls Securities: SIP, lumpsum, FD, RD, PPF, EMI, brokerage, margin and more, for banks and fund houses too.'
 HUB_FAQS = [
     ('Are these calculators free?', 'Yes. Every calculator is free, needs no sign-in and runs in your browser, so the numbers you enter stay on your device.'),
     ('How accurate are the results?', 'They are exact for the inputs and the method each page describes, but they are estimates of the future. Returns are assumptions you choose, and taxes, fees and costs are left out unless a page says it includes them.'),
@@ -294,6 +299,7 @@ HUB_FAQS = [
     ('Which calculators help me compare a deposit, a SIP and a loan?', 'Use the FD, RD and PPF calculators for fixed-return savings, the SIP and lumpsum calculators for market-linked investing and the EMI calculator for what a loan will cost each month. Putting the same amount and years into each shows how they differ.'),
     ('How is a SIP different from a lumpsum?', 'A SIP invests a fixed amount every month, so you invest from your income and your average cost evens out. A lumpsum invests the whole amount at once, so all of it starts earning from day one. Each page has a table that compares the two.'),
     ('Do these calculators include tax and charges?', 'No. They show the value before tax, exit loads and fund expenses, so that you can compare plans on the same footing. Your return after tax and charges will be lower.'),
+    ('Is there an FD, RD, PPF or SIP calculator for my bank or fund house?', 'Yes. There is a page for each of 21 banks and the Post Office (FD, RD and PPF, for the banks listed) and for ten fund houses (SIP). They use the same calculation as the main calculators, so you type in the rate your bank or scheme gives. They do not show any bank’s or fund’s own rates or returns.'),
     ('Can I rely on the results for a decision?', 'Use them to compare options and size a plan. For a financial decision, check the terms of the product and, if you need it, speak to a qualified adviser.'),
 ]
 
@@ -320,7 +326,8 @@ def hub():
             ['Invest a sum I have now', pick('lumpsum-calculator')], ['Take a regular income from my investments', pick('swp-calculator')],
             ['Compare returns over different periods', pick('cagr-calculator')], ['Save in a bank deposit', pick('fd-calculator', 'rd-calculator')],
             ['Save for the long term in a government scheme', pick('ppf-calculator')], ['Know what a loan will cost each month', pick('emi-calculator')],
-            ['Know what a trade will cost before I place it', pick('brokerage-calculator')]]
+            ['Know what a trade will cost before I place it', pick('brokerage-calculator')],
+            ['Check a deposit or SIP for my own bank or fund house', ' · '.join(f'<a class="ds-link" href="#{g}">{t}</a>' for g, t in (('fd', 'Bank FD'), ('rd', 'Bank RD'), ('ppf', 'Bank PPF'), ('funds', 'Fund house SIP')))]]
     main += D.section('choose', 'Which Calculator Do You Need?', P.tbl('Which calculator to use for what you want to do', ['I want to', 'Use the'], rows, '', None, True),
                       'Start from what you want to do. Each calculator opens with a sensible example, so you can read an answer straight away.')
     main += S.faq_section(HUB_FAQS, 'Calculator FAQs')
@@ -343,7 +350,7 @@ def write():
     out = os.path.join(ROOT, 'pages', 'calculators'); os.makedirs(out, exist_ok=True)
     n = 0; names = []
     s = hub(); open(os.path.join(out, 'index.html'), 'w').write(s); n += len(s); names.append('calculators/index')
-    for slug in C.PAGES:
+    for slug in list(C.PAGES) + list(B.PAGES):
         d = os.path.join(out, slug); os.makedirs(d, exist_ok=True)
         s = page(slug); open(os.path.join(d, 'index.html'), 'w').write(s); n += len(s); names.append(f'calculators/{slug}/index')
     return n, names

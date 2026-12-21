@@ -72,6 +72,8 @@ Their data comes from the old project, expected beside this folder as `../Websit
 4. Open a pull request into `develop`.
 
 ## Not built yet, and content that needs a human check
+- Bank rates (`src/bank_rates.py`) are a dated copy of what each bank publishes: refresh them (and the `AS_ON` and checked dates) whenever a bank revises, and the Post Office and PPF rates every quarter (the next review is due around 31 Dec 2026). A stale rate on a page is a compliance risk: someone should own this. Banks with no table there (Canara, Union Bank, Bank of India, Indian Bank, IDBI, Yes, UCO, IOB, Central Bank, Bank of Maharashtra, IDFC First, IndusInd, RBL, Equitas, and ICICI FD, Axis RD, PNB RD, Bank of Baroda RD) ask the visitor for the rate.
+- Before the pages go live: remove the `X-Robots-Tag: noindex, nofollow` header in `vercel.json` and `robots.txt` (written by `tools/make_site.py`), serve `sitemap.xml` at the site root and submit it in Search Console.
 - Currency Converter and APY calculators: they need an exchange-rate source and the official APY contribution chart.
 - Live data (quotes, charts, indices, order and account flows) is not connected; pages show the data built into them.
 - Tax slabs, rebates, capital gains rates, scheme interest rates and similar figures in the calculators were written from memory of the rules. A finance or compliance reviewer should confirm them before launch.
