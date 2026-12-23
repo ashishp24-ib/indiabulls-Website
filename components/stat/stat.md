@@ -47,6 +47,8 @@ The sub-line is where a plain comparison goes: "Higher than the industry's 15.10
 ## Changed in 0.34.0
 `ds-stats--scroll` (with `--tiles`): on a phone (up to 640px) the tiles are one row, 144px each, that scrolls sideways with snap; the next tile peeks in to show there is more. Web keeps its grid.
 
+`ds-stats--five` (with `--tiles --web-5`): on a phone five tiles sit as three in the first row and two below, so none is off screen.
+
 ## Changed in 0.18.0
 Tiles: a lone last tile keeps its column width (it used to stretch across the row on a phone); values line up along the bottom when a label wraps to two lines. `--ends` with three stats puts the middle one in the centre. `ds-stat--wide` spans two columns for a long value. Quick read (`--read`): label, the reading at sub-heading size 8px under it (so the cards line up from the top), one short muted note, then `ds-stat-compare`: two labelled bars at the foot of the card (this stock or year in `--chart-1`, what it is compared with in grey), built from `bar`, so they line up across the cards and grow in on reveal. No icon.
 
