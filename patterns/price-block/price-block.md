@@ -41,6 +41,8 @@ The symbol line can be a plain `<span>` when there is nothing to switch (an inde
 ## Changed in 0.25.0
 The title wraps in balanced lines (no lone "2026)" on a second line). `ds-price-block-lead`: an optional one-sentence summary under the freshness line, 14/20 secondary text with the figures in semibold, filling the block's width (gold: the three rates and their purity, which is what a search result quotes; on every tab, as the price block is). The actions slot can hold a select (the gold page's city list). The symbol line is optional: the gold page leaves it out and names the purity in the per line ("24K · per 10 grams"), and `ds-price-block-meta` puts the per line and the freshness stamp on one line under the price ("● Last updated: 16 Dec 2026  24K · per 10 grams": the freshness stamp first, then the unit; it wraps only on a very narrow screen); the source and what the rate excludes are in the page's notes and its source section.
 
+`ds-price-block-meta` can also sit straight under the title, as a status line that belongs to the name (a listed IPO: type, status tag, listing date). The spacing then groups it: 16px from the logo to the name, 4px to the line, 12px to the price.
+
 ## Changed in 0.24.0
 The gold page uses the block for a rate, not a stock: an "Au" tile (an `ds-avatar` with text) in place of a logo, a plain `span.ds-price-block-sym` that shows the purity ("24K · 99.9% pure"), and `ds-price-block-per` after the change ("per 10 grams"). The block sits in a `ds-calc` with the purity and weight controls under it, and the chart under those.
 
@@ -70,3 +72,5 @@ The gold page uses the block for a rate, not a stock: a gold-bars icon in a logo
 
 ## Screenshots
 Gallery `docs/patterns.html`.
+
+Figures may sit inside the block, after the lead, as `ds-stats--tiles` (a listed IPO page). They keep 16px above.

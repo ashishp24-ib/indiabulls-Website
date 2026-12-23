@@ -32,6 +32,9 @@ Type in sentence case ("Quarterly result", "Board meeting", "AGM"). Amount as â‚
 ## Do / don't
 - Do: newest first within a year; mark future events Upcoming. Don't: put a long sentence in the detail line.
 
+## Changed in 0.32.0
+An event may list lines under its title: a `p` per line, a `ds-table-tag` and the names after it (the IPO calendar: one row per date, a line each for bidding opens, bidding closes, allotment and listing). The lines sit 8px apart, 14/20, in the primary text colour. A card with `data-ds-more` and `data-ds-more-btn` folds a long event list the way it folds a table. The date tile sits at the top of the row (it was centred, which floated it in a tall row), and a row with `hidden` is hidden (the grid display had kept it visible).
+
 ## Changed in 0.18.0
 The event name is 16px (`--fs-md`), a step above the date number. The date tile has a hairline and the `--bg-tint` fill, so it stays visible in dark. An `event` row can sit inside an accordion summary. Actions use `ds-link--arrow`.
 

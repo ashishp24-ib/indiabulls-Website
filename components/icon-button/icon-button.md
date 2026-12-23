@@ -38,6 +38,7 @@ Label names the action: "Share", "Set price alert", "Back to top".
 - Don't: use an icon alone for a rare action. Don't: change the icon colour to green for meaning. Don't: use it for navigation to another page.
 
 ## Script hooks
+- `data-ds-share` (with `data-ds-copy`): a Share button, with the `share` icon. It opens the device's share sheet; where there is none, it copies the link and says so. The `link` icon stays for buttons that only copy a link (stock page, option chain).
 - `data-ds-theme-toggle`: switches between the light and dark theme, keeps `aria-pressed` and the label ("Switch to dark theme") in step, and remembers the choice for the next visit.
 
 ## Code

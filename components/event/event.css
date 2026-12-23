@@ -1,13 +1,15 @@
-/* event v1.1.0. Spec: event.md. A dated company event as one row: date tile, what it is, and a time or an amount at the end (results, dividends, meetings). Put the list inside .ds-card--flush. */
+/* event v1.2.0 (an event may list lines under its title: a tag and the names; the date tile sits at the top; a hidden event is hidden). v1.1.0. Spec: event.md. A dated company event as one row: date tile, what it is, and a time or an amount at the end (results, dividends, meetings). Put the list inside .ds-card--flush. */
 @layer ds{
 .ds-events{margin:0;padding:0;list-style:none}
 .ds-event{display:grid;grid-template-columns:var(--space-12) minmax(0,1fr) auto;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--pad);border-bottom:1px solid var(--border-subtle)}
 .ds-event:last-child{border-bottom:0}
-.ds-event-date{display:grid;justify-items:center;padding:var(--space-1) 0;border-radius:var(--rad-ctl);background:var(--bg-tint);box-shadow:inset 0 0 0 1px var(--border-default);font-variant-numeric:tabular-nums}
+.ds-event[hidden]{display:none}
+.ds-event-date{align-self:start;display:grid;justify-items:center;padding:var(--space-1) 0;border-radius:var(--rad-ctl);background:var(--bg-tint);box-shadow:inset 0 0 0 1px var(--border-default);font-variant-numeric:tabular-nums}
 .ds-event-date>b{font:var(--fw-sb) var(--fs-data)/var(--lh-data) var(--font-sans)}
 .ds-event-date>small{font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted)}
 .ds-event-main{display:grid;min-width:0}
 .ds-event-main>b{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);font:var(--fw-m) var(--fs-md)/var(--lh-md) var(--font-sans);color:var(--text-primary)}   /* the event name reads first: a step above the date number */
+.ds-event-main>p{margin:var(--space-2) 0 0;font:var(--fw-r) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-primary)}
 .ds-event-main>small,.ds-event-end>small{font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted)}
 .ds-event-end{display:grid;justify-items:end;text-align:right;font-variant-numeric:tabular-nums}
 .ds-event-end>b{font:var(--fw-sb) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-primary)}

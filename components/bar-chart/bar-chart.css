@@ -1,4 +1,4 @@
-/* bar-chart v2.5.0 (--axis: the width of the right-hand axis, 40px unless a page sets it for long values). v2.4.0 (the profit column is ds-bar-chart-pro: no bare class names). v2.3.0 (columns grow up 55ms apart; Annual / Quarterly replays the growth; taller plot and wider bars on web; key values use --fs-data). v2.0.0. Spec: bar-chart.md. The financials chart of the previous version: a caption and Annual / Quarterly chips, two toggle keys (revenue, profit) that show the selected period's value and growth,
+/* bar-chart v2.7.0 (with losses, zero is the one baseline and nothing is drawn under it; a small loss takes half a step below it). v2.6.0 (losses hang below a zero line in the loss colour; an optional third series, total assets). v2.5.0 (--axis: the width of the right-hand axis, 40px unless a page sets it for long values). v2.4.0 (the profit column is ds-bar-chart-pro: no bare class names). v2.3.0 (columns grow up 55ms apart; Annual / Quarterly replays the growth; taller plot and wider bars on web; key values use --fs-data). v2.0.0. Spec: bar-chart.md. The financials chart of the previous version: a caption and Annual / Quarterly chips, two toggle keys (revenue, profit) that show the selected period's value and growth,
    a net margin readout, and paired bars on a zero baseline with a right-hand axis (dashed gridlines at four round values). Each column is a button; the selected one is lit, the rest are dimmed.
    Heights come from --r (revenue) and --p (profit): the share of the axis top (0 to 1). Values must be 0 or more. The shared script redraws the same structure when the period or a key changes. */
 @layer ds{
@@ -12,6 +12,7 @@ html:not(.ds-js) .ds-bar-chart-top .ds-chips{display:none}   /* Annual / Quarter
 .ds-bar-chart-key>span::before{content:"";width:var(--space-2);height:var(--space-2);border-radius:var(--space-0-5);background:var(--bar)}
 .ds-bar-chart-key[aria-pressed="false"]>span::before{background:none;box-shadow:inset 0 0 0 1px var(--bar)}   /* a hollow swatch: this series is off */
 .ds-bar-chart-key[aria-pressed="false"]{opacity:.6}
+.ds-bar-chart-key[aria-disabled="true"]{cursor:default}.ds-bar-chart-key[aria-disabled="true"]>span::before{background:none;box-shadow:inset 0 0 0 1px var(--bar)}   /* a series with a loss year: hollow swatch, no bars, the value stays at full strength */
 .ds-bar-chart-key>div{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-1) var(--space-2)}
 .ds-bar-chart-key b{font-size:var(--fs-data);line-height:var(--lh-data);font-weight:var(--fw-data);font-variant-numeric:tabular-nums}
 .ds-bar-chart-key:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset);border-radius:var(--rad-tile)}
@@ -47,3 +48,15 @@ html:not(.ds-js) .ds-bar-chart-top .ds-chips{display:none}   /* Annual / Quarter
 .ds-bar-chart-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-4);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-muted)}
 .ds-bar-chart-foot>span{color:var(--text-secondary)}   /* the 3-year CAGR under the chart, in the card */
 }
+@layer ds{
+.ds-bar-chart-cols>button>i{margin-bottom:calc(var(--b,var(--z,0)) * var(--plot))}
+.ds-bar-chart-cols>button>i.ds-bar-chart-pro.is-neg{background:var(--change-down);border-radius:0 0 var(--radius-sm) var(--radius-sm);transform-origin:50% 0}
+.ds-bar-chart-cols>button>i.ds-bar-chart-ast{height:max(var(--space-0-5),calc(var(--a) * var(--plot)));background:var(--chart-2)}
+.ds-bar-chart.is-no-ast .ds-bar-chart-cols>button>i.ds-bar-chart-ast{display:none}
+.ds-bar-chart-key--ast{--bar:var(--chart-2)}
+.ds-bar-chart.is-loss .ds-bar-chart-key--pro{--bar:var(--change-down)}
+.ds-bar-chart-grid>span.is-zero::before{border-top-style:solid}   /* zero is the baseline: the gridline colour, solid */
+.ds-bar-chart-grid:has(>.is-zero)>span:not(.is-zero~span,.is-zero){visibility:hidden}   /* nothing is drawn under zero: the losses hang from the one baseline */
+.ds-bar-chart-grid>span.is-zero~span::before,.ds-bar-chart-grid>span:first-child:not(.is-zero)::before{border-top-width:1px}
+}
+@layer ds{@media (max-width:640px){.ds-bar-chart-key>span{gap:var(--space-1);white-space:nowrap}}}   /* three keys on a phone: a two-word name stays on one line */

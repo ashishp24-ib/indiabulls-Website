@@ -1,0 +1,35 @@
+/* calendar v1.3.0 (the list shows it scrolls: a thin scrollbar and a shadow at the edge with more below; each line of a day is its tag beside the names, the title is the weekday). v1.2.0 (a phone: the weeks become one row of days that scrolls sideways and only the picked day's card shows). v1.1.0 (every day is a card in a scrolling list beside the grid; the picked day is highlighted). v1.0.0. Spec: calendar.md. A calendar of dated events: weeks as rows, a day with something on it is a link, and the days are listed as cards beside the grid (below it on a phone). */
+@layer ds{
+.ds-cal{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+.ds-cal-key{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);margin:0 0 var(--space-3);padding:0;list-style:none;font-size:var(--fs-xs);line-height:var(--lh-xs);color:var(--text-secondary)}
+.ds-cal-key>li::before,.ds-cal-mark::before{content:"";flex:none;display:inline-block;width:var(--space-2);height:var(--space-2);margin-right:var(--space-1);border-radius:var(--rad-pill);background:var(--mark,var(--text-muted))}
+.ds-cal-open{--mark:var(--text-info)}.ds-cal-close{--mark:var(--text-warning)}.ds-cal-allot{--mark:var(--text-muted)}.ds-cal-list{--mark:var(--text-success)}
+.ds-cal-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:var(--space-1)}
+.ds-cal-table th{padding:var(--space-1) 0;font:var(--fw-m) var(--fs-xs)/var(--lh-xs) var(--font-sans);color:var(--text-muted);text-align:center}
+.ds-cal-table td{height:var(--space-14);padding:0;vertical-align:top}
+.ds-cal-day{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1);box-sizing:border-box;width:100%;height:100%;padding:var(--space-1);border-radius:var(--rad-ctl);color:var(--text-muted);font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans);text-decoration:none}
+a.ds-cal-day{background:var(--bg-surface);box-shadow:inset 0 0 0 1px var(--border-default);color:var(--text-primary)}
+a.ds-cal-day.is-on{background:var(--bg-brand-subtle);box-shadow:inset 0 0 0 2px var(--border-brand)}
+a.ds-cal-day:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.ds-cal-day small{display:block;font-size:var(--fs-2xs);font-weight:var(--fw-r);color:var(--text-muted)}
+.ds-cal-marks{display:flex;flex-wrap:wrap;gap:0 var(--space-2)}
+.ds-cal-mark{display:inline-flex;font-style:normal;align-items:center;font-size:var(--fs-2xs);line-height:var(--lh-xs);font-weight:var(--fw-m);font-variant-numeric:tabular-nums;color:var(--text-secondary)}
+.ds-card.ds-cal-days{position:relative;max-height:calc(4 * var(--space-24));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent;background:linear-gradient(var(--bg-surface),var(--bg-surface)) bottom/100% var(--space-8) no-repeat local,linear-gradient(0deg,color-mix(in srgb,var(--text-primary) 16%,transparent),transparent) bottom/100% var(--space-6) no-repeat scroll,var(--bg-surface)}   /* a shadow at the bottom edge while there is more to scroll; it goes at the end */
+.ds-cal-days .ds-event-main>p{display:grid;gap:var(--space-1);align-items:start}
+.ds-cal-days .ds-event-main>p>.ds-table-tag{justify-self:start}
+@media (min-width:641px){.ds-cal-days .ds-event-main>p{grid-template-columns:calc(var(--space-24) + var(--space-4)) minmax(0,1fr);gap:var(--space-3)}}   /* tags in one column, names in the next: the lines scan down */
+.ds-cal-days:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.ds-cal-days .ds-event{cursor:pointer}
+.ds-cal-days .ds-event.is-on{background:var(--bg-brand-subtle);box-shadow:inset var(--space-1) 0 0 var(--border-brand)}
+@media (hover:hover){a.ds-cal-day:hover{background:var(--state-hover)}.ds-cal-days .ds-event:hover:not(.is-on){background:var(--state-hover)}}
+@media (min-width:1025px){.ds-cal{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}.ds-cal-table td{height:calc(2 * var(--space-12))}.ds-cal-day{padding:var(--space-2)}}
+@media (max-width:640px){   /* a phone: a day is a tile in one row that scrolls sideways; the picked day's card is the only one shown, so nothing to scroll past */
+.ds-cal-table{position:relative;display:flex;gap:var(--space-2);overflow-x:auto;scrollbar-width:none}   /* relative: the day tiles' screen-reader labels (ds-sr-only, absolute) stay inside the scrolling row instead of widening the page */
+.ds-cal-table::-webkit-scrollbar{display:none}
+.ds-cal-table :is(thead,tbody,tr,td){display:contents}
+.ds-cal-table thead,span.ds-cal-day{display:none}
+a.ds-cal-day{flex:none;align-items:center;height:auto;width:var(--space-14);padding:var(--space-2) var(--space-1)}   /* 56px: five and a half tiles on a 390px phone, so the next one peeks in */
+.ds-cal-marks{justify-content:center}
+.ds-card.ds-cal-days{max-height:none;overflow:visible;background:var(--bg-surface)}
+.ds-js .ds-cal-days .ds-event:not(.is-on){display:none}}
+}

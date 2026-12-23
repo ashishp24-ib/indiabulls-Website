@@ -1,4 +1,4 @@
-/* link v1.3.0 (--pills: a wrapping set of outlined pill links, city lists). v1.2.1 (link lists flow inline). Spec: link.md. One look: text with a thin underline (never colour alone). Brand colour in light, plain text colour in dark. */
+/* link v1.4.0 (--scroll: pills in one row that scrolls sideways on a phone). v1.3.0 (--pills: a wrapping set of outlined pill links, city lists). v1.2.1 (link lists flow inline). Spec: link.md. One look: text with a thin underline (never colour alone). Brand colour in light, plain text colour in dark. */
 @layer ds{
 .ds-link{color:var(--text-brand);text-decoration:underline;text-decoration-color:var(--border-link);text-decoration-thickness:1px;text-underline-offset:var(--space-1);cursor:pointer}
 button.ds-link{position:relative;padding:0;border:0;background:none;font:inherit}
@@ -18,11 +18,13 @@ button.ds-link::after{content:"";position:absolute;inset:calc(-1 * (var(--space-
 .ds-link-list--pills{gap:var(--space-2)}
 .ds-link-list--pills>span{flex-basis:100%;margin-bottom:var(--space-1)}
 .ds-link-list--pills>a{position:relative;min-height:var(--space-9);padding:0 var(--space-4);border:1px solid var(--border-default);border-radius:var(--rad-pill);background:var(--bg-surface);color:var(--text-primary);font-size:var(--fs-xs);line-height:var(--lh-xs);text-decoration:none}
-.ds-link-list--pills>a::after{content:"";position:absolute;inset:calc(-1 * var(--space-1)) 0}
+.ds-link-list--pills>a::after{content:"";position:absolute;inset:calc(-1 * var(--space-1) - 1px) 0}
 .ds-link-list--pills>a:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 @media (hover:hover){.ds-link-list--pills>a:hover{border-color:var(--border-strong);background:var(--state-hover)}}
 @media (min-width:641px){.ds-link-list--pills>span{flex-basis:100%}.ds-link-list--pills>a{font-size:var(--fs-sm);line-height:var(--lh-sm)}}
 .ds-link--arrow{display:inline-flex;align-items:center;gap:var(--space-1);font-weight:var(--fw-m);text-decoration:none}
 .ds-link--arrow::after{content:"";flex:none;width:var(--icon-md);height:var(--icon-md);background:currentColor;-webkit-mask:var(--ic-arrow-forward) center/contain no-repeat;mask:var(--ic-arrow-forward) center/contain no-repeat}   /* "View financials →": the same action link as "Calculate your brokerage" */
 .ds-section>.ds-link--arrow{min-height:var(--tap)}   /* standing on its own in a section (an option chain link), it is its own 44px tap target; inside a row the row gives the height */
+@media (max-width:640px){.ds-link-list--scroll{flex-wrap:nowrap;flex-basis:100%;min-width:0;padding:calc(var(--space-1) + 1px) 0;overflow-x:auto;scrollbar-width:none}   /* the padding keeps the 44px tap area inside the scroll box */
+.ds-link-list--scroll::-webkit-scrollbar{display:none}.ds-link-list--scroll>a{flex:none}}
 }

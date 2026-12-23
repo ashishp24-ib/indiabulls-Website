@@ -16,9 +16,12 @@ Scroll wrapper `ds-table` → `<table>` → head (12/500 muted) → rows (36px, 
 | `ds-table--even` | Number tables: on web every column gets the same width, so the gaps between columns are regular (automatic widths gave a long head or a wide value the extra room). A phone keeps automatic widths. Added in 0.25.0 for the gold page |
 | `ds-table--prose` | With `--text`: columns of sentences (the calculator pages' tables). On a phone each column after the first keeps 288px and a `--compact` label 128 to 200px, so a cell takes two or three lines and the table scrolls sideways |
 | `ds-table--text` | Words, left-aligned, wrapping |
+| `ds-table--label` | With `--text`: the row label in medium weight, for comparisons and glossaries (the IPO page's price band, categories, Mainboard vs SME and glossary tables) |
 | `ds-table--depth` | Four equal columns that all fit a 360px phone: prices left, quantities right, no sticky column |
 | `td.ds-table-bar` (+ `--down`) | A soft bar behind a number, width `--v` (depth quantity) |
+| `span.ds-table-tag` in a cell | A small pill for a type or kind (Mainboard, SME): tinted fill, hairline ring, label size, medium weight |
 | `span.ds-table-name` in a first cell | Avatar tile beside the name; the name wraps, the tile does not shrink |
+| `a` directly in `span.ds-table-name` | The name as a plain-text link (primary colour, medium weight, no underline): with `data-ds-rowlink` on the `<table>` the whole row is the link, and the name underlines when the pointer is on the row. Keyboards, screen readers and crawlers still get a real link (the IPO lists) |
 | `<small>` in a cell | Sub-line: ticker, change |
 
 ## States
@@ -62,6 +65,30 @@ Sorting handles text columns: a name column sorts A to Z on the first click (num
 
 ## Screenshots
 Gallery `docs/components.html`. Market depth demo uses **sample values**: the old site generated depth from the price; there is no depth feed.
+
+## Changed in 0.31.0
+- The type tag has no border: a soft fill with the kind's text colour, 2px above and below the word (it was a hairline pill with no air). Contrast is unchanged: the fill and text tokens are a pair.
+- `ds-table-tag--info`, `ds-table-tag--warning` and `ds-table-tag--success`: a coloured pill (blue, amber, green) in place of the neutral one, set through `--tag-bg` and `--tag-text`. The IPO list shows Mainboard in blue and SME in amber. The colour only tells two kinds apart; the word is always in the pill.
+
+## Changed in 0.36.0
+`a` directly inside `ds-table-name`: the name reads as plain text, not as a link, and with `data-ds-rowlink` the row is the link (pointer cursor, name underlined on row hover). The IPO lists use it for the page of each issue.
+
+A name link in a row header (`th`) is plain like one in a cell, and a row link underlines the name on hover when the name sits in a span with a small line under it (the IPO pages' similar IPOs, laid out like the stock page's peers).
+
+## Changed in 0.35.0
+`ds-table--cards` (with `--stack`): on a phone (up to 640px) each row of a list of items, such as the IPO lists, is a bordered card: the logo and name, a line under them (a `ds-phone-only` `small` in the name cell: the tag left, a short fact such as the subscription right), a hairline, then the other values in two columns, each under its small heading (`data-label`), and a button (`ds-button`) across the full width. Put `ds-web-only` on a column the card does not need (here the type and the subscription, which are in the line under the name, and the smaller facts). The wrapping `ds-card` loses its border so cards are not nested, and its foot link ("View all") becomes a card of its own. Web keeps the table.
+
+## Changed in 0.33.0
+`ds-table--stack` (with `--text`): on a phone (up to 640px) a table of words is one block per row. The row label comes first, then each other cell under its small heading (`data-label` on the `td`, left out on a two-column table, where the label and its text need no heading). No sideways scroll and no column of one word a line. Web keeps the table.
+
+## Changed in 0.30.0
+- `ds-table-tag`: a small pill for a type or kind in a cell. The IPO list shows Mainboard / SME as its own Type column, as the layout reference does.
+- The table box is `position:relative` (1.10.1). The screen-reader-only text in a cell (an empty column header such as "Apply", a link's "for Company") is positioned absolutely; with a static box it sat outside the scroll area and made the page scroll sideways on a tablet (802px at 768px).
+
+## Changed in 0.29.0
+- `ds-table--label` (with `--text`): the row label in medium weight (the IPO page's text tables).
+- A button in a cell keeps its own colours: the cell link rule (`td a`, dark and medium weight) no longer reaches `ds-button` (the IPO list's Apply button was dark on green).
+- The IPO list uses the default number table with an avatar, the type as a sub-line, `ds-web-only` columns and `ds-phone-only` sub-lines, so a phone keeps the company, the price band and Apply on screen.
 
 ## Changed in 0.28.0
 - `ds-table--prose` (with `--text`): on a phone each text column keeps 288px, and a `--compact` first column 128 to 200px (it was squeezed to about 100px, three or four lines a label). Cells no longer wrap to three, four or ten lines; the table scrolls sideways.

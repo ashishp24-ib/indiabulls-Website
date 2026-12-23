@@ -1,4 +1,4 @@
-/* features v1.1.1 (soft fills use --bg-tint, so they stay visible in dark: the icon tile). v1.1.0 (0.22.0: --plain, no tile; icon, title and text on open space). v1.0.0 (0.21.0, for the Open Demat Account page). Spec: features.md. A grid of short points: an optional icon in a tinted tile, a title and one or two sentences (why choose us, documents, eligibility, benefits). --compact: icon and a label only (segments). */
+/* features v1.2.0 (--media: a picture above the title, for blog cards). v1.1.1 (soft fills use --bg-tint, so they stay visible in dark: the icon tile). v1.1.0 (0.22.0: --plain, no tile; icon, title and text on open space). v1.0.0 (0.21.0, for the Open Demat Account page). Spec: features.md. A grid of short points: an optional icon in a tinted tile, a title and one or two sentences (why choose us, documents, eligibility, benefits). --compact: icon and a label only (segments). */
 @layer ds{
 .ds-features{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);margin:0;padding:0;list-style:none}
 .ds-features>li{display:flex;gap:var(--space-4);align-items:flex-start;padding:var(--space-4);border:1px solid var(--border-default);border-radius:var(--rad-tile);background:var(--bg-surface)}
@@ -26,4 +26,22 @@
 .ds-features--plain>li{padding:0;border:0;border-radius:0;background:none}
 @media (min-width:641px){.ds-features--plain{gap:var(--space-10) var(--space-10)}.ds-features--plain>li{flex-direction:column;gap:var(--space-4)}}
 @media (min-width:1025px){.ds-features--plain{gap:var(--space-12) var(--space-12)}}
+/* --media: each point is a card with a picture on top (blog posts); the picture is cropped to one ratio */
+.ds-features--media>li{flex-direction:column;gap:0;padding:0;overflow:hidden}
+.ds-features--media img{display:block;width:100%;height:auto;aspect-ratio:358/187;object-fit:cover}
+.ds-features--media>li>div{padding:var(--space-4)}
+}
+@layer ds{
+.ds-points>ul{margin:0;padding:0;list-style:none}
+.ds-points li{position:relative;padding:var(--space-3) var(--pad) var(--space-3) calc(var(--pad) + var(--space-6))}
+.ds-points li::before{content:"";position:absolute;top:var(--space-3);left:var(--pad);width:var(--icon-sm);height:var(--icon-sm);background:currentColor;-webkit-mask:var(--ic-thumb-up) center/contain no-repeat;mask:var(--ic-thumb-up) center/contain no-repeat}
+.ds-points--up li::before{background:var(--text-success)}
+.ds-points--risk li::before{background:var(--text-warning);transform:rotate(180deg)}
+.ds-points li+li{border-top:1px solid var(--border-default)}
+.ds-points b{display:block;font:var(--fw-sb) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-primary)}
+.ds-points p{margin:var(--space-1) 0 0;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-secondary)}
+}
+@layer ds{
+.ds-card.ds-points{margin:0}
+.ds-chips~div>.ds-card.ds-points{margin-top:var(--space-4)}
 }

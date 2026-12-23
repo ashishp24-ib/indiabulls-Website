@@ -1,4 +1,4 @@
-/* price-block v1.4.1 (the lead fills the block's width; the title wraps in balanced lines). v1.4.0 (-meta: the unit and the freshness stamp on one line under the price). v1.3.1 (no symbol line: 12px from the logo row to the title). v1.3.0 (-lead: a one-sentence summary under the freshness line). v1.2.0 (logo, 12px to the symbol line, 6px to the title; price in the neutral text colour). Spec: price-block.md. The top of a stock page: logo, symbol and exchange, the page title, the large price with its change coloured by direction, an optional freshness line, and round actions.
+/* price-block v1.5.0 (-meta straight under the title: a status line that belongs to the name). v1.4.1 (the lead fills the block's width; the title wraps in balanced lines). v1.4.0 (-meta: the unit and the freshness stamp on one line under the price). v1.3.1 (no symbol line: 12px from the logo row to the title). v1.3.0 (-lead: a one-sentence summary under the freshness line). v1.2.0 (logo, 12px to the symbol line, 6px to the title; price in the neutral text colour). Spec: price-block.md. The top of a stock page: logo, symbol and exchange, the page title, the large price with its change coloured by direction, an optional freshness line, and round actions.
    Built from avatar, icon-button, change and asof. The look follows the previous version's price block. */
 @layer ds{
 @media (min-width:641px){.ds-price-block-top{padding-top:var(--space-4)}}
@@ -20,6 +20,8 @@ span.ds-price-block-sym{cursor:auto}   /* a symbol line with nothing to switch (
 .ds-price-block .ds-asof{margin:var(--space-2) 0 0;text-wrap:balance}
 .ds-price-block-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);margin-top:var(--space-1)}   /* "● Last updated: 16 Dec 2026  24K · per 10 grams": how fresh the price is, then what it is for */
 .ds-price-block-meta>.ds-asof{margin:0}
+.ds-price-block-top+.ds-price-block-title:has(+.ds-price-block-meta){margin-top:var(--space-3)}.ds-price-block-title+.ds-price-block-meta{margin-top:0}.ds-price-block-meta+.ds-price-block-price{margin-top:var(--space-2)}   /* a status line under the name (a listed IPO): 16 from the logo, 4 from the name, 12 to the price */
 .ds-price-block .ds-asof::before{content:"";display:inline-block;vertical-align:middle;margin-right:var(--space-2);width:var(--space-2);height:var(--space-2);border-radius:var(--radius-circle);background:var(--bg-warning-default)}   /* the amber dot: prices are delayed */
 @media (min-width:641px){.ds-price-block-title{font-size:var(--fs-lg);line-height:var(--lh-lg)}.ds-price-block-price{margin-top:var(--space-2)}}
 }
+@layer ds{.ds-price-block>.ds-stats--tiles{margin-top:var(--space-4)}}   /* figures inside the price block (a listed IPO: issue, listing, gain, day close) */

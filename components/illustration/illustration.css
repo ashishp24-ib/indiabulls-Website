@@ -14,7 +14,7 @@
 .ds-illo--spot{--illo-ground:color-mix(in srgb,var(--text-secondary) 2%,var(--bg-surface));padding:var(--space-4) var(--space-6);margin-bottom:var(--space-4);border-radius:var(--rad-card);background:linear-gradient(180deg,color-mix(in srgb,var(--text-secondary) 4%,var(--bg-surface)),var(--bg-surface))}   /* the step card: a soft neutral gradient that fades to the page; the drawing is filled with its middle tone so no patch shows */
 .ds-illo--icon{width:var(--space-20);height:var(--space-20)}
 @media (min-width:1025px){.ds-illo--icon{width:var(--space-24);height:var(--space-24)}}   /* 80px, 96px when the drawing stands above the title */
-@media (max-width:640px){.ds-illo--spot{padding:var(--space-3) var(--space-8)}}
+@media (max-width:640px){.ds-illo--spot{padding:var(--space-3) var(--space-8);max-height:calc(var(--space-24) + var(--space-8))}}   /* a step drawing is 128px tall at most: five steps no longer fill three screens */
 @media (min-width:641px) and (max-width:1024px){.ds-illo--spot{max-height:288px}}   /* steps stack full width on a tablet: keep the tile short, the drawing stays centred */
 .ds-illo text{font-family:var(--font-sans)}
 .ds-illo path,.ds-illo rect,.ds-illo circle,.ds-illo ellipse{vector-effect:non-scaling-stroke}   /* a line is the same weight in every drawing, whatever the drawing's size */

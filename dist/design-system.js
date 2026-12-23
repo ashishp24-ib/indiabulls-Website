@@ -91,36 +91,44 @@
      It redraws the structure the server prints (tools/render.py fin_chart). Growth is against the previous year (annual) or the same quarter a year ago (quarterly). ---------- */
   function fin(root) {
     var J; try { J = JSON.parse($('script[data-fin-data]', root).textContent); } catch (e) { return; }
-    var mode = 'y', sel = J.y.l.length - 1, off = { rev: false, pro: false }, plot = $('.ds-bar-chart-plot', root), grid = $('.ds-bar-chart-grid', plot), cols = $('.ds-bar-chart-cols', plot);
-    function money(v) { return '₹' + (v >= 1e5 ? (v / 1e5).toFixed(2) + 'L Cr' : nf(v, 0) + ' Cr'); }
-    function axis(v) { return v === 0 ? '0' : v >= 1e5 ? (+(v / 1e5).toFixed(2)) + 'L' : (+(v / 1e3).toFixed(2)) + 'k'; }
+    var mode = 'y', sel = J.y.l.length - 1, off = { rev: false, pro: !!$('.ds-bar-chart-key--pro[aria-disabled="true"]', root), ast: false }, plot = $('.ds-bar-chart-plot', root), grid = $('.ds-bar-chart-grid', plot), cols = $('.ds-bar-chart-cols', plot);
+    function money(v) { return v < 0 ? MINUS + money(-v) : '₹' + (v >= 1e5 ? (v / 1e5).toFixed(2) + 'L Cr' : nf(v, 0) + ' Cr'); }
+    function axis(v) { return v === 0 ? '0' : v < 1e3 ? String(+v.toFixed(2)) : v >= 1e5 ? (+(v / 1e5).toFixed(2)) + 'L' : (+(v / 1e3).toFixed(2)) + 'k'; }
     function nice(mx) { var raw = mx / 4, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
-    function gr(a, k) { var lag = mode === 'q' ? 4 : 1; return k >= lag && a[k - lag] ? (a[k] / a[k - lag] - 1) * 100 : null; }
+    function gr(a, k) { var lag = mode === 'q' ? 4 : 1; return k >= lag && a[k - lag] > 0 && a[k] > 0 ? (a[k] / a[k - lag] - 1) * 100 : null; }   /* no growth across a loss */
     function pill(v, name) { return v === null ? '' : '<em class="ds-change ds-change--' + (v >= 0 ? 'up' : 'down') + '" data-fin="' + name + '">' + (v >= 0 ? '+' : MINUS) + Math.abs(v).toFixed(2) + '%</em>'; }
     function readout() {
       var d = J[mode], k = sel;
       $('[data-fin="cap"]', root).innerHTML = '<b>' + d.l[k] + '</b> · Consolidated · ₹ Cr, L = lakh Cr';
       $('[data-fin="rev"]', root).textContent = money(d.rev[k]); $('[data-fin="pro"]', root).textContent = money(d.profit[k]);
       var lag = mode === 'q' ? 4 : 1, m = d.profit[k] / d.rev[k] * 100, mp = k >= lag ? m - d.profit[k - lag] / d.rev[k - lag] * 100 : null;
-      $('[data-fin="margin"]', root).textContent = m.toFixed(1) + '%';
+      $('[data-fin="margin"]', root).textContent = (m < 0 ? MINUS : '') + Math.abs(m).toFixed(1) + '%';
       var mo = $('[data-fin="marg"]', root), mh = mp === null ? '' : '<em class="ds-change ds-change--' + (mp >= 0 ? 'up' : 'down') + '" data-fin="marg">' + (mp >= 0 ? '+' : MINUS) + Math.abs(mp).toFixed(1) + ' pts</em>';
       if (mo) { if (mh) mo.outerHTML = mh; else mo.parentNode.removeChild(mo); } else if (mh) $('[data-fin="margin"]', root).insertAdjacentHTML('afterend', mh);   /* net margin change in percentage points */
-      [['revg', gr(d.rev, k), 'rev'], ['prog', gr(d.profit, k), 'pro']].forEach(function (x) {
+      if (d.assets) $('[data-fin="ast"]', root).textContent = money(d.assets[k]);
+      [['revg', gr(d.rev, k), 'rev'], ['prog', gr(d.profit, k), 'pro']].concat(d.assets ? [['astg', gr(d.assets, k), 'ast']] : []).forEach(function (x) {
         var old = $('[data-fin="' + x[0] + '"]', root), h = pill(x[1], x[0]);
         if (old) { if (h) old.outerHTML = h; else old.parentNode.removeChild(old); } else if (h) $('[data-fin="' + x[2] + '"]', root).insertAdjacentHTML('afterend', h);
       });
       $$('button', cols).forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === k)); });
     }
     function draw() {
-      var d = J[mode], vals = (off.rev ? [] : d.rev).concat(off.pro ? [] : d.profit), top = nice(Math.max.apply(null, vals)) * 4, st = top / 4, i;
-      grid.innerHTML = [0, 1, 2, 3, 4].map(function (n) { return '<span style="--i:' + n + '">' + axis(n * st) + '</span>'; }).join('');
+      var d = J[mode], vals = (off.rev ? [] : d.rev).concat(off.pro ? [] : d.profit, off.ast || !d.assets ? [] : d.assets);
+      var mx = Math.max.apply(null, [0].concat(vals)), mn = Math.min.apply(null, [0].concat(vals)), st = nice(mx || -mn);   /* a loss hangs below the zero line, so the axis runs both ways */
+      var dn = mn >= 0 ? 0 : -mn <= st / 2 ? 0.5 : Math.ceil(-mn / st), up = mn < 0 ? Math.ceil(mx / st) : 4, all = up + dn, z = dn / all, html = '', n;
+      var ticks = dn === 0.5 ? [-0.5] : []; for (n = dn === 0.5 ? 0 : -dn; n <= up; n++) ticks.push(n);   /* a small loss takes half a step below zero */
+      ticks.forEach(function (n) { html += '<span style="--i:' + ((n + dn) * 4 / all) + '"' + (n === 0 && dn ? ' class="is-zero"' : '') + '>' + (n < 0 ? MINUS : '') + axis(Math.abs(n) * st) + '</span>'; });
+      grid.innerHTML = html; cols.style.setProperty('--z', z.toFixed(4));
       var bs = $$('button', cols);
       if (bs.length !== d.l.length) {
-        cols.innerHTML = d.l.map(function (l) { return '<button type="button" aria-pressed="false"><i></i><i class="ds-bar-chart-pro"></i><span></span></button>'; }).join(''); bs = $$('button', cols);
+        cols.innerHTML = d.l.map(function () { return '<button type="button" aria-pressed="false"><i></i><i class="ds-bar-chart-pro"></i>' + (d.assets ? '<i class="ds-bar-chart-ast"></i>' : '') + '<span></span></button>'; }).join(''); bs = $$('button', cols);
       }
       bs.forEach(function (b, k) {
-        b.style.setProperty('--r', (d.rev[k] / top).toFixed(4)); b.style.setProperty('--p', (d.profit[k] / top).toFixed(4));
-        b.setAttribute('aria-label', d.l[k] + ': revenue ' + nf(d.rev[k], 0) + ' crore, profit ' + nf(d.profit[k], 0) + ' crore'); $('span', b).textContent = d.l[k];
+        var h = Math.abs(d.profit[k]) / (all * st), pi = $('.ds-bar-chart-pro', b);
+        b.style.setProperty('--r', (d.rev[k] / (all * st)).toFixed(4)); b.style.setProperty('--p', h.toFixed(4));
+        if (d.assets) b.style.setProperty('--a', (d.assets[k] / (all * st)).toFixed(4));
+        pi.classList.toggle('is-neg', d.profit[k] < 0); if (d.profit[k] < 0) pi.style.setProperty('--b', (z - h).toFixed(4)); else pi.style.removeProperty('--b');
+        b.setAttribute('aria-label', d.l[k] + ': revenue ' + nf(d.rev[k], 0) + ' crore, profit ' + nf(d.profit[k], 0) + ' crore' + (d.assets ? ', total assets ' + nf(d.assets[k], 0) + ' crore' : '')); $('span', b).textContent = d.l[k];
       });
       readout();
     }
@@ -128,8 +136,9 @@
       var c = e.target.closest('.ds-bar-chart-cols>button'), key = e.target.closest('.ds-bar-chart-key');
       if (c) { sel = $$('button', cols).indexOf(c); readout(); emit(root, 'ds:change', { value: J[mode].l[sel], button: c }); }
       else if (key) {
-        var n = key.getAttribute('data-series'), other = n === 'rev' ? 'pro' : 'rev';
-        if (!off[n] && off[other]) return;   /* one series always stays on */
+        if (key.getAttribute('aria-disabled') === 'true') return;   /* a series with a loss year has no bars to show */
+        var n = key.getAttribute('data-series'), others = ['rev', 'pro'].concat(J.y.assets ? ['ast'] : []).filter(function (x) { return x !== n; });
+        if (!off[n] && others.every(function (x) { return off[x]; })) return;   /* one series always stays on */
         off[n] = !off[n]; key.setAttribute('aria-pressed', String(!off[n])); root.classList.toggle('is-no-' + n, off[n]); draw();
       }
     });
@@ -150,11 +159,24 @@
   }
   window.DS = window.DS || {}; window.DS.announce = announce;
 
+  /* ---------- calendar: <div data-ds-cal> with day links [data-ds-cal-day] and a scrolling list of .ds-event[data-day] cards: a click on a day link or on a card picks that day (is-on on both) and scrolls the list to its card. Every card stays visible, so no-script readers and crawlers get all of them. ---------- */
+  function initCal() {
+    $$('[data-ds-cal]').forEach(function (box) {
+      var days = $$('[data-ds-cal-day]', box), items = $$('.ds-event[data-day]', box), list = $('.ds-cal-days', box);
+      function pick(d, scroll) {
+        items.forEach(function (e) { var on = e.getAttribute('data-day') === d; e.classList.toggle('is-on', on); if (on && scroll && list) list.scrollTop = e.offsetTop; });
+        days.forEach(function (a) { var on = a.getAttribute('data-ds-cal-day') === d; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'date'); else a.removeAttribute('aria-current'); });
+      }
+      days.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); pick(a.getAttribute('data-ds-cal-day'), true); }); });
+      items.forEach(function (e) { e.addEventListener('click', function (ev) { if (!ev.target.closest('a')) pick(e.getAttribute('data-day'), false); }); });
+    });
+  }
+
   /* ---------- see more: <div class="ds-card"> with a table whose rows beyond data-ds-more="4" start hidden; the card-foot button (data-ds-more-btn) shows the rest and then reads "See less" and folds them again.
      Every row is printed, so crawlers and no-script readers get all of them; without script the button is hidden by CSS. ---------- */
   function initMore() {
     $$('[data-ds-more]').forEach(function (box) {
-      var n = parseInt(box.getAttribute('data-ds-more'), 10) || 4, rows = $$('tbody tr', box), btn = $('[data-ds-more-btn]', box);
+      var n = parseInt(box.getAttribute('data-ds-more'), 10) || 4, rows = $$('tbody tr, .ds-events>li', box), btn = $('[data-ds-more-btn]', box);
       if (!btn || rows.length <= n) { if (btn) btn.hidden = true; return; }
       rows.slice(n).forEach(function (r) { r.hidden = true; });
       var label = btn.textContent; btn.setAttribute('aria-expanded', 'false');
@@ -443,7 +465,9 @@
   }
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-ds-copy]'); if (!b) return;
-    copyText(b.getAttribute('data-ds-copy') || location.href).then(function () { toast(b.getAttribute('data-toast') || 'Link copied'); }, function () { toast("Couldn't copy the link"); });
+    var u = b.getAttribute('data-ds-copy') || location.href;
+    if (b.hasAttribute('data-ds-share') && navigator.share) { navigator.share({ title: D.title, url: u }).catch(function () {}); return; }   /* Share button: the device's share sheet; where there is none, the link is copied */
+    copyText(u).then(function () { toast(b.getAttribute('data-toast') || 'Link copied'); }, function () { toast("Couldn't copy the link"); });
   });
 
   /* ---------- clamp: "Read more" opens a 3-line paragraph; the button hides when the text already fits ---------- */
@@ -1390,6 +1414,6 @@
     });
   }
 
-  function init() { initTabScroll(); syncTheme(); initChips(); initChipFade(); initReveal(); initTop(); initClamp(); initSearch(); initTabPanels(); initSwitch(); initMore(); initCollapse(); initLinked(); initMirror(); initSlides(); initMega(); initQuote(); initCalc(); initCalculator(); initSecbar(); initDots(); $$('[data-ds-fin]').forEach(fin); $$('[data-ds-chart]').forEach(chart); $$('[data-ds-globe]').forEach(globe); }
+  function init() { initTabScroll(); syncTheme(); initChips(); initChipFade(); initReveal(); initTop(); initClamp(); initSearch(); initTabPanels(); initSwitch(); initMore(); initCal(); initCollapse(); initLinked(); initMirror(); initSlides(); initMega(); initQuote(); initCalc(); initCalculator(); initSecbar(); initDots(); $$('[data-ds-fin]').forEach(fin); $$('[data-ds-chart]').forEach(chart); $$('[data-ds-globe]').forEach(globe); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
 })();

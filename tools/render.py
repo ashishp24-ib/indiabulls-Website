@@ -27,6 +27,7 @@ def minus_text(t):
 
 def crore(v):
     """Rupee crore with the lakh form for large values: 997795 -> ₹9.98L Cr, 80787 -> ₹80,787 Cr."""
+    if v < 0: return MINUS + crore(-v)   # a loss: −₹149 Cr
     return f'₹{v / 1e5:.2f}L Cr' if v >= 1e5 else f'₹{indian(v)} Cr'
 
 
@@ -37,12 +38,13 @@ def nice_step(mx):
 
 def axis_label(v):
     if v == 0: return '0'
+    if v < 1e3: return f'{v:g}'   # a small company's crore: 800, not 0.8k
     t = (v / 1e5, 'L') if v >= 1e5 else (v / 1e3, 'k')
     return (f'{t[0]:g}') + t[1]
 
 
 def growth(a, k, lag):
-    return (a[k] / a[k - lag] - 1) * 100 if k >= lag and a[k - lag] else None
+    return (a[k] / a[k - lag] - 1) * 100 if k >= lag and a[k - lag] > 0 and a[k] > 0 else None   # no growth figure across a loss: the sign would mislead
 
 
 def pill(g):
@@ -54,11 +56,12 @@ def pill(g):
 def fin_chart(fin, uid='fin', cap_name='Revenue and profit by financial year'):
     """fin = {"y": {"l": [...], "rev": [...], "profit": [...]}, "q": {...} or None}. Annual is printed; the script switches to quarterly."""
     d = fin['y']; k = len(d['l']) - 1
-    top = nice_step(max(d['rev'] + d['profit'])) * 4; st = top / 4
+    loss = min(d['profit']) < 0   # a loss year: profit shows in its key and the tables, with no bars (the chart does not go below zero)
+    top = nice_step(max(d['rev'] + ([] if loss else d['profit']))) * 4; st = top / 4
     esc = html.escape
     grid = ''.join(f'<span style="--i:{i}">{axis_label(i * st)}</span>' for i in range(5))
     cols = ''.join(
-        f'<button type="button" aria-pressed="{"true" if i == k else "false"}" aria-label="{esc(l)}: revenue {indian(d["rev"][i])} crore, profit {indian(d["profit"][i])} crore" style="--r:{d["rev"][i] / top:.4f};--p:{d["profit"][i] / top:.4f}"><i></i><i class="ds-bar-chart-pro"></i><span>{esc(l)}</span></button>'
+        f'<button type="button" aria-pressed="{"true" if i == k else "false"}" aria-label="{esc(l)}: revenue {indian(d["rev"][i])} crore, profit {indian(d["profit"][i])} crore" style="--r:{d["rev"][i] / top:.4f};--p:{max(0, d["profit"][i]) / top:.4f}"><i></i><i class="ds-bar-chart-pro"></i><span>{esc(l)}</span></button>'
         for i, l in enumerate(d['l']))
     gr, gp = growth(d['rev'], k, 1), growth(d['profit'], k, 1)
 
@@ -71,12 +74,14 @@ def fin_chart(fin, uid='fin', cap_name='Revenue and profit by financial year'):
     mode = ('<div class="ds-chips" data-ds-fin-mode role="group" aria-label="Period"><button type="button" aria-pressed="true" data-value="y">Annual</button>'
             '<button type="button" aria-pressed="false" data-value="q">Quarterly</button></div>') if fin.get('q') else ''
     payload = json.dumps({k_: v for k_, v in fin.items() if v}, ensure_ascii=False, separators=(',', ':'))
-    return (f'<div class="ds-bar-chart" data-ds-fin id="{uid}">'
+    pro_state = 'aria-disabled="true"' if loss else 'aria-pressed="true"'
+    mtxt = (MINUS if m < 0 else '') + f'{abs(m):.1f}%'
+    return (f'<div class="ds-bar-chart{" is-no-pro" if loss else ""}" data-ds-fin id="{uid}">'
             f'<div class="ds-bar-chart-top"><p class="ds-bar-chart-cap" data-fin="cap"><b>{esc(d["l"][k])}</b> · Consolidated · ₹ Cr, L = lakh Cr</p>{mode}</div>'
             f'<div class="ds-bar-chart-keys">'
             f'<button type="button" class="ds-bar-chart-key ds-bar-chart-key--rev" data-series="rev" aria-pressed="true"><span>Revenue</span><div><b data-fin="rev">{crore(d["rev"][k])}</b>{g(gr, "revg")}</div></button>'
-            f'<button type="button" class="ds-bar-chart-key ds-bar-chart-key--pro" data-series="pro" aria-pressed="true"><span>Profit</span><div><b data-fin="pro">{crore(d["profit"][k])}</b>{g(gp, "prog")}</div></button>'
-            f'<p class="ds-bar-chart-margin"><span>Net margin</span><span><b data-fin="margin">{m:.1f}%</b>{mp}</span></p>'
+            f'<button type="button" class="ds-bar-chart-key ds-bar-chart-key--pro" data-series="pro" {pro_state}><span>Profit</span><div><b data-fin="pro">{crore(d["profit"][k])}</b>{g(gp, "prog")}</div></button>'
+            f'<p class="ds-bar-chart-margin"><span>Net margin</span><span><b data-fin="margin">{mtxt}</b>{mp}</span></p>'
             f'</div>'
             f'<div class="ds-bar-chart-plot" role="group" aria-label="{esc(cap_name)}"><div class="ds-bar-chart-grid" aria-hidden="true">{grid}</div><div class="ds-bar-chart-cols">{cols}</div></div>'
             f'<script type="application/json" data-fin-data>{payload}</script></div>')

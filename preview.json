@@ -4,7 +4,7 @@
   "groups": [
     {
       "title": "Product",
-      "note": "The two product pages.",
+      "note": "The three product pages.",
       "pages": [
         {
           "path": "/open-demat-account",
@@ -17,6 +17,12 @@
           "title": "Pricing",
           "note": "Brokerage and charges, with a worked example.",
           "icon": "info"
+        },
+        {
+          "path": "/ipo",
+          "title": "IPO",
+          "note": "Live, upcoming and closed IPOs, how to apply, allotment and the FAQs.",
+          "icon": "event"
         }
       ]
     },

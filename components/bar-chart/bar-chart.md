@@ -27,7 +27,7 @@ At 360px two keys sit side by side (a growth pill wraps under the value if it mu
 Each column is a button with a label ("FY25: revenue 9,97,795 crore, profit 80,787 crore") and `aria-pressed`. Values are also visible as text in the keys. Keys are toggle buttons with `aria-pressed`. Without script the annual chart prints in full and the Annual / Quarterly chips are hidden.
 
 ## Content
-Indian units: lakh crore for large ("₹9.98L Cr"), crore otherwise ("₹80,787 Cr"). Periods "FY25", "Mar '26". **Values must be 0 or more.** For losses show a table: a chart that cannot go below zero would mislead. Net margin is profit over revenue, one decimal.
+Indian units: lakh crore for large ("₹9.98L Cr"), crore otherwise ("₹80,787 Cr"). Periods "FY25", "Mar '26". **Revenue must be above 0.** A profit below zero draws no profit bars (the chart cannot go below zero, so a bar would mislead): the loss shows in the Profit key and in a table under the card. Net margin is profit over revenue, one decimal.
 
 ## Do / don't
 - Do: start at zero. Do: write every selected value. Do: hide the Quarterly chip when the data is missing.
@@ -54,3 +54,12 @@ Gallery `docs/components.html`: real consolidated Reliance FY22 to FY25 and samp
 ## Used by the calculators
 The calculator pages (`calculator.md`) draw their year chart with this component: the two series are the two parts of the answer (invested and returns, principal and interest, withdrawn and balance), the third key is a figure for the year picked, and at most eight years are drawn. Inside `ds-calculator` the second series takes `--chart-2`, the donut's second colour. The calculator script redraws the markup itself, so it has no `data-ds-fin` hook.
 The right-hand axis is 40px wide. A chart of long values (the calculators: `20,000Cr`) sets `--axis` on `ds-bar-chart-plot` (the script does it from the longest label), and the grid and the columns both follow it.
+
+## Changed in 0.36.0
+Axis values under 1,000 print as they are (`800`, not `0.8k`): a small company's figures in crore, as on the IPO pages. 1,000 and over keep `k` and `L`.
+
+Losses: when a profit in the data is below zero, the chart draws revenue only (`is-no-pro`); the Profit key keeps its value with a true minus (`−₹149 Cr`), a hollow swatch and `aria-disabled="true"` (it cannot be switched on), net margin shows with a minus, and no growth pill is shown across a loss year. The full figures go in the All financials tables under the card. Revenue must still be above zero.
+
+## Losses and a third series (2.6.0)
+A loss hangs below the zero line in the loss colour and the axis runs both ways (--z is the zero line's share of the plot; a negative bar sets --b). An optional `assets` list adds a third key and bar (--a), used on IPO pages. Add `is-loss` when any year is a loss.
+With losses, zero is the one baseline, and no line or label is drawn under it (2.7.0). A loss no bigger than half a step takes half a step below zero instead of a whole one, so the plot is not mostly empty.

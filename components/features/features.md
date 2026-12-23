@@ -16,6 +16,7 @@ A grid of short points, each a tile with an icon, a title and one or two sentenc
 | `ds-features--web-4` | Two columns from 641px, four from 1025px. From 1025px the icon sits above the title so the text gets the full tile width. |
 | `ds-features--compact` | Icon and a label only (a `span`), two across on phone, four from 641px. |
 | `ds-features--plain` | No border or fill: icon, title and text on open space, 32px apart on phone, 40px on tablet, 48px on web; from 641px the icon sits above the title. For a calm product page; keep tiles for items that must read as separate choices. |
+| `ds-features--media` | A card with a picture on top (a blog post): the `img` fills the card width at a 358:187 ratio, cropped if the file differs, and the title and text sit under it with 16px padding. Use with `--web-3` for a row of three. Give the `img` `width`, `height` and a short `alt`. |
 | no modifier | One column at every width. |
 
 A tile may drop the icon, or carry a drawing instead of the icon tile (`illustration --icon`, 80px, 96px from 1025px).
@@ -43,3 +44,6 @@ A title of 2 to 6 words that states the point ("Flat ₹11 per executed order"),
 
 ## Screenshots
 Gallery `docs/components.html`.
+
+## ds-points
+A flush card of rows, each a headline plus one fact, split by hairlines, with a thumb: `--up` (strengths) thumbs-up in success colour, `--risk` (risks) thumbs-down in warning colour. Show one list at a time behind a chips switch (`data-ds-switch`) with the count in each chip, on web and phone: lists are often uneven, and two columns would leave a ragged gap.
