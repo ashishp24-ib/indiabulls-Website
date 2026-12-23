@@ -343,13 +343,15 @@ def write():
     d, dnames = demat.write()
     import pricing     # Pricing: the Open Demat Account page's chrome, rhythm and hero family
     pr, pnames = pricing.write()
+    import ipo   # IPO: the hub (the Open Demat Account page's hero and rhythm) and four list pages; the issue tables read src/ipo_data.py
+    ip, ipnames = ipo.write()
     import calculators   # Calculators: the hub and a page for each calculator built so far; the arithmetic is src/calc_engine.py, the words src/calc_content.py
     c, cnames = calculators.write()
     import gold_pages   # Gold Rate Today: a five-tab page for each city, a page for each state and the India page; the same chrome, the owner's gold rates (src/gold_data.py)
     g, gnames = gold_pages.write()
     import silver_pages   # Silver Rate Today: the gold pages' layout for silver (the India page, the 15 priced cities and the states)
     sv, snames = silver_pages.write()
-    return n + m + d + pr + c + g + sv, stock_names + ind_names + dnames + pnames + cnames + gnames + snames
+    return n + m + d + pr + ip + c + g + sv, stock_names + ind_names + dnames + pnames + ipnames + cnames + gnames + snames
 
 
 if __name__ == '__main__':

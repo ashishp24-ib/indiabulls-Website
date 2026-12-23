@@ -1,4 +1,4 @@
-/* stat v1.5.2 (four reading cards go 2 by 2 on a tablet). v1.5.1 (ds-stat-unit removed: the quick read cards no longer use it). v1.5.0 (the Quick read value sits at the sub-heading size, 16 phone / 18 web). v1.3.0 (type roles: --fs-data for the number, --fs-label for the label). v1.2.0 --ends. Spec: stat.md. A grid of label + value pairs (<dl>). Label 12/500 muted, value 16/550 tabular. --tiles: each pair in a hairline tile. */
+/* stat v1.6.0 (--scroll: on a phone the tiles sit in one row that scrolls sideways). v1.5.2 (four reading cards go 2 by 2 on a tablet). v1.5.1 (ds-stat-unit removed: the quick read cards no longer use it). v1.5.0 (the Quick read value sits at the sub-heading size, 16 phone / 18 web). v1.3.0 (type roles: --fs-data for the number, --fs-label for the label). v1.2.0 --ends. Spec: stat.md. A grid of label + value pairs (<dl>). Label 12/500 muted, value 16/550 tabular. --tiles: each pair in a hairline tile. */
 @layer ds{
 .ds-stats{--c:2;--cw:3;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:var(--space-3) var(--space-5);margin:0}
 .ds-stats--phone-1{--c:1}.ds-stats--phone-3{--c:3}
@@ -31,4 +31,6 @@
 .ds-stat-compare .ds-bar{grid-column:1/-1;--bar-fill:var(--chart-1)}
 .ds-stat-compare>span+span .ds-bar{--bar-fill:var(--chart-bar-selected)}   /* two bars at the foot of the card: this stock (or year) in the chart colour, what it is compared with in grey; they line up across the cards */
 .ds-stats--read>.ds-stat>dt{color:var(--text-muted)}
+@media (max-width:640px){.ds-stats--scroll{display:flex;gap:var(--space-2);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}   /* tiles keep a readable width in one row, the next tile peeks in */
+.ds-stats--scroll::-webkit-scrollbar{display:none}.ds-stats--scroll>.ds-stat{flex:none;width:calc(var(--space-24) + var(--space-12));scroll-snap-align:start}}
 }

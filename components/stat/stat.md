@@ -44,6 +44,9 @@ The sub-line is where a plain comparison goes: "Higher than the industry's 15.10
 - Do: keep labels to 1 to 3 words. Do: use the sub-line for context ("Industry 15.10"). Do: use tiles only for a row of comparable values.
 - Don't: border the tiles. Don't: put a value in colour unless it is a change. Don't: mix tiles and plain pairs in one grid.
 
+## Changed in 0.34.0
+`ds-stats--scroll` (with `--tiles`): on a phone (up to 640px) the tiles are one row, 144px each, that scrolls sideways with snap; the next tile peeks in to show there is more. Web keeps its grid.
+
 ## Changed in 0.18.0
 Tiles: a lone last tile keeps its column width (it used to stretch across the row on a phone); values line up along the bottom when a label wraps to two lines. `--ends` with three stats puts the middle one in the centre. `ds-stat--wide` spans two columns for a long value. Quick read (`--read`): label, the reading at sub-heading size 8px under it (so the cards line up from the top), one short muted note, then `ds-stat-compare`: two labelled bars at the foot of the card (this stock or year in `--chart-1`, what it is compared with in grey), built from `bar`, so they line up across the cards and grow in on reveal. No icon.
 

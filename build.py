@@ -39,12 +39,13 @@ parts += sorted(glob.glob(os.path.join(ROOT, 'components', '**', '*.css'), recur
 parts += sorted(glob.glob(os.path.join(ROOT, 'patterns', '**', '*.css'), recursive=True))
 css = '\n'.join(open(p).read() for p in parts if os.path.exists(p))
 css = re.sub(r'\n\s*\n+', '\n', re.sub(r'/\*.*?\*/', '', css, flags=re.S))   # the shipped file has no comments (the sources keep them); the budget measures what ships
-BUDGET_KB = 35   # gzipped CSS for the whole system (DIRECTION.md: speed). Raised from 30 in 0.16.0 (seven components for the four stock sub-pages) and from 34 in 0.27.0 (the calculators: phone layout, chart colours)
+BUDGET_KB = 38   # gzipped CSS for the whole system (DIRECTION.md: speed). Raised from 37 for the open-in-new icon on the IPO offer document link (owner asked for it, 23 Dec 2026). Raised from 36 in 0.36.0 (IPO list cards and the calendar list scroll cue on the IPO page). Raised from 35 in 0.32.0 (the calendar component for the IPO page). Raised from 30 in 0.16.0 (seven components for the four stock sub-pages) and from 34 in 0.27.0 (the calculators: phone layout, chart colours)
 gz = len(gzip.compress(css.encode(), 9))
 if gz > BUDGET_KB * 1024: sys.exit(f'size budget failed: design-system.css is {gz/1024:.1f} KB gzipped, budget {BUDGET_KB} KB')
 open(os.path.join(DIST, 'design-system.css'), 'w').write(css)
 fonts = os.path.join(DIST, 'fonts'); shutil.rmtree(fonts, ignore_errors=True); shutil.copytree(os.path.join(ROOT, 'foundations', 'fonts'), fonts)
 ims = os.path.join(DIST, 'images'); shutil.rmtree(ims, ignore_errors=True); shutil.copytree(os.path.join(ROOT, 'foundations', 'images'), ims)   # page icons (gold, silver, Nifty)
+docs_ = os.path.join(DIST, 'files'); shutil.rmtree(docs_, ignore_errors=True); shutil.copytree(os.path.join(ROOT, 'foundations', 'files'), docs_)   # offer documents the IPO pages link to
 shutil.copyfile(os.path.join(ROOT, 'foundations', 'ds.js'), os.path.join(DIST, 'design-system.js'))
 print(f'docs/components.html: {gallery.build()} components')
 print(f'docs site: {docsite.build()} pages')

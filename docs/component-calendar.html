@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>calendar · Indiabulls design system</title><link rel="stylesheet" href="../dist/design-system.css"><link rel="stylesheet" href="docs.css">
+<script>document.documentElement.classList.add("ds-js");try{var t=localStorage.getItem("dg-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+var q=new URLSearchParams(location.search);if(q.get("theme"))document.documentElement.setAttribute("data-theme",q.get("theme"));if(q.get("audit"))addEventListener("DOMContentLoaded",function(){var x=document.createElement("script");x.src="../tools/audit.js";document.body.appendChild(x)})</script></head>
+<body class="ds-page"><a class="ds-skip" href="#main">Skip to content</a>
+<header class="dg-top"><a class="dg-brand" href="index.html">Indiabulls design system</a>
+<button class="ds-icon-button" data-ds-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><i class="ds-icon ds-icon--dark-mode" aria-hidden="true"></i><i class="ds-icon ds-icon--light-mode" aria-hidden="true"></i></button></header>
+<div class="dg-shell">
+<details class="dg-side" open><summary>Menu</summary><div class="ds-search" role="search"><i class="ds-icon ds-icon--search" aria-hidden="true"></i><input type="search" id="dg-filter" placeholder="Find a component" aria-label="Find a component" autocomplete="off"><button type="button" class="ds-icon-button" aria-label="Clear"><i class="ds-icon ds-icon--close" aria-hidden="true"></i></button></div><nav class="dg-nav" aria-label="Documentation">
+<p class="dg-navh">Start</p>
+<a href="index.html">Overview</a>
+<a href="direction.html">Direction</a>
+<a href="process.html">Process and gates</a>
+<a href="changelog.html">Changelog</a>
+<a href="parity.html">Old page check</a>
+<a href="gold-pages.html">Gold pages</a>
+<p class="dg-navh">Foundations</p>
+<a href="foundations.html#colour">Colour</a>
+<a href="foundations.html#type">Typography</a>
+<a href="foundations.html#space">Spacing</a>
+<a href="foundations.html#shape">Shape and elevation</a>
+<a href="foundations.html#motion">Motion</a>
+<a href="foundations.html#layout">Layout and layers</a>
+<a href="foundations.html#icons">Icons</a>
+<p class="dg-navh">Components</p><a href="component-accordion.html">accordion</a><a href="component-asof.html">asof</a><a href="component-avatar.html">avatar</a><a href="component-bar.html">bar</a><a href="component-bar-chart.html">bar-chart</a><a href="component-breadcrumbs.html">breadcrumbs</a><a href="component-button.html">button</a><a href="component-calc.html">calc</a><a href="component-calculator.html">calculator</a><a href="component-calendar.html" aria-current="page">calendar</a><a href="component-card.html">card</a><a href="component-change.html">change</a><a href="component-chips.html">chips</a><a href="component-clamp.html">clamp</a><a href="component-column-chart.html">column-chart</a><a href="component-contract.html">contract</a><a href="component-cta.html">cta</a><a href="component-donut.html">donut</a><a href="component-dots.html">dots</a><a href="component-event.html">event</a><a href="component-features.html">features</a><a href="component-field.html">field</a><a href="component-gauge.html">gauge</a><a href="component-globe.html">globe</a><a href="component-icon-button.html">icon-button</a><a href="component-illustration.html">illustration</a><a href="component-info.html">info</a><a href="component-layout.html">layout</a><a href="component-legend.html">legend</a><a href="component-link.html">link</a><a href="component-meter.html">meter</a><a href="component-news.html">news</a><a href="component-option-chain.html">option-chain</a><a href="component-price-chart.html">price-chart</a><a href="component-prose.html">prose</a><a href="component-range.html">range</a><a href="component-scale.html">scale</a><a href="component-search.html">search</a><a href="component-sparkline.html">sparkline</a><a href="component-stat.html">stat</a><a href="component-steps.html">steps</a><a href="component-table.html">table</a><a href="component-tabs.html">tabs</a><a href="component-tick.html">tick</a><a href="component-to-top.html">to-top</a><a href="component-toast.html">toast</a>
+<p class="dg-navh">Patterns</p><a href="pattern-bottom-bar.html">bottom-bar</a><a href="pattern-footer.html">footer</a><a href="pattern-header.html">header</a><a href="pattern-hero.html">hero</a><a href="pattern-price-block.html">price-block</a><a href="pattern-section-bar.html">section-bar</a>
+</nav></details>
+<main id="main" class="dg-main"><p class="dg-crumb">Components</p>
+<h1>calendar</h1>
+<p class="dg-meta"><span class="dg-badge">beta</span><span>v1.3.0</span><span>since 0.32.0</span></p>
+<p class="dg-lead">A calendar of dated events, as weeks of days: the IPO calendar shows when issues open, close, are allotted and list. A day with something on it is a link; picking it highlights it and scrolls the list of day cards beside the grid (below it on a phone) to that day. Every day is a card in that list, and a click on a card picks its day too. For a plain list of dated rows use <strong>event</strong>; for one event per row with an amount use <strong>news</strong>.</p>
+<h2 id="preview">Live preview</h2>
+<div class="dg-tool"><div class="ds-chips" role="group" aria-label="Preview width" data-dg-size><button type="button" aria-pressed="false" data-w="360">Phone 360</button><button type="button" aria-pressed="false" data-w="768">Tablet 768</button><button type="button" aria-pressed="true" data-w="1280">Web 1280</button></div>
+<small>The preview is a real page at that width, so the layout changes as it would for a visitor. The theme button above switches it too.</small></div>
+<div class="dg-stage"><div class="dg-frame"><iframe title="calendar preview" src="demo-components-calendar.html" data-id="components-calendar" height="320"></iframe></div></div>
+<details class="dg-code"><summary>Markup of this demo</summary><pre><code>&lt;h3&gt;Two weeks with events (Mon to Sun); pick a day to see its list&lt;/h3&gt;
+&lt;div class=&quot;ds-cal&quot; data-ds-cal&gt;
+  &lt;div&gt;
+    &lt;ul class=&quot;ds-cal-key&quot;&gt;&lt;li class=&quot;ds-cal-open&quot;&gt;Bidding opens&lt;/li&gt;&lt;li class=&quot;ds-cal-close&quot;&gt;Bidding closes&lt;/li&gt;&lt;li class=&quot;ds-cal-allot&quot;&gt;Allotment&lt;/li&gt;&lt;li class=&quot;ds-cal-list&quot;&gt;Listing&lt;/li&gt;&lt;/ul&gt;
+    &lt;table class=&quot;ds-cal-table&quot;&gt;&lt;caption class=&quot;ds-sr-only&quot;&gt;Calendar&lt;/caption&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Mon&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Tue&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Wed&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Thu&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Fri&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Sat&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Sun&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;a class=&quot;ds-cal-day is-on&quot; href=&quot;#demo-cal-2026-12-21&quot; data-ds-cal-day=&quot;2026-12-21&quot; aria-current=&quot;date&quot;&gt;&lt;small class=&quot;ds-phone-only&quot;&gt;Mon&lt;/small&gt;&lt;b&gt;21&lt;/b&gt;&lt;span class=&quot;ds-cal-marks&quot; aria-hidden=&quot;true&quot;&gt;&lt;i class=&quot;ds-cal-mark ds-cal-open&quot;&gt;2&lt;/i&gt;&lt;i class=&quot;ds-cal-mark ds-cal-close&quot;&gt;5&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;ds-sr-only&quot;&gt;21 December: 2 open, 5 close&lt;/span&gt;&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;a class=&quot;ds-cal-day&quot; href=&quot;#demo-cal-2026-12-22&quot; data-ds-cal-day=&quot;2026-12-22&quot;&gt;&lt;small class=&quot;ds-phone-only&quot;&gt;Tue&lt;/small&gt;&lt;b&gt;22&lt;/b&gt;&lt;span class=&quot;ds-cal-marks&quot; aria-hidden=&quot;true&quot;&gt;&lt;i class=&quot;ds-cal-mark ds-cal-allot&quot;&gt;1&lt;/i&gt;&lt;i class=&quot;ds-cal-mark ds-cal-list&quot;&gt;4&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;ds-sr-only&quot;&gt;22 December: 1 allotment, 4 listing&lt;/span&gt;&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;ds-cal-day&quot;&gt;&lt;b&gt;23&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ds-cal-day&quot;&gt;&lt;b&gt;24&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ds-cal-day&quot;&gt;&lt;b&gt;25&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ds-cal-day&quot;&gt;&lt;b&gt;26&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ds-cal-day&quot;&gt;&lt;b&gt;27&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;a class=&quot;ds-cal-day&quot; href=&quot;#demo-cal-2026-12-28&quot; data-ds-cal-day=&quot;2026-12-28&quot;&gt;&lt;small class=&quot;ds-phone-only&quot;&gt;Mon&lt;/small&gt;&lt;b&gt;28&lt;/b&gt;&lt;span class=&quot;ds-cal-marks&quot; aria-hidden=&quot;true&quot;&gt;&lt;i class=&quot;ds-cal-mark ds-cal-open&quot;&gt;2&lt;/i&gt;&lt;/span&gt;&lt;span class=&quot;ds-sr-only&quot;&gt;28 December: 2 open&lt;/span&gt;&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;ds-cal-day&quot;&gt;&lt;b&gt;29&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ds-cal-day&quot;&gt;&lt;b&gt;30&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ds-cal-day&quot;&gt;&lt;b&gt;31&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;ds-cal-day&quot;&gt;&lt;b&gt;1&lt;small&gt;Jan&lt;/small&gt;&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ds-cal-day&quot;&gt;&lt;b&gt;2&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;ds-cal-day&quot;&gt;&lt;b&gt;3&lt;/b&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-card ds-card--flush ds-cal-days&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;IPOs by date, scrollable&quot;&gt;&lt;ul class=&quot;ds-events&quot;&gt;
+    &lt;li class=&quot;ds-event is-on&quot; id=&quot;demo-cal-2026-12-21&quot; data-day=&quot;2026-12-21&quot;&gt;&lt;div class=&quot;ds-event-date&quot;&gt;&lt;b&gt;21&lt;/b&gt;&lt;small&gt;Dec&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;ds-event-main&quot;&gt;&lt;b&gt;Monday&lt;/b&gt;&lt;p&gt;&lt;span class=&quot;ds-table-tag ds-table-tag--info&quot;&gt;Bidding opens&lt;/span&gt; &lt;span&gt;&lt;a class=&quot;ds-link&quot; href=&quot;#&quot;&gt;Company A&lt;/a&gt;, &lt;a class=&quot;ds-link&quot; href=&quot;#&quot;&gt;Company B&lt;/a&gt;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span class=&quot;ds-table-tag ds-table-tag--warning&quot;&gt;Bidding closes&lt;/span&gt; &lt;span&gt;Company C&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li class=&quot;ds-event&quot; id=&quot;demo-cal-2026-12-22&quot; data-day=&quot;2026-12-22&quot;&gt;&lt;div class=&quot;ds-event-date&quot;&gt;&lt;b&gt;22&lt;/b&gt;&lt;small&gt;Dec&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;ds-event-main&quot;&gt;&lt;b&gt;Tuesday&lt;/b&gt;&lt;p&gt;&lt;span class=&quot;ds-table-tag&quot;&gt;Allotment&lt;/span&gt; &lt;span&gt;Company C&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span class=&quot;ds-table-tag ds-table-tag--success&quot;&gt;Listing&lt;/span&gt; &lt;span&gt;Company D&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li class=&quot;ds-event&quot; id=&quot;demo-cal-2026-12-28&quot; data-day=&quot;2026-12-28&quot;&gt;&lt;div class=&quot;ds-event-date&quot;&gt;&lt;b&gt;28&lt;/b&gt;&lt;small&gt;Dec&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;ds-event-main&quot;&gt;&lt;b&gt;Monday&lt;/b&gt;&lt;p&gt;&lt;span class=&quot;ds-table-tag ds-table-tag--info&quot;&gt;Bidding opens&lt;/span&gt; &lt;span&gt;Company E, Company F&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+<h2 id="anatomy">Anatomy</h2>
+<p>Key (what each coloured dot means) · weekday header · weeks of seven days · per day: the number, the month name under the number on the first of a month, and one mark for each kind of event with its count · the list of day cards (<code>ds-cal-days</code> holding <code>ds-events</code>, one <code>ds-event</code> per day; names inside a card may be links).</p>
+<h2 id="variants">Variants</h2>
+<p>None. The mark colour is a class on the mark and its key entry: <code>ds-cal-open</code>, <code>ds-cal-close</code>, <code>ds-cal-allot</code>, <code>ds-cal-list</code>.</p>
+<h2 id="states">States</h2>
+<p>Day with events: a link with a hairline. Day with none: plain muted number. Picked day (<code>is-on</code>): tinted with a 2px brand outline in the grid; its card is tinted with a 4px brand bar at the left. Hover: a soft fill. Focus: the focus ring. Without script the grid links jump to the day in the list, and every day is listed (it always is).</p>
+<h2 id="spec">Spec</h2>
+<p>Gap between days 4px. Day: 56px tall on a phone, 96px on web, 4px padding (8px on web), number 14/20 medium. Marks 11px, dot 8px. Web: the grid takes three fifths, the list two fifths; under 1025px the list sits below the grid. The list is 384px tall and scrolls.</p>
+<h2 id="themes">Themes</h2>
+<p>Dots use the text tokens (<code>--text-info</code>, <code>--text-warning</code>, <code>--text-muted</code>, <code>--text-success</code>), the picked day <code>--bg-brand-subtle</code> and <code>--border-brand</code>. Both themes pass the contrast gate.</p>
+<h2 id="changed-in-0-36-0">Changed in 0.36.0</h2>
+<p>The list beside the grid shows that it scrolls: a thin scrollbar and a soft shadow at the bottom edge while more days are below (the shadow goes at the end). A day line is its tag, then the names in their own <code>span</code>: above 640px the tags make one 112px column and the names the next, so the lines scan down; on a phone the names sit under the tag. The card title is the weekday; the date is in the tile.</p>
+<p>On a phone the scrolling day row is <code>position:relative</code>, so the screen-reader labels in the day tiles (<code>ds-sr-only</code>, absolutely positioned) are held inside it. Before, they sat against an ancestor outside the scroll box and could widen the page to 557px while it loaded (the responsive check caught it on /ipo).</p>
+<h2 id="responsive">Responsive</h2>
+<p>Phone (up to 640px): the grid becomes one row of 56px day tiles (the next one peeks in) (weekday, date, the marks) that scrolls sideways, and only the picked day&#x27;s card shows below it, so there is no long list to scroll past. Each tile carries its weekday in a <code>ds-phone-only</code> <code>small</code>. Without script every card shows. Above 640px: the grid of weeks, the list beside it.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>The list is a scrollable region (<code>tabindex=&quot;0&quot;</code>, labelled). A real table: weekday <code>th</code> headers, one row per week. A day link reads its date and counts (&quot;22 December: 4 open, 3 close&quot;) in <code>ds-sr-only</code> text; the marks are <code>aria-hidden</code> and never the only carrier of the meaning, since every event is also written in the list. The picked day is marked <code>aria-current=&quot;date&quot;</code>.</p>
+<h2 id="content">Content</h2>
+<p>The key in sentence case: Bidding opens, Bidding closes, Allotment, Listing. A mark is the count of events of that kind that day.</p>
+<h2 id="do-don-t">Do / don&#x27;t</h2>
+<ul><li>Do: keep the list of every day in the markup for readers without script and for search engines. Do: show the month name on the first day of each month.</li><li>Don&#x27;t: put names in the day cells. Don&#x27;t: more than four kinds of event.</li></ul>
+<h2 id="script-hooks">Script hooks</h2>
+<ul><li><code>data-ds-cal</code> on the wrapper: a click on <code>[data-ds-cal-day]</code> (or on a <code>.ds-event[data-day]</code> card, not on a link inside it) moves <code>is-on</code> to that day and its card, sets <code>aria-current</code> on the day link, and scrolls the <code>.ds-cal-days</code> list to the card. It does not jump the page. The day marked <code>is-on</code> in the markup is picked first.</li></ul>
+<h2 id="in-code">In the code</h2><p>Classes (11): <code>ds-cal</code> <code>ds-cal-allot</code> <code>ds-cal-close</code> <code>ds-cal-day</code> <code>ds-cal-days</code> <code>ds-cal-key</code> <code>ds-cal-list</code> <code>ds-cal-mark</code> <code>ds-cal-marks</code> <code>ds-cal-open</code> <code>ds-cal-table</code></p><p>Used on the pages (1 of 159): <a href="../pages/ipo/index.html">ipo</a></p>
+<p class="dg-src">Source: <code>components/calendar/calendar.css</code>, <code>.html</code>, <code>.md</code>. This page is generated; edit those files, not this one.</p></main></div>
+<script src="../dist/design-system.js"></script><script src="docs.js"></script></body></html>

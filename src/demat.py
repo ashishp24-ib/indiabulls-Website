@@ -29,13 +29,14 @@ SHOTS = [('stock', 'Follow any stock with live prices and charts'), ('chart', 'S
          ('portfolio', 'See your holdings, value and profit in one place'), ('ipo', 'Apply for IPOs and track each application'), ('fno', 'Trade F&amp;O from a live option chain')]
 
 
-def hero_art():
+def hero_art(shots=None):
     """The app's screens, one at a time with a line above each (the same six and lines as the onboarding sign-in page)."""
+    SHOTS_ = shots or SHOTS
     on = lambda i: ' data-on' if i == 0 else ''
-    caps = ''.join(f'<p class="ds-hero-cap"{on(i)}>{t}</p>' for i, (_, t) in enumerate(SHOTS))
+    caps = ''.join(f'<p class="ds-hero-cap"{on(i)}>{t}</p>' for i, (_, t) in enumerate(SHOTS_))
     cur = lambda i: ' aria-current="true"' if i == 0 else ''
-    dots = ''.join(f'<button type="button" aria-label="Show: {t}"{cur(i)}></button>' for i, (_, t) in enumerate(SHOTS))
-    shots = ''.join(f'<img class="ds-hero-shot"{on(i)} src="img/app-{n}.png" alt="" width="440" height="794" loading="{"eager" if i == 0 else "lazy"}">' for i, (n, _) in enumerate(SHOTS))
+    dots = ''.join(f'<button type="button" aria-label="Show: {t}"{cur(i)}></button>' for i, (_, t) in enumerate(SHOTS_))
+    shots = ''.join(f'<img class="ds-hero-shot"{on(i)} src="img/app-{n}.png" alt="" width="440" height="794" loading="{"eager" if i == 0 else "lazy"}">' for i, (n, _) in enumerate(SHOTS_))
     return (f'<div class="ds-hero-art" data-ds-slides role="group" aria-roledescription="carousel" aria-label="Screens of the Indiabulls app">'
             f'<div class="ds-hero-stage"><p class="ds-hero-kicker">Indiabulls Securities app</p><div class="ds-hero-caps" aria-live="off">{caps}</div>'
             f'<div class="ds-hero-dots">{dots}</div><div class="ds-hero-phones">{shots}</div></div>'
@@ -64,13 +65,14 @@ def section(sid, h2, body, intro=None, band=False):
     return f'<section class="ds-section{" ds-section--band" if band else ""}" id="{sid}"><h2>{h2}</h2>{p}\n{body}\n</section>\n'
 
 
-def table(label, head, rows, fold=False):
+def table(label, head, rows, fold=False, stack=False):
     """fold: on a phone the second column folds under the row heading (ds-web-only column, ds-phone-only note), so three columns fit."""
     web = ' class="ds-web-only"' if fold else ''
     th = ''.join(f'<th scope="col"{web if fold and j == 1 else ""}>{h}</th>' for j, h in enumerate(head))
-    cell = lambda r, j, c: (f'<th scope="row">{c}' + (f'<small class="ds-phone-only">{r[1]}</small>' if fold else '') + '</th>') if j == 0 else f'<td{web if fold and j == 1 else ""}>{c}</td>'
+    lab = lambda j: f' data-label="{head[j]}"' if stack and len(head) > 2 else ''   # a stacked table names each value, but not on two columns
+    cell = lambda r, j, c: (f'<th scope="row">{c}' + (f'<small class="ds-phone-only">{r[1]}</small>' if fold else '') + '</th>') if j == 0 else f'<td{web if fold and j == 1 else ""}{lab(j)}>{c}</td>'
     tr = ''.join('<tr>' + ''.join(cell(r, j, c) for j, c in enumerate(r)) + '</tr>' for r in rows)
-    return (f'<div class="ds-card ds-card--flush"><div class="ds-table ds-table--text" role="region" aria-label="{label}" tabindex="0"><table><caption class="ds-sr-only">{label}</caption>'
+    return (f'<div class="ds-card ds-card--flush"><div class="ds-table ds-table--text{" ds-table--stack" if stack else ""}" role="region" aria-label="{label}" tabindex="0"><table><caption class="ds-sr-only">{label}</caption>'
             f'<thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div></div>')
 
 

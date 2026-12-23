@@ -1,4 +1,4 @@
-/* layout v1.6.3 (spacious: an intro sits 12px under its section title, half the gap to the content it introduces, so title and intro read as one block). v1.6.2 (spacious: a section h3 sits 16px above its own content). v1.6.1 (soft fills use --bg-tint, so they stay visible in dark: ds-section--band). v1.6.0 (ds-layout--spacious: a product page with more air between and inside sections). v1.5.0 (ds-section--band: a full-width tinted strip; ds-split: a section with its title and intro on the left and the content on the right, on web). v1.4.1 (phone-only and web-only sit in the utilities layer, so a table cell cannot override them). v1.4.0 (the side rail stays in view; breadcrumb and tab spacing; balanced section headings; sub-heading role; notes sit close to their block, link rows apart). v1.0.0. Spec: layout.md. The page frame every page uses: container, main column plus side rail, section rhythm, skip link. Nothing here draws colour. */
+/* layout v1.8.0 (a ds-group may carry an h2: the same look as a section title). v1.7.1 (a split is one shrinkable column on phones: a chip row inside it no longer widens the page). v1.7.0 (a one-line note under a group heading sits tight under it and 16px above its block). v1.6.3 (spacious: an intro sits 12px under its section title, half the gap to the content it introduces, so title and intro read as one block). v1.6.2 (spacious: a section h3 sits 16px above its own content). v1.6.1 (soft fills use --bg-tint, so they stay visible in dark: ds-section--band). v1.6.0 (ds-layout--spacious: a product page with more air between and inside sections). v1.5.0 (ds-section--band: a full-width tinted strip; ds-split: a section with its title and intro on the left and the content on the right, on web). v1.4.1 (phone-only and web-only sit in the utilities layer, so a table cell cannot override them). v1.4.0 (the side rail stays in view; breadcrumb and tab spacing; balanced section headings; sub-heading role; notes sit close to their block, link rows apart). v1.0.0. Spec: layout.md. The page frame every page uses: container, main column plus side rail, section rhythm, skip link. Nothing here draws colour. */
 @layer ds{
 :root{scroll-padding-top:calc(var(--hdr) + var(--space-14))}   /* a jump to a section lands below the sticky header and section bar */
 .ds-wrap{max-width:var(--wrap);margin:0 auto;padding-inline:max(var(--gutter),env(safe-area-inset-left,0px)) max(var(--gutter),env(safe-area-inset-right,0px))}
@@ -13,18 +13,21 @@
 .ds-layout .ds-tabs{margin-top:var(--space-4)}   /* the page tabs sit a step below the chart controls */
 :is(.ds-section,.ds-cta--no-rail)+.ds-link-list{margin-top:var(--space-6)}   /* a link row after the last section ("Also see") keeps clear of the content above */
 .ds-section{margin-top:var(--sp)}
-.ds-section>h2,.ds-split-intro>h2{text-wrap:balance;margin:0 0 var(--space-4);font:var(--fw-sb) var(--fs-lg)/var(--lh-lg) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
+.ds-section>h2,.ds-split-intro>h2,.ds-group>h2{text-wrap:balance;margin:0 0 var(--space-4);font:var(--fw-sb) var(--fs-lg)/var(--lh-lg) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
 .ds-section>h3{margin:var(--sec) 0 var(--space-3);font:var(--fw-sb) var(--fs-h3)/var(--lh-h3) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
 .ds-section>*+:not(h2):not(h3){margin-top:var(--space-4)}
 .ds-layout--spacious .ds-section>h3+:not(h2):not(h3){margin-top:var(--space-4)}   /* spacious pages: a sub-heading sits with its own content (16px), not halfway to the next block; other pages keep their rhythm */
-.ds-section>h3>small,.ds-group>h3>small{margin-left:var(--space-3);font-weight:var(--fw-r)}   /* the grey tail after a sub-heading ("to latest price") is not part of the heading */
+.ds-section>h3>small,.ds-section>h2>small,.ds-group>h3>small,.ds-group>h2>small{margin-left:var(--space-3);font-weight:var(--fw-r)}   /* the grey tail after a sub-heading ("to latest price") is not part of the heading */
 .ds-section>h2+.ds-asof{margin-top:calc(-1 * var(--space-3))}   /* a one-line intro under a section title: small, grey, tight under it */
 .ds-section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);margin:0 0 var(--space-4)}
 .ds-section-head>h2{margin:0;font:var(--fw-sb) var(--fs-lg)/var(--lh-lg) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
-.ds-section>.ds-section-head+*{margin-top:0}   /* a section title with its control on the same row (Top options: All / Put / Call) */
+.ds-section>.ds-section-head+*{margin-top:0}
+.ds-section-head>.ds-tabs{flex:1 1 0;min-width:0}   /* page tabs and chips on one row: the tabs take the room, their line runs up to the chips */
+@media (max-width:640px){.ds-section-head>.ds-tabs{flex-basis:100%}}   /* a phone: the chips go under the tabs */   /* a section title with its control on the same row (Top options: All / Put / Call) */
 .ds-secbar+.ds-section{margin-top:var(--space-8)}   /* the first section sits close under the tab bar */
 .ds-group{margin-top:var(--sec)}   /* a heading and its block inside a section (events by year): sits like a sub-heading group */
 .ds-group>h3{margin:0 0 var(--space-3);font:var(--fw-sb) var(--fs-h3)/var(--lh-h3) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
+.ds-group>h3+.ds-asof,.ds-group>h2+.ds-asof{margin:calc(-1 * var(--space-2)) 0 var(--space-4)}   /* a one-line note under a group heading ("Open IPOs: Apply Now"): tight under it, a clear step above the table it describes */
 .ds-section>.ds-asof{margin-top:var(--space-3)}   /* a note belongs to the block above it: closer than a new block */
 .ds-section>.ds-asof+.ds-asof{margin-top:var(--space-2)}
 .ds-section>.ds-link-list{margin-top:var(--space-6)}   /* "Learn more" is its own quiet row: apart from the data, before the next section */
@@ -37,7 +40,7 @@
 @layer utilities{@media (max-width:640px){.ds-web-only{display:none}}@media (min-width:641px){.ds-phone-only{display:none}}}
 /* split section (Open Demat Account: what is a demat account, FAQs): phone and tablet stack; web puts the title and intro in a sticky left column */
 @layer ds{
-.ds-split{display:grid;gap:var(--space-4)}
+.ds-split{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}   /* one column that may shrink: a chip row or table inside a split scrolls in its own box and no longer widens the page */
 .ds-split-intro>h2{margin-bottom:var(--space-3)}
 .ds-split-intro>*+*{margin-top:var(--space-3)}
 @media (min-width:1025px){.ds-split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-16)}.ds-split-intro{position:sticky;top:calc(var(--hdr) + var(--space-20));align-self:start}}

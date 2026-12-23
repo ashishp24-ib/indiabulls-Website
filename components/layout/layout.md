@@ -49,6 +49,17 @@ A tab panel inside a section (`[role="tabpanel"]`, e.g. Indian / Global indices)
 ## Changed in 0.25.0
 On a spacious page (`ds-layout--spacious`: the gold tabs, the Demat page) a section sub-heading (h3) sits 16px above its own content; the bigger block gap stays above the h3, so a heading no longer floats halfway between two blocks. Other pages (the stock page) keep their rhythm.
 
+## Changed in 0.36.0
+`ds-section-head` can hold page tabs (`ds-tabs`) and chips on one row (the IPO list pages: Current, Upcoming, Closed, Listed tabs and All / Mainboard / SME): the tabs take the free width and their line runs up to the chips. On a phone the chips go under the tabs.
+
+## Changed in 0.31.0
+A `ds-group` may start with an `h2` instead of an `h3`: it then looks like a section title (24px on web, 20px on a phone) and the one-line note under it behaves as under an h3. Use it when each block is a section of its own (the four IPO tables); keep `h3` for a sub-heading inside a section.
+
+## Changed in 0.30.0
+A one-line `ds-asof` note directly under a `ds-group` heading sits 4px under the heading (as under a section title) and 16px above the table or card it describes. Before, it sat 28px under the heading and 8px above the table, so it read as part of the table and not the heading.
+
+A `ds-split` is one column that may shrink (`minmax(0,1fr)`) below 1025px. Before, a chip row or table inside it set the column width, and the whole page scrolled sideways on a phone (the IPO FAQ topic chips pushed it to 460px).
+
 ## Code
 `<div class="ds-wrap"><div class="ds-layout"><main id="main"><section class="ds-section"><h2>…</h2>…</section></main><aside>…</aside></div></div>`
 
