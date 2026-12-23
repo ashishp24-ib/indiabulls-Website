@@ -150,6 +150,9 @@ RISKS = [('show_chart', 'Prices can swing', 'Shares can fall below the issue pri
 
 FAQS = [('What is an IPO?', 'An IPO, or initial public offering, is when a private company sells its shares to the public for the first time and lists on a stock exchange such as NSE or BSE. The company raises money, and investors can buy a share of it through a Demat account and later trade the shares on the exchange.'),
         ('Where can I find the list of current and upcoming IPOs?', 'In the IPO list at the top of this page. The Current IPOs block shows every IPO open for bidding today, the Upcoming IPOs block shows the issues that open next, and each row gives the dates, price band, lot size and whether it is Mainboard or SME. Filter by type to narrow it down.'),
+        ('What is the difference between current, upcoming, closed and listed IPOs?', 'A current IPO is open for bidding today. An upcoming IPO has been announced but has not opened. A closed IPO has stopped taking bids and is waiting for allotment and listing. A listed IPO already trades on the stock exchange.'),
+        ('What is an SME IPO?', 'An SME IPO is the public issue of a smaller company that lists on NSE Emerge or BSE SME. The smallest application is usually two lots, above ₹2 lakh, and trading in the shares can be thinner than on the main board, so the risk is higher for most investors.'),
+        ('What are sNII and bNII in an IPO?', 'They are the two parts of the non-institutional investor category. Small NII (sNII) covers bids above ₹2 lakh and up to ₹10 lakh, and big NII (bNII) covers bids above ₹10 lakh.'),
         ('What is the full form of IPO?', 'IPO stands for initial public offering: the first time a private company sells its shares to the public and lists them on a stock exchange such as NSE or BSE.'),
         ('Why did I not get the UPI mandate request for my IPO bid?', 'Check that the UPI ID shows a tick in the app, that it is linked to the bank account that holds the money, and that your UPI app can send you notifications. Look in the pending or collect requests of the UPI app, because some apps do not alert you. The bid is not placed until you approve the request, and the request expires after a short time, so place the bid again while the issue is still open.'),
         ('How do I apply for an IPO online with Indiabulls Securities?', 'Log in to the Indiabulls Securities app, open the IPO section, choose an issue, select your lots and enter your UPI ID, then approve the request in your UPI app. The bid is placed only after you approve it. You need a Demat and trading account first.'),
@@ -174,7 +177,7 @@ FAQS = [('What is an IPO?', 'An IPO, or initial public offering, is when a priva
         ('Are IPOs a good investment?', 'It depends on the company and the price. Some issues list above their issue price and some below, and even a good company can be priced too high. An IPO is not safer or riskier than other shares by itself: judge the business, the valuation and your own goals, and read the offer document first.'),
         ('Are IPO gains taxed?', 'Yes. Gains on IPO shares are taxed as capital gains. Shares sold within 12 months of allotment give short-term gains and shares held longer give long-term gains. The rates and exemptions are set by the Income Tax Act and can change, so check the current rules or ask a tax adviser.')]
 
-TOPICS = [('basics', 'Basics', ['What is an IPO?', 'What is the full form of IPO?', 'What is GMP in an IPO?', 'What is IPO subscription status and how do I read it?']),
+TOPICS = [('basics', 'Basics', ['What is an IPO?', 'What is the full form of IPO?', 'What is the difference between current, upcoming, closed and listed IPOs?', 'What is an SME IPO?', 'What are sNII and bNII in an IPO?', 'What is GMP in an IPO?', 'What is IPO subscription status and how do I read it?']),
           ('apply', 'Applying', ['Where can I find the list of current and upcoming IPOs?', 'How do I apply for an IPO online with Indiabulls Securities?', 'Do I need a Demat account to apply for an IPO?', 'What documents do I need to apply for an IPO?',
                                  'What is the minimum amount to apply for an IPO?', 'What is the cut-off price in an IPO?', 'How long does an IPO stay open for bidding?', 'Can I apply for the same IPO more than once?', 'Can NRIs apply for IPOs?',
                                  'Can I change or cancel my IPO bid?', 'Can I apply for an IPO without UPI?', 'Why did I not get the UPI mandate request for my IPO bid?', 'How do I read an IPO prospectus?']),
@@ -245,13 +248,12 @@ def text_table(*a, **k):
     return D.table(*a, **k).replace('ds-table ds-table--text', 'ds-table ds-table--text ds-table--label', 1)
 
 
-def company(i, word='Subscription'):
-    """Logo and name; on a phone card the line under them holds the type tag and, once there is one, the subscription (the web table has columns for both)."""
+def company(i, meta=''):
+    """Logo, name and type tag (web). A phone card has the tag on the line under the name, with one short fact (subscription or listing day) on the right."""
     n = i['name']; ini = re.sub(r'[^A-Za-z0-9]', '', n)[:1].upper() or 'I'
-    sub = f'<span>{word} {sub_c(i["subscription"])}</span>' if i.get('subscription') else ''
     nm = f'<a href="{href(i)}">{E(n)}</a>'   # plain text, not link-styled: the table's rows are the links (data-ds-rowlink), the name stays a real link for keyboards, screen readers and crawlers
-    return (f'<span class="ds-table-name"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">{E(ini)}</span>{nm}</span>'
-            f'<small class="ds-phone-only">{kind_tag(i)}{sub}</small>')
+    return (f'<span class="ds-table-name"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">{E(ini)}</span>{nm}<span class="ds-web-only">{kind_tag(i)}</span></span>'
+            f'<small class="ds-phone-only">{kind_tag(i)}{f"<span>{meta}</span>" if meta else ""}</small>')
 
 
 def cols(head):
@@ -260,7 +262,7 @@ def cols(head):
 
 def issue_table(label, head, rows, foot='', cards=True):
     """head: [(heading, on a phone?)]; rows: [(kind, [cells])], the first cell is the company. A column that is not on a phone is ds-web-only. Each row carries its kind for the chip filter."""
-    stk = ' ds-table--stack ds-table--cards' if cards else ''   # cards False: the stock page's peers table, a table on a phone too
+    stk = ' ds-table--stack ds-table--cards ds-table--cards-3' if cards else ''   # cards False: the stock page's peers table, a table on a phone too
     web = lambda k: '' if head[k][1] else ' class="ds-web-only"'   # a column that is not on a phone card (the type and the subscription sit in the line under the name)
     lab = lambda k: f' data-label="{head[k][0]}"' if head[k][0] else ''
     th = ''.join(f'<th scope="col"{web(k)}>{h or "<span class=ds-sr-only>Apply</span>"}</th>' for k, (h, _) in enumerate(head))
@@ -319,21 +321,20 @@ def lists(only=None, kind=None, full=False):
     lot = lambda i: f'{i["lot"]:,}' if i.get('lot') else '—'
     smallest = lambda i: rs(smallest_bid(i)) if smallest_bid(i) else '—'
     size = lambda i: '₹' + f'{i["size_cr"]:,.2f}'.rstrip('0').rstrip('.') + ' Cr' if i.get('size_cr') else '—'
-    # (heading, cell function, include?, on a phone?) for each table; the company cell is always first
+    # (heading, cell function, include (1, or a key some shown row must have), on a phone?); the company cell is always first
     pr = lambda v: rs(v) if v else '—'
-    live_c = [('Company', company, 1, 1), ('Type', kind_tag, 1, 0), ('Open date', lambda i: short(i['open']) if i.get('open') else '—', 1, 1), ('Close date', lambda i: short(i['close']) if i.get('close') else '—', 1, 1), ('Price band', band, 1, 1),
-              ('Lot size', lot, 1, 1), ('Smallest bid', smallest, 1, 0), ('Issue size', size, has(live, 'size_cr'), 0),
-              ('Subscription', lambda i: sub_c(i.get('subscription')), has(live, 'subscription'), 0), ('', apply_btn, 1, 1)]
-    soon_c = [('Company', company, 1, 1), ('Type', kind_tag, 1, 0), ('Open date', lambda i: short(i['open']) if i.get('open') else 'To be announced', 1, 1), ('Close date', lambda i: short(i['close']) if i.get('close') else 'To be announced', 1, 1), ('Price band', band, 1, 1), ('Lot size', lot, has(soon, 'lot'), 1),
-              ('Smallest bid', smallest, has(soon, 'lot'), 0), ('Issue size', size, has(soon, 'size_cr'), 0), ('Offer document', doc, has(soon, 'doc_url'), 0)]
-    wait_c = [('Company', lambda i: company(i, 'Subscribed'), 1, 1), ('Type', kind_tag, 1, 0), ('Close date', lambda i: short(i['close']) if i.get('close') else '—', 1, 1),
-              ('Allotment', lambda i: short(i['allotment']) if i.get('allotment') else 'To be announced', has(wait, 'allotment'), 0),
-              ('Listing', lambda i: short(i['listing']) if i.get('listing') else 'To be announced', 1, 1), ('Price band', band, 1, 1), ('Lot size', lot, has(wait, 'lot'), 1),
-              ('Subscribed', lambda i: sub_c(i.get('subscription')), has(wait, 'subscription'), 0)]
-    done_c = [('Company', lambda i: company(i, 'Subscribed'), 1, 1), ('Type', kind_tag, 1, 0), ('Close date', lambda i: short(i['close']) if i.get('close') else '—', 1, 0), ('Listed on', lambda i: short(i['listing']), 1, 1),
-              ('Issue price', lambda i: pr(i.get('issue_price')), 1, 1),
-              ('Listing price', lambda i: pr(i.get('listing_price')), 1, 1),
-              ('Subscribed', lambda i: sub_c(i.get('subscription')), has(done, 'subscription'), 0), ('Listing gain', gain, 1, 1)]
+    subd = lambda word: lambda i: company(i, f'{word} {sub_c(i["subscription"])}' if i.get('subscription') else '')
+    live_c = [('Company', subd('Subscription'), 1, 1), ('Bidding dates', span, 1, 1), ('Price band', band, 1, 1), ('Lot size', lot, 1, 1), ('Smallest bid', smallest, 1, 0),
+              ('Issue size', size, 'size_cr', 0), ('Subscription', lambda i: sub_c(i.get('subscription')), 'subscription', 0), ('', apply_btn, 1, 1)]
+    soon_c = [('Company', company, 1, 1), ('Bidding dates', span, 1, 1), ('Price band', band, 1, 1), ('Lot size', lot, 'lot', 1),
+              ('Smallest bid', smallest, 'lot', 0), ('Issue size', size, 'size_cr', 0), ('Offer document', doc, 'doc_url', 0)]
+    wait_c = [('Company', subd('Subscribed'), 1, 1), ('Close date', lambda i: short(i['close']) if i.get('close') else '—', 1, 0),
+              ('Allotment', lambda i: short(i['allotment']) if i.get('allotment') else 'To be announced', 'allotment', 0),
+              ('Listing', lambda i: short(i['listing']) if i.get('listing') else 'To be announced', 1, 1), ('Price band', band, 1, 1), ('Lot size', lot, 'lot', 1),
+              ('Subscribed', lambda i: sub_c(i.get('subscription')), 'subscription', 0)]
+    done_c = [('Company', lambda i: company(i, f'Listed {short(i["listing"])}'), 1, 1), ('Close date', lambda i: short(i['close']) if i.get('close') else '—', 1, 0), ('Listed on', lambda i: short(i['listing']), 1, 0),
+              ('Issue price', lambda i: pr(i.get('issue_price')), 1, 1), ('Listing price', lambda i: pr(i.get('listing_price')), 1, 1),
+              ('Subscribed', lambda i: sub_c(i.get('subscription')), 'subscription', 0), ('Listing gain', gain, 1, 1)]
     asof = DATA.AS_OF
     groups = (('open', 'Current IPOs Open for Bidding', 'Current IPOs open for bidding, with dates, price band, lot size and smallest bid', live, live_c),
               ('upcoming', 'Upcoming IPO List: Dates and Price Band', 'Upcoming IPOs with bidding dates, price band and lot size', soon, soon_c),
@@ -343,12 +344,12 @@ def lists(only=None, kind=None, full=False):
     for key, label, cap, rows, spec in groups:
         slug, name = {'open': ('current', 'Current'), 'upcoming': ('upcoming', 'Upcoming'), 'closed': ('closed', 'Closed'), 'listed': ('listed', 'Listed')}[key]
         if not rows or (only and key != only): continue   # a heading over nothing says less than no heading
-        use = [c for c in spec if c[2]]
+        shown = rows if (only or full or key in ('open', 'upcoming')) else rows[:HUB_ROWS]
+        use = [c for c in spec if c[2] == 1 or has(shown, c[2])]   # no column of dashes: it is judged on the rows on screen
         heads = [(c[0], c[3]) for c in use]
         if only:   # a list page: the table alone (the page has the heading), no View all
             blocks += f'<div id="{key}-ipos" data-ds-filter-group>' + issue_table(cap, heads, [(i['kind'], [c[1](i) for c in use]) for i in rows]) + '</div>'
             continue
-        shown = rows if (full or key in ('open', 'upcoming')) else rows[:HUB_ROWS]
         view = '' if full else f'<a class="ds-card-foot" href="/ipo/{slug}-ipos">View all {name} IPOs</a>'
         blocks += (f'<div class="ds-group" id="{key}-ipos" data-ds-filter-group><h2>{label}<small>({len(rows)})</small></h2>'
                    + issue_table(cap, heads, [(i['kind'], [c[1](i) for c in use]) for i in shown], view) + '</div>')
@@ -444,7 +445,7 @@ def dash_stats(counts, issues=None):
     pr_ = [i for i in (DATA.ISSUES if issues is None else issues) if i['status'] == 'closed' and i.get('listing') and i['listing'] <= asof_d and i.get('listing_price') and i.get('issue_price')]
     up_, down_ = sum(1 for i in pr_ if i['listing_price'] >= i['issue_price']), sum(1 for i in pr_ if i['listing_price'] < i['issue_price'])
     tone = lambda n, k: f'<span class="ds-change ds-change--plain ds-change--{k}">{n}</span>'
-    return ('<dl class="ds-stats ds-stats--tiles ds-stats--read ds-stats--scroll ds-stats--web-5" aria-label="IPO count by status">' + S.stat('Current IPOs', n_open) + S.stat('Upcoming IPOs', n_soon) + S.stat('Closed IPOs', n_wait)
+    return ('<dl class="ds-stats ds-stats--tiles ds-stats--read ds-stats--five ds-stats--web-5" aria-label="IPO count by status">' + S.stat('Current IPOs', n_open) + S.stat('Upcoming IPOs', n_soon) + S.stat('Closed IPOs', n_wait)
             + S.stat('Listed in gains', tone(up_, 'up')) + S.stat('Listed in loss', tone(down_, 'down')) + '</dl>')
 
 
@@ -613,28 +614,28 @@ def main_html():
 
 
 LISTS = {
-    'open': dict(slug='current-ipos', name='Current IPOs', title=f'Current IPOs {YEAR}: Open for Bidding, Price Band | Indiabulls',
-                 desc='See every current IPO open for bidding, with dates, price band, lot size, smallest bid and subscription. Apply online with UPI. Free Demat account.',
+    'open': dict(slug='current-ipos', name='Current IPOs', title=f'Current IPOs {YEAR}: Open IPOs Today, Price Band | Indiabulls',
+                 desc='IPOs open today, Mainboard and SME, with bidding dates, price band, lot size, minimum investment and subscription status. Apply for an IPO online with UPI.',
                  h1=f'Current IPOs {YEAR}: <span>Open for Bidding</span>', lead='Every IPO open for bidding now, with dates, price band, lot size and smallest bid. Apply online with UPI.',
                  h2='Current IPOs Open for Bidding', about='How to Apply for a Current IPO',
                  intro='Apply while the issue is open. You can change or cancel a bid until it closes.',
                  text=['A current IPO is an issue that is open for bidding. Pick one from the list, choose your lots and price in the Indiabulls Securities app, and approve the UPI mandate. The amount is blocked, not debited, until shares are allotted.',
                        'Check the offer document, the price band and the subscription before you bid. Subscription shows how many times the shares on offer have been bid for. See <a class="ds-link" href="/ipo#how-to-apply">how to apply for an IPO online</a> and <a class="ds-link" href="/ipo#subscription-gmp">what IPO subscription status means</a>.']),
     'upcoming': dict(slug='upcoming-ipos', name='Upcoming IPOs', title=f'Upcoming IPO List {YEAR}: Dates and Price Band | Indiabulls',
-                 desc='The upcoming IPO list with bidding dates, price band, lot size and issue size, as the issuers announce them. Plan your bids and apply online with UPI.',
+                 desc='Upcoming IPO list of Mainboard and SME issues with open and close dates, price band, lot size and issue size. Plan your bid and apply online with UPI.',
                  h1=f'Upcoming IPO List {YEAR}: <span>Dates and Price Band</span>', lead='Upcoming IPOs with bidding dates, price band and lot size. Plan your bid, then apply online with UPI.',
                  h2='Upcoming IPO List: Dates and Price Band', about='What an Upcoming IPO Means',
                  intro='Announced, but bidding has not opened yet.',
                  text=['An upcoming IPO has been announced but is not open for bidding yet. The company files its offer document with SEBI and announces the price band and lot size shortly before the issue opens.',
                        'Keep a Demat account and a UPI ID ready. The <a class="ds-link" href="/ipo#ipo-calendar">IPO calendar</a> shows when each issue opens, closes, is allotted and lists. No Demat account yet? <a class="ds-link" href="/open-demat-account">Open one free</a>.']),
-    'closed': dict(slug='closed-ipos', name='Closed IPOs', title=f'Closed IPOs {YEAR}: Allotment and Listing Dates | Indiabulls',
+    'closed': dict(slug='closed-ipos', name='Closed IPOs', title=f'Closed IPOs {YEAR}: Allotment Status and Listing Date | Indiabulls',
                  desc='IPOs that have closed for bidding, with allotment and listing dates and price band. See how allotment works and check your IPO allotment status online.',
                  h1=f'Closed IPOs {YEAR}: <span>Allotment and Listing Dates</span>', lead='IPOs that have closed for bidding, with allotment and listing dates. Check your allotment status online.',
                  h2='Closed IPOs: Allotment and Listing Dates', about='After an IPO Closes: Allotment and Listing',
                  intro='Bidding is over. These issues are waiting for allotment and listing.',
                  text=['Once bidding closes, the registrar finalises the allotment. Allotted shares are credited to your Demat account and, if you were not allotted, the blocked amount is released. Since SEBI\'s T+3 rule, the shares list three working days after the issue closes.',
                        'See <a class="ds-link" href="/ipo#allotment">how to check IPO allotment status online</a> and <a class="ds-link" href="/ipo#application-status">what each application status means</a>.']),
-    'listed': dict(slug='listed-ipos', name='Listed IPOs', title=f'Listed IPOs {YEAR}: Listing Price and Gain | Indiabulls',
+    'listed': dict(slug='listed-ipos', name='Listed IPOs', title=f'Listed IPOs {YEAR}: Listing Price, Gain and Loss | Indiabulls',
                  desc='The latest IPOs listed on NSE and BSE, with issue price, listing price and listing gain or loss. See how each new issue opened on its listing day.',
                  h1=f'Listed IPOs {YEAR}: <span>Listing Price and Gain</span>', lead='IPOs that have listed, with issue price, listing price and listing gain. See how each issue opened.',
                  h2='Listed IPOs: Listing Price and Gain', about='Reading Listing Price and Listing Gain',
@@ -676,7 +677,89 @@ def faq_listed(b):
             ('Why do some listed IPOs show a dash for the listing price?', 'A dash means we do not hold a confirmed figure for that issue yet. The listing-day price is on the NSE and BSE websites.')]
 
 
-LIST_FAQS = {'open': faq_open, 'upcoming': faq_upcoming, 'closed': faq_closed, 'listed': faq_listed}
+def mix(rows):
+    m = sum(1 for i in rows if i['kind'] == 'mainboard')
+    return f'{m} Mainboard and {len(rows) - m} SME'
+
+
+def today(key, b):
+    """One paragraph from the data itself, so each list page says something of its own that changes with the list. Nothing when the list is empty."""
+    rows = {'open': b[0], 'upcoming': b[1], 'closed': b[2], 'listed': b[3]}[key]
+    if not rows: return ''
+    link = lambda i: f'<a class="ds-link" href="{href(i)}">{E(i["name"])}</a>'
+    n = len(rows); one = n == 1
+    lead = f'As of {day(DATA.AS_OF)}, '
+    if key == 'open':
+        first = min(rows, key=lambda i: i.get('close') or '9999')
+        out = lead + f'{n} IPO{" is" if one else "s are"} open for bidding: {mix(rows)}.'
+        if first.get('close'): out += f' The next to close is {link(first)}, on {day(first["close"])}.'
+        bid = [i for i in rows if i.get('subscription') is not None]
+        if bid:
+            top = max(bid, key=lambda i: i['subscription'])
+            out += f' The most subscribed so far is {link(top)}, at {times(top["subscription"])}.'
+    elif key == 'upcoming':
+        out = lead + f'{n} IPO{" is" if one else "s are"} announced and not yet open: {mix(rows)}.'
+        dated = [i for i in rows if i.get('open')]
+        if dated:
+            first = min(dated, key=lambda i: i['open'])
+            out += f' The first to open is {link(first)}, on {day(first["open"])}.'
+    elif key == 'closed':
+        out = lead + f'{n} IPO{" has" if one else "s have"} closed and {"is" if one else "are"} waiting to list: {mix(rows)}.'
+        dated = [i for i in rows if i.get('listing')]
+        if dated:
+            first = min(dated, key=lambda i: i['listing'])
+            out += f' The next listing date is {day(first["listing"])}.'
+    else:
+        out = lead + f'this list has {n} listed IPO{"" if one else "s"}: {mix(rows)}.'
+        priced = [i for i in rows if i.get('listing_price') and i.get('issue_price')]
+        if priced:
+            move = lambda i: i['listing_price'] / i['issue_price'] - 1
+            up = sum(1 for i in priced if move(i) >= 0)
+            hi, lo = max(priced, key=move), min(priced, key=move)
+            out += f' Of the {len(priced)} with a listing price, {up} opened at or above the issue price and {len(priced) - up} below it.'
+            if move(hi) > 0: out += f' The biggest listing gain is {link(hi)}, {gain(hi)}.'
+            if move(lo) < 0: out += f' The biggest listing loss is {link(lo)}, {gain(lo)}.'
+    return f'<p class="ds-prose">{out}</p>'
+
+
+COLUMNS = {
+    'open': ('How to read the current IPO list', [('Bidding dates', 'The days on which you can place, change or cancel a bid.'),
+             ('Price band', 'The lowest and highest price per share you can bid.'), ('Lot size', 'The number of shares in one lot. You bid in whole lots.'),
+             ('Smallest bid', 'The least money you need: at the top of the band, one lot for Mainboard and usually two for SME.'),
+             ('Subscription', 'How many times the shares on offer have been bid for. Above 1x means more bids than shares.')]),
+    'upcoming': ('How to read the upcoming IPO list', [('Bidding dates', 'The announced opening and closing days of the issue.'),
+             ('Price band', 'The range you will be able to bid in once the issue opens.'), ('Lot size', 'The number of shares in one lot, when the company has announced it.'),
+             ('Issue size', 'The total value of the shares on offer.'), ('Offer document', 'The prospectus, with the business, financials, risks and use of the money.')]),
+    'closed': ('What the closed IPO dates mean', [('Close date', 'The last day of bidding.'),
+             ('Allotment', 'The day the registrar finalises who gets shares.'), ('Listing', 'The day the shares start trading on the stock exchange.'),
+             ('Subscribed', 'The final number of times the shares on offer were bid for.')]),
+    'listed': ('How to read listed IPO performance', [('Issue price', 'The price at which shares were allotted to applicants.'),
+             ('Listing price', 'The price at which the shares opened on the listing day.'), ('Listing gain', 'The change from issue price to listing price. A minus figure is a listing loss.'),
+             ('Listed on', 'The first day of trading.')]),
+}
+
+
+def columns(key):
+    h3, rows = COLUMNS[key]
+    return f'<div class="ds-group"><h3>{h3}</h3>' + text_table(h3, ['Term', 'What it means'], rows, stack=True) + '</div>'
+
+
+MORE_FAQS = {
+    'open': [('How much money do I need to apply for an IPO?', 'For a Mainboard IPO it is one lot at the top of the price band, which SEBI keeps between ₹14,000 and ₹15,000. SME IPOs usually need two lots, above ₹2 lakh. The exact figure depends on the lot size and price of each issue.'),
+             ('Is the money debited when I apply for an IPO?', 'No. The bid amount is blocked in your bank account through UPI or ASBA. It is debited only if shares are allotted to you, and released if they are not.'),
+             ('Can I change or cancel an IPO bid?', 'Yes, while the issue is open and until the cut-off time on the closing day. After the issue closes the bid cannot be changed.')],
+    'upcoming': [('Can I apply for an IPO before it opens?', 'Bidding runs between the opening and closing dates of the issue. Before then, keep your Demat account and UPI ID ready and read the offer document.'),
+             ('What is the difference between a DRHP and an RHP?', 'The draft red herring prospectus (DRHP) is the offer document the company first files with SEBI. The red herring prospectus (RHP) is published with the price band and dates, shortly before the issue opens.'),
+             ('Why do some upcoming IPOs show no price band or lot size?', 'The company has not announced them yet. They are published shortly before bidding opens.')],
+    'closed': [('How do I check IPO allotment status?', 'Open the website of the registrar named in the offer document and enter your PAN or application number, or use the BSE or NSE allotment page. In the Indiabulls Securities app, see the Applied tab.'),
+             ('When is the blocked money released if I am not allotted?', 'The amount blocked through UPI or ASBA is released once the allotment is finalised, usually by the second working day after the issue closes (T+2).'),
+             ('When do closed IPOs list on the stock exchange?', 'On the third working day after the issue closes (T+3). The listing date of each issue is in the list above.')],
+    'listed': [('Can I sell IPO shares on the listing day?', 'Yes. Once the allotted shares are in your Demat account you can sell them as soon as trading starts.'),
+             ('Are IPO listing gains taxed?', 'Yes. Profit on shares sold within 12 months of allotment is a short-term capital gain, and on shares held longer it is a long-term capital gain.'),
+             ('Does a listing loss mean the company is weak?', 'Not by itself. The listing price reflects the price of the issue, demand and the market on that day. Read the business, financials and risks before you decide.')],
+}
+
+LIST_FAQS = {k: (lambda b, f=f, k=k: f(b) + MORE_FAQS[k]) for k, f in (('open', faq_open), ('upcoming', faq_upcoming), ('closed', faq_closed), ('listed', faq_listed))}
 
 RELATED = {'open': [('price-band-lot', 'Price band, lot size and minimum investment'), ('documents', 'Documents required to apply'), ('evaluate', 'How to analyse an IPO'), ('ipo-calendar', 'IPO calendar')],
            'upcoming': [('how-to-apply', 'How to apply for an IPO online'), ('documents', 'Documents required to apply'), ('evaluate', 'How to analyse an IPO'), ('types', 'Mainboard vs SME IPO')],
@@ -733,7 +816,7 @@ def list_page(key):
         body = f'{nav}<p class="ds-prose">No {c["name"][:-5].lower()} IPO right now. Issues appear here as soon as the company announces its dates and price band.</p>'
     listing = f'<section class="ds-section" id="ipo-list"><h2 class="ds-sr-only">{c["h2"]} ({n[key]})</h2>{body}</section>\n'
     paras = ''.join(f'<p class="ds-prose">{t}</p>' for t in c['text'])
-    about = about_split('about', c['about'], f'<p class="ds-prose">{c["intro"]}</p>', paras, RELATED[key])
+    about = about_split('about', c['about'], f'<p class="ds-prose">{c["intro"]}</p>', today(key, b) + paras + columns(key), RELATED[key])
     faqs = LIST_FAQS[key](b)
     rows = {'open': b[0], 'upcoming': b[1], 'closed': b[2], 'listed': b[3]}[key]
     extra = {'@type': 'ItemList', '@id': url + '#issues', 'name': c['name'], 'numberOfItems': len(rows), 'itemListElement': [item(k, i) for k, i in enumerate(rows)]} if rows else None

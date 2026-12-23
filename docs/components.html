@@ -474,7 +474,7 @@ body{margin:0}
 <h3>Near the left edge (the tip stays inside the screen)</h3>
 <p><span class="ds-info"><button type="button" aria-label="What is face value?" aria-expanded="false" aria-describedby="tip-fv"><i class="ds-icon ds-icon--info" aria-hidden="true"></i></button><span class="ds-info-tip" role="tooltip" id="tip-fv">The nominal value printed on the share. It is not the price you pay.</span></span> Face value</p>
 </div></section>
-<section class="doc-sec" id="layout"><h2>layout<small>v1.8.0 · beta · <a class="ds-link" href="../components/layout/layout.md">spec</a></small></h2>
+<section class="doc-sec" id="layout"><h2>layout<small>v1.9.0 · beta · <a class="ds-link" href="../components/layout/layout.md">spec</a></small></h2>
 <div data-reveal><h3>Page frame: main column and a side card (the card shows from 1025px; below that the bottom bar replaces it)</h3>
 <div class="ds-wrap"><div class="ds-layout">
   <main id="main-demo">
@@ -638,7 +638,7 @@ body{margin:0}
   <span class="doc-row"><svg class="ds-sparkline" viewBox="0 0 64 24" role="img" aria-label="No change"><polyline points="0,12 64,12"/></svg><span class="ds-change ds-change--plain">0.00%</span></span>
 </div>
 </div></section>
-<section class="doc-sec" id="stat"><h2>stat<small>v1.6.0 · beta · <a class="ds-link" href="../components/stat/stat.md">spec</a></small></h2>
+<section class="doc-sec" id="stat"><h2>stat<small>v1.7.0 · beta · <a class="ds-link" href="../components/stat/stat.md">spec</a></small></h2>
 <div data-reveal><h3>Trading details (2 columns on phone, 4 on web)</h3>
 <dl class="ds-stats ds-stats--web-4">
   <div class="ds-stat"><dt>Open</dt><dd>1,335.50</dd></div>
@@ -684,6 +684,8 @@ body{margin:0}
 <!-- from the pages: scroll -->
 <h3>One scrolling row on a phone (IPO dashboard: five counts; a grid above 640px)</h3>
 <dl class="ds-stats ds-stats--tiles ds-stats--read ds-stats--scroll ds-stats--web-5" aria-label="IPO count by status"><div class="ds-stat"><dt>Current IPOs</dt><dd>5</dd></div><div class="ds-stat"><dt>Upcoming IPOs</dt><dd>6</dd></div><div class="ds-stat"><dt>Closed IPOs</dt><dd>11</dd></div><div class="ds-stat"><dt>Listed IPOs</dt><dd>12</dd></div><div class="ds-stat"><dt>Total issues</dt><dd>34</dd></div></dl>
+<h4>Five counts: three and two on a phone</h4>
+<dl class="ds-stats ds-stats--tiles ds-stats--read ds-stats--five ds-stats--web-5" aria-label="IPO count by status"><div class="ds-stat"><dt>Current IPOs</dt><dd>5</dd></div><div class="ds-stat"><dt>Upcoming IPOs</dt><dd>6</dd></div><div class="ds-stat"><dt>Closed IPOs</dt><dd>11</dd></div><div class="ds-stat"><dt>Listed in gains</dt><dd>3</dd></div><div class="ds-stat"><dt>Listed in loss</dt><dd>6</dd></div></dl>
 </div></section>
 <section class="doc-sec" id="steps"><h2>steps<small>v1.6.0 · beta · <a class="ds-link" href="../components/steps/steps.md">spec</a></small></h2>
 <div data-reveal><h3>How to buy (column on phone and tablet, one row on web)</h3>
@@ -709,7 +711,7 @@ body{margin:0}
 <h3>Schedule track (IPO page)</h3>
 <ol class="ds-steps ds-steps--icon ds-steps--track"><li class="is-done"><span class="ds-steps-icon" aria-hidden="true"></span><div><p>11 Dec 2026</p><b>IPO open date</b></div></li><li><span class="ds-steps-icon" aria-hidden="true"></span><div><p>15 Dec 2026</p><b>IPO close date</b></div></li></ol>
 </div></section>
-<section class="doc-sec" id="table"><h2>table<small>v1.15.1 · beta · <a class="ds-link" href="../components/table/table.md">spec</a></small></h2>
+<section class="doc-sec" id="table"><h2>table<small>v1.16.0 · beta · <a class="ds-link" href="../components/table/table.md">spec</a></small></h2>
 <div data-reveal><h3>Market depth: five bids and asks (sample values: there is no depth feed yet)</h3>
 <div class="ds-card ds-card--flush doc-card-wide">
   <div class="ds-table ds-table--depth" role="region" aria-label="Top five bid and ask prices with quantities" tabindex="0">
@@ -763,7 +765,7 @@ body{margin:0}
 <div class="ds-card ds-card--flush"><div class="ds-table ds-table--text ds-table--label ds-table--stack" role="region" aria-label="Two kinds compared" tabindex="0"><table><caption class="ds-sr-only">Two kinds compared</caption><thead><tr><th scope="col"></th><th scope="col">SME IPO</th><th scope="col">Mainboard IPO</th></tr></thead><tbody><tr><th scope="row">Company</th><td data-label="SME IPO">Smaller, growing companies</td><td data-label="Mainboard IPO">Established companies with a larger capital base</td></tr><tr><th scope="row">Where it lists</th><td data-label="SME IPO">NSE Emerge or BSE SME</td><td data-label="Mainboard IPO">The main boards of NSE and BSE</td></tr></tbody></table></div></div>
 <!-- from the pages: cards -->
 <h3>A card per row on a phone (IPO list: a table above 640px)</h3>
-<div class="ds-card ds-card--flush"><div class="ds-table ds-table--stack ds-table--cards" role="region" aria-label="Open issues" tabindex="0"><table data-ds-rowlink><caption class="ds-sr-only">Open issues</caption><thead><tr><th scope="col">Company</th><th scope="col" class="ds-web-only">Type</th><th scope="col">Price band</th><th scope="col">Lot size</th><th scope="col"><span class="ds-sr-only">Apply</span></th></tr></thead><tbody><tr><th scope="row"><span class="ds-table-name"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">A</span><a href="#">Anjali Labtech</a></span><small class="ds-phone-only"><span class="ds-table-tag ds-table-tag--info">Mainboard</span></small></th><td class="ds-web-only"><span class="ds-table-tag ds-table-tag--info">Mainboard</span></td><td data-label="Price band">₹512 to ₹539</td><td data-label="Lot size">27</td><td><a class="ds-button ds-button--primary ds-button--sm" href="#">Apply</a></td></tr></tbody></table></div><a class="ds-card-foot" href="#">View all Current IPOs</a></div>
+<div class="ds-card ds-card--flush"><div class="ds-table ds-table--stack ds-table--cards ds-table--cards-3" role="region" aria-label="Open issues" tabindex="0"><table data-ds-rowlink><caption class="ds-sr-only">Open issues</caption><thead><tr><th scope="col">Company</th><th scope="col" class="ds-web-only">Type</th><th scope="col">Price band</th><th scope="col">Lot size</th><th scope="col"><span class="ds-sr-only">Apply</span></th></tr></thead><tbody><tr><th scope="row"><span class="ds-table-name"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">A</span><a href="#">Anjali Labtech</a></span><small class="ds-phone-only"><span class="ds-table-tag ds-table-tag--info">Mainboard</span></small></th><td class="ds-web-only"><span class="ds-table-tag ds-table-tag--info">Mainboard</span></td><td data-label="Price band">₹512 to ₹539</td><td data-label="Lot size">27</td><td><a class="ds-button ds-button--primary ds-button--sm" href="#">Apply</a></td></tr></tbody></table></div><a class="ds-card-foot" href="#">View all Current IPOs</a></div>
 </div></section>
 <section class="doc-sec" id="tabs"><h2>tabs<small>v1.3.0 · beta · <a class="ds-link" href="../components/tabs/tabs.md">spec</a></small></h2>
 <div data-reveal><h3>Page sections (links; the current one is marked)</h3>
