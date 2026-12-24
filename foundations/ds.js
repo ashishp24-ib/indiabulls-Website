@@ -176,7 +176,7 @@
      Every row is printed, so crawlers and no-script readers get all of them; without script the button is hidden by CSS. ---------- */
   function initMore() {
     $$('[data-ds-more]').forEach(function (box) {
-      var n = parseInt(box.getAttribute('data-ds-more'), 10) || 4, rows = $$('tbody tr, .ds-events>li', box), btn = $('[data-ds-more-btn]', box);
+      var n = parseInt(box.getAttribute('data-ds-more'), 10) || 4, rows = $$('tbody tr, .ds-events>li, .ds-legend>li', box), btn = $('[data-ds-more-btn]', box);
       if (!btn || rows.length <= n) { if (btn) btn.hidden = true; return; }
       rows.slice(n).forEach(function (r) { r.hidden = true; });
       var label = btn.textContent; btn.setAttribute('aria-expanded', 'false');
@@ -1414,6 +1414,67 @@
     });
   }
 
-  function init() { initTabScroll(); syncTheme(); initChips(); initChipFade(); initReveal(); initTop(); initClamp(); initSearch(); initTabPanels(); initSwitch(); initMore(); initCal(); initCollapse(); initLinked(); initMirror(); initSlides(); initMega(); initQuote(); initCalc(); initCalculator(); initSecbar(); initDots(); $$('[data-ds-fin]').forEach(fin); $$('[data-ds-chart]').forEach(chart); $$('[data-ds-globe]').forEach(globe); }
+  /* ---------- past returns calculator: <div class="ds-card ds-returns" data-ds-returns> with a JSON block {"amounts": {mode: [default, min, max, step, label]}, "factors": {mode: {years: value per rupee put in}}}.
+     Chips [data-r="mode"] and [data-r="years"], a ds-slider, outputs [data-o]; table rows carry data-y. ---------- */
+  function initReturns() {
+    $$('[data-ds-returns]').forEach(function (c) {
+      var J; try { J = JSON.parse($('script[type="application/json"]', c).textContent); } catch (e) { return; }
+      var num = $('input[type="number"]', c), rng = $('input[type="range"]', c), mode = 'sip', years = $('[data-r="years"] [aria-pressed="true"]', c).getAttribute('data-value'), kept = {};
+      var rs = function (v) { return '\u20b9' + Math.round(v).toLocaleString('en-IN'); };
+      var one = function (n, t) { var e = $('[data-o="' + n + '"]', c); if (e) e.textContent = t; };
+      var tone = function (e, f) { var p = (f - 1) * 100; e.textContent = (p < 0 ? '\u2212' : '+') + Math.abs(p).toFixed(2) + '%'; e.classList.toggle('ds-change--up', p >= 0); e.classList.toggle('ds-change--down', p < 0); };
+      function draw(amt) {
+        var put = function (y) { return mode === 'sip' ? amt * 12 * y : amt; }, a = +rng.min, z = +rng.max;
+        rng.value = amt; rng.style.setProperty('--p', ((Math.min(z, Math.max(a, amt)) - a) / (z - a) * 100).toFixed(2) + '%');
+        one('invested', rs(put(+years))); one('value', rs(put(+years) * J.factors[mode][years])); tone($('[data-o="change"]', c), J.factors[mode][years]);
+        var cols = $$('.ds-column[data-s]', c), vals = cols.map(function (li) { var k = li.getAttribute('data-s'), f = (k === 'fund' ? J.factors : J.against[k])[mode][years]; return [put(+years), put(+years) * f, f]; });
+        var most = Math.max.apply(null, vals.map(function (v) { return Math.max(v[0], v[1]); }));
+        $$('.ds-returns-cta a', c).forEach(function (a, i) { var on = (i === 0) === (mode === 'sip'); a.classList.toggle('ds-button--primary', on); a.classList.toggle('ds-button--secondary', !on); });
+        var key = $('[data-o="losskey"]', c); if (key) key.hidden = !vals.some(function (v) { return v[1] < v[0]; });
+        cols.forEach(function (li, i) {
+          var v = vals[i], bar = $('.ds-column-bar', li), hi = Math.max(v[0], v[1]);
+          li.classList.toggle('is-loss', v[1] < v[0]); $('b', li).textContent = v[1] < 1e7 ? rs(v[1]) : '\u20b9' + (v[1] / 1e7).toFixed(2) + ' Cr';
+          bar.style.setProperty('--r', (hi / most).toFixed(3)); $('i', bar).style.setProperty('--in', (Math.min(v[0], v[1]) / hi).toFixed(3));
+          tone($('small', li), v[2]);
+        });
+        var top = Math.max.apply(null, Object.keys(J.factors[mode]).map(function (y) { return put(+y) * Math.max(1, J.factors[mode][y]); }));
+        $$('tbody tr', c).forEach(function (tr) { var y = tr.getAttribute('data-y'), f = J.factors[mode][y]; tr.classList.toggle('is-on', y === years); $('[data-o="put"]', tr).textContent = rs(put(+y)); $('[data-o="worth"]', tr).textContent = rs(put(+y) * f); tone($('[data-o="pct"]', tr), f); var b = $('.ds-returns-bar', tr); b.classList.toggle('is-loss', f < 1); b.children[0].style.setProperty('--w', (put(+y) / top).toFixed(3)); b.children[1].style.setProperty('--w', (put(+y) * f / top).toFixed(3)); });
+      }
+      var clamp = function (v) { var s = J.amounts[mode]; return Math.min(s[2], Math.max(s[1], v || s[0])); };
+      rng.addEventListener('input', function () { num.value = rng.value; draw(+rng.value); });
+      num.addEventListener('input', function () { if (+num.value >= J.amounts[mode][1]) draw(clamp(+num.value)); });
+      num.addEventListener('change', function () { num.value = clamp(+num.value); draw(+num.value); });
+      c.addEventListener('ds:change', function (e) {
+        var g = e.target.getAttribute('data-r'); if (!g) return;
+        var v = e.detail.value;
+        if (g === 'years') years = v;
+        else {
+          kept[mode] = clamp(+num.value); mode = v; var s = J.amounts[mode];
+          rng.min = num.min = s[1]; rng.max = num.max = s[2]; rng.step = s[3]; num.value = kept[mode] || s[0];
+          one('label', s[4]); rng.setAttribute('aria-label', s[4] + ', slider'); one('min', rs(s[1])); one('max', rs(s[2]));
+        }
+        draw(clamp(+num.value));
+      });
+    });
+  }
+
+  /* ---------- compare similar funds: <div class="ds-compare" data-ds-compare>, boxes input[data-f], a [data-compare] button and a second table whose cells carry the same data-f. ---------- */
+  function initCompare() {
+    $$('[data-ds-compare]').forEach(function (c) {
+      var btn = $('[data-compare]', c), side = document.getElementById(btn.getAttribute('aria-controls'));
+      function draw() {
+        var on = $$('input[data-f]', c).filter(function (i) { return i.checked; }).map(function (i) { return i.getAttribute('data-f'); });
+        $$('[data-f]', side).forEach(function (e) { e.hidden = on.indexOf(e.getAttribute('data-f')) < 0; });
+        btn.disabled = on.length < 2;
+        if (on.length < 2) { side.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+        btn.textContent = on.length < 2 ? 'Choose one more fund' : 'Compare ' + on.length + ' funds';
+      }
+      c.addEventListener('change', draw);
+      btn.addEventListener('click', function () { side.hidden = !side.hidden; btn.setAttribute('aria-expanded', String(!side.hidden)); });
+      draw();
+    });
+  }
+
+  function init() { initTabScroll(); syncTheme(); initChips(); initChipFade(); initReveal(); initTop(); initClamp(); initSearch(); initTabPanels(); initSwitch(); initMore(); initCal(); initCollapse(); initLinked(); initMirror(); initSlides(); initMega(); initQuote(); initCalc(); initCalculator(); initReturns(); initCompare(); initSecbar(); initDots(); $$('[data-ds-fin]').forEach(fin); $$('[data-ds-chart]').forEach(chart); $$('[data-ds-globe]').forEach(globe); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
 })();

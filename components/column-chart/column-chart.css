@@ -1,4 +1,4 @@
-/* column-chart v1.4.0 (--stack removed: the calculators draw the bar chart). v1.2.1 (--selected removed: unused). v1.2.0 (columns grow up, 70ms apart; --latest). Spec: column-chart.md. A few labelled columns with the value above each (delivery volume by day, dividend by year). Optional inner part (--in) for the share inside the column. */
+/* column-chart v1.5.0 (--returns: each column is money put in with its gain above in the up colour, or the part lost in the down colour). v1.4.0 (--stack removed: the calculators draw the bar chart). v1.2.1 (--selected removed: unused). v1.2.0 (columns grow up, 70ms apart; --latest). Spec: column-chart.md. A few labelled columns with the value above each (delivery volume by day, dividend by year). Optional inner part (--in) for the share inside the column. */
 @layer ds{
 .ds-columns{--plot:160px;display:flex;align-items:flex-end;gap:var(--space-2);margin:0;padding:0;list-style:none}
 .ds-column{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:var(--space-1);text-align:center;font-variant-numeric:tabular-nums}
@@ -25,3 +25,17 @@
 .ds-column-head>b{font:var(--fw-m) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-primary)}
 .ds-column-head>span{font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted)}   /* the chart's title left, its unit right, inside the card */
 }
+.ds-columns--returns{--plot:136px;gap:0}
+.ds-columns--returns>.ds-column{gap:0}
+.ds-columns--returns .ds-column-bar{width:min(var(--space-12),52%);margin-top:var(--space-2);background:var(--chart-up)}
+.ds-columns--returns .ds-column>em{align-self:stretch;padding-top:var(--space-2);border-top:1px solid var(--border-default)}
+.ds-columns--returns>.ds-column:first-child>em{font-weight:var(--fw-sb);color:var(--text-primary)}
+
+.ds-columns--returns .is-loss .ds-column-bar{background:var(--change-down)}
+.ds-columns--returns .ds-column-bar>i{max-height:calc(100% - var(--space-1));background:var(--chart-bar)}
+.ds-returns-graph{margin:auto 0 0;padding:var(--space-4)}
+.ds-returns-side .ds-column-key{justify-content:center;margin:var(--space-3) 0 0}
+.ds-returns-side .ds-column-key>li[hidden]{display:none}
+.ds-returns-side .ds-column-key>li+li::before{background:var(--chart-up)}
+.ds-returns-side .ds-column-key>li+li+li::before{background:var(--change-down)}
+

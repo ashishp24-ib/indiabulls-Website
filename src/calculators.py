@@ -256,7 +256,7 @@ def rail_card(slug):
     skip = {slug} | {s for s, _ in second}
     popular = [(s, C.NAME[s]) for s in C.ORDER if s not in skip][:12]
     card = lambda title, items, foot='', cls='': (f'<div class="ds-card ds-card--flush{cls}"><div class="ds-card-head"><h3>{title}</h3></div><ul class="ds-calculator-list">'
-                                          + ''.join(f'<li><a href="/calculators/{s}">{n}</a></li>' for s, n in items) + f'</ul>{foot}</div>')
+                                          + ''.join(f'<li><a href="/calculators/{s}">{C.list_name(s, n)}</a></li>' for s, n in items) + f'</ul>{foot}</div>')
     return card('Popular Calculators', popular, '<a class="ds-card-foot" href="/calculators">All calculators</a>') + (card(C.SIDE[group], second, '', ' ds-calculator-side') if second else '')
 
 

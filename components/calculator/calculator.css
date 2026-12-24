@@ -1,4 +1,4 @@
-/* calculator v1.4.1 (fields in a folded group sit the grid gap apart, 16px on a phone and 24px on web, not 28 and 36; the chevron lines up with the boxes). v1.4.0 (a comparison: option cards that are tabs, bars for the income narrowing to the taxable income; typed fields without a track; the sentence follows the sliders on a phone). v1.3.0 (a card by type: a wide card puts the headline, its sentence and the figures on a tinted panel beside the sliders; a statement card shows how the whole divides as a split bar; a profit or loss colours the answer; the cost calculators keep the orange). v1.2.1 (a year-table heading wraps on a phone). v1.2.0 (a phone pins the headline and Reset under the header while its sliders move; bigger thumbs on a touch screen; the number in a box is selected when tapped). v1.1.0 (the headline and its sentence on top of the card, so a phone shows the answer while its sliders move; an amount in words under its box; Reset). v1.0.0. Spec: calculator.md. An investment or loan calculator: the answer on top (a headline and one sentence), sliders with a typed value beside each, a donut with its two parts, and a column per year underneath.
+/* calculator v1.5.0 (ds-returns: the past-returns calculator of a fund page, chips, a slider, the answer and a table of periods). v1.4.1 (fields in a folded group sit the grid gap apart, 16px on a phone and 24px on web, not 28 and 36; the chevron lines up with the boxes). v1.4.0 (a comparison: option cards that are tabs, bars for the income narrowing to the taxable income; typed fields without a track; the sentence follows the sliders on a phone). v1.3.0 (a card by type: a wide card puts the headline, its sentence and the figures on a tinted panel beside the sliders; a statement card shows how the whole divides as a split bar; a profit or loss colours the answer; the cost calculators keep the orange). v1.2.1 (a year-table heading wraps on a phone). v1.2.0 (a phone pins the headline and Reset under the header while its sliders move; bigger thumbs on a touch screen; the number in a box is selected when tapped). v1.1.0 (the headline and its sentence on top of the card, so a phone shows the answer while its sliders move; an amount in words under its box; Reset). v1.0.0. Spec: calculator.md. An investment or loan calculator: the answer on top (a headline and one sentence), sliders with a typed value beside each, a donut with its two parts, and a column per year underneath.
    The card is a container: the inputs and the answer sit side by side from 640px of card width and stack below it, so the same markup fits a phone and a page with a side rail. */
 @layer ds{
 .ds-card.ds-calculator{container-type:inline-size;padding:0}   /* the card's own padding would sit outside the blocks' padding */
@@ -98,6 +98,26 @@
 .ds-slider>input[type="range"]:is(:focus-visible,:active)::-webkit-slider-thumb{box-shadow:var(--shadow-sm),0 0 0 4px var(--focus-halo);border-color:var(--border-focus)}   /* the handle is what is selected or held: a glow round it, not a box round the whole track */
 .ds-slider>input[type="range"]:is(:focus-visible,:active)::-moz-range-thumb{box-shadow:var(--shadow-sm),0 0 0 4px var(--focus-halo);border-color:var(--border-focus)}
 .ds-slider-ends{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:calc(-1 * var(--space-2));font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.ds-card.ds-returns-calc{padding:0;overflow:hidden;container-type:inline-size}
+.ds-returns-cta{display:flex;justify-content:center;gap:var(--space-3);padding:var(--space-4);border-top:1px solid var(--border-default)}
+.ds-returns>.ds-accordion{margin-top:var(--space-4);overflow:hidden}
+.ds-returns .ds-accordion-body{padding:0}
+.ds-returns-bar{display:grid;gap:var(--space-0-5);width:var(--space-24)}
+.ds-returns-bar>i{width:calc(var(--w) * 100%);min-width:var(--space-1);height:var(--space-2);border-radius:var(--rad-pill);background:var(--chart-bar)}
+.ds-returns-bar>i+i{background:var(--chart-up)}
+.ds-returns-bar.is-loss>i+i{background:var(--change-down)}
+.ds-returns-top{display:grid;grid-template-columns:minmax(0,1fr)}
+.ds-returns-side{display:flex;flex-direction:column;border-top:1px solid var(--border-default)}
+@container (min-width:640px){.ds-returns-top{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr auto}.ds-returns-cta{justify-content:flex-start}.ds-returns-side{grid-area:1/2/3;border-top:0;border-left:1px solid var(--border-default)}}
+.ds-returns .ds-slider>.ds-slider-ends{display:flex}
+.ds-returns .ds-table :is(th,td):first-child{min-width:0;white-space:nowrap}
+   /* "3 years" needs no name-wide column */
+.ds-returns-in{display:grid;align-content:start;gap:var(--space-4);padding:var(--space-4)}
+.ds-returns-period{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-secondary)}
+.ds-returns-out{display:grid;padding:var(--space-4) var(--space-4) 0;font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-secondary)}
+.ds-returns-out b{font-weight:var(--fw-sb);color:var(--text-primary)}
+.ds-returns-out>div{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.ds-returns-out>div>b{font-size:var(--fs-xl);line-height:var(--lh-xl)}
 /* the formula of a worked example: one centred line in a card */
 .ds-calculator-formula{margin:0;padding:var(--space-4) var(--space-5);overflow-x:auto;text-align:center;font:var(--fw-m) var(--fs-md)/var(--lh-md) var(--font-sans);font-variant-numeric:tabular-nums;color:var(--text-primary)}
 /* a list of calculators in a side card, and the hub's grid of calculators */

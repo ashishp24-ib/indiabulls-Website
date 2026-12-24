@@ -177,8 +177,8 @@ def secbar_plain(name, sections, watch):
             '</div></div>\n')
 
 
-def rail(title, label='Open a demat account', button='Buy now', sub='Open a free Demat account in minutes.', bullets=None, more=('/calculators/brokerage-calculator', 'Calculate your brokerage'), extra='', sticky=True, legal=True):
-    """extra: more rail cards under the offer; a rail with extra cards does not stick (a sticky card would slide over them). legal False: no registration line on the card (the footer carries it; the gold page)."""
+def rail(title, label='Open a demat account', button='Buy now', sub='Open a free Demat account in minutes.', bullets=None, more=('/calculators/brokerage-calculator', 'Calculate your brokerage'), extra='', sticky=True, legal=False):
+    """extra: more rail cards under the offer; a rail with extra cards does not stick (a sticky card would slide over them). legal: the registration line on the card, off by default because the footer carries it."""
     bullets = bullets or ['Flat ₹11 per executed order', '100% digital, paperless onboarding', 'SEBI registered stock broker']
     li = ''.join(f'<li>{b}</li>' for b in bullets)
     legal_line = '  <small>SEBI Reg. INZ000036136 · Subject to market risks</small>\n' if legal else ''

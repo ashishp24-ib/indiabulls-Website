@@ -1,4 +1,4 @@
-/* accordion v1.3.0 (a table card in a fold runs to the fold's right edge). v1.2.0 (the answer eases in). Spec: accordion.md. Native <details>: works with no script. Flat (FAQ: hairlines between, no box) or --card (a bordered box with a title and a sub-line). */
+/* accordion v1.4.0 (a summary may hold a name with initials and a line under it, kept on a phone). v1.3.0 (a table card in a fold runs to the fold's right edge). v1.2.0 (the answer eases in). Spec: accordion.md. Native <details>: works with no script. Flat (FAQ: hairlines between, no box) or --card (a bordered box with a title and a sub-line). */
 @layer ds{
 .ds-accordion{interpolate-size:allow-keywords}
 .ds-accordion::details-content{block-size:0;overflow:clip;transition:block-size var(--duration-normal) var(--ease-enter),content-visibility var(--duration-normal) allow-discrete}
@@ -15,6 +15,7 @@
 @media (prefers-reduced-motion:no-preference){.ds-accordion[open]>.ds-accordion-body{animation:ds-accordion-in var(--duration-fast) ease}}   /* the answer eases in (as on the old pages) */
 .ds-accordion-body>*{margin:0;font-size:var(--fs-read);line-height:var(--lh-read);color:var(--text-secondary)}
 .ds-accordion-body>*+*{margin-top:var(--space-3)}
+.ds-accordion-body>p>b{font-weight:var(--fw-sb);color:var(--text-primary)}
 .ds-accordion+.ds-accordion{border-top:1px solid var(--border-default)}
 .ds-accordion:not(.ds-accordion--card,.ds-accordion--row):first-child{border-top:1px solid var(--border-default)}.ds-accordion:not(.ds-accordion--card,.ds-accordion--row):last-child{border-bottom:1px solid var(--border-default)}   /* a FAQ list is ruled above the first question and below the last */
 .ds-accordion--row>summary{min-height:var(--space-16);padding:var(--space-3) var(--space-3) var(--space-3) var(--pad)}
@@ -25,6 +26,7 @@
 .ds-accordion--card+.ds-accordion--card{margin-top:var(--space-4);border-top-width:1px}
 .ds-accordion--card>summary{min-height:var(--space-16);padding:var(--space-4) var(--pad);border-radius:var(--rad-card);font-weight:var(--fw-sb)}
 .ds-accordion--card>.ds-accordion-body{padding:0 var(--pad) var(--pad)}
+.ds-accordion>summary .ds-table-name small,.ds-compare-pick span small{position:static;width:auto;height:auto;overflow:visible;clip:auto}   /* a person's fold: the line under the name stays on a phone */
 @media (min-width:641px){.ds-accordion:not(.ds-accordion--card,.ds-accordion--row)>summary{min-height:var(--space-14);padding:var(--space-2) 0;font-size:var(--fs-md);line-height:var(--lh-md)}}
 @media (hover:hover){.ds-accordion>summary:hover::after{background:var(--text-primary)}:is(.ds-accordion--card,.ds-accordion--row)>summary:hover{background:var(--state-hover)}}
 }

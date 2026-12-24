@@ -59,6 +59,7 @@ Sorting handles text columns: a name column sorts A to Z on the first click (num
 - `data-ds-sort` on the `<table>`: each `th` holds a `button[data-key]` and carries `aria-sort`; rows carry `data-<key>` values. A text column sorts A to Z on the first press, a number column high to low; the next press reverses.
 - `data-ds-rowlink` on the `<table>`: a click anywhere on a body row opens the row's first link (the name), as a tap on a list row does in the app. The name stays a real link for keyboards, screen readers and crawlers; another link or button in the row does its own job; Ctrl or Cmd opens a new tab.
 - `data-ds-more="n"` on the card: rows after the first n start hidden; the card foot `button[data-ds-more-btn]` shows the rest, sets `data-ds-more-open` on the card and reads "See less" with the chevron up; pressing it again folds the rows back to n (and scrolls the card into view if its top is above the screen). Sorting while it is closed shows the first n rows of the new order.
+- `data-ds-compare` on `div.ds-compare`: the boxes `input[data-f]` choose which `[data-f]` cells of the second table show; `button[data-compare]` (with `aria-controls`) opens and closes it, and is off with fewer than two chosen.
 
 ## Code
 `<div class="ds-card ds-card--flush"><div class="ds-table" role="region" aria-label="…" tabindex="0"><table>…</table></div></div>`
@@ -96,3 +97,6 @@ A name link in a row header (`th`) is plain like one in a cell, and a row link u
 ## Changed in 0.25.0
 - `ds-table--wide` (with `--text`): on a phone every column keeps 128px and the table scrolls sideways under its sticky first column (the gold page's five ways to own gold). Before, six text columns squeezed to one word a line.
 - A column heading can carry a `<small>` note under it, as a row heading and a cell can.
+
+## Compare (`ds-compare`)
+A list of like things with a box before each name (`label.ds-compare-pick`, `input[data-f]`), a card foot button (`data-compare`) and a hidden second table with one column per row of the list, its cells carrying the same `data-f`. The first box is checked and locked (the thing this page is about). Fewer than two chosen: the button is off and says to choose one more.

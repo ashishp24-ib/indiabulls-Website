@@ -143,6 +143,39 @@
     ok('section bar: marks one section', $$('.ds-secbar-list a[aria-current]').length === 1);
     window.scrollTo(0, 0); window.dispatchEvent(new Event('scroll')); await sleep(300);
     }
+    // past returns: a new amount and the one-time mode change the answer
+    var ret = $('[data-ds-returns]');
+    if (ret) ok('past returns: the table of periods starts closed, under two invest buttons', !$('details', ret).open && $$('.ds-returns-cta a', ret).length === 2);
+    if (ret) { $('[data-r="mode"] [data-value="once"]', ret).click(); await sleep(100); ok('past returns: one-time makes its own button the green one', $$('.ds-returns-cta a', ret)[1].classList.contains('ds-button--primary')); $('[data-r="mode"] [data-value="sip"]', ret).click(); await sleep(100); }
+    if (ret) {
+      var rv = function () { return $('[data-o="value"]', ret).textContent; }, rr = $('input[type="range"]', ret), v0 = rv();
+      rr.value = 10000; rr.dispatchEvent(new Event('input', { bubbles: true }));
+      ok('past returns: the slider changes the value and the invested amount', rv() !== v0 && $('[data-o="invested"]', ret).textContent === '\u20b93,60,000');
+      var cols = $$('.ds-column b', ret).map(function (b) { return b.textContent; });
+      ok('past returns: the chart follows the amount and shows fund, category, FD and gold', cols.length === 4 && cols[0] === rv());
+      $('[data-r="mode"] [data-value="once"]', ret).click(); await sleep(100);
+      ok('past returns: one-time takes its own amount', $('[data-o="invested"]', ret).textContent === '\u20b950,000');
+      $('[data-r="mode"] [data-value="sip"]', ret).click(); await sleep(100);
+      ok('past returns: back to SIP keeps the amount', $('[data-o="invested"]', ret).textContent === '\u20b93,60,000');
+    }
+    // compare similar funds: the button opens the chosen funds side by side; one fund alone cannot be compared
+    var cmp = $('[data-ds-compare]');
+    if (cmp) {
+      var cb = $('[data-compare]', cmp), side = document.getElementById(cb.getAttribute('aria-controls')), box = $$('input[data-f]', cmp)[1];
+      cb.click(); await sleep(100);
+      ok('compare: the chosen funds show side by side', !side.hidden && cb.getAttribute('aria-expanded') === 'true');
+      box.click(); await sleep(100);
+      ok('compare: with one fund the button is off and the table closes', cb.disabled && side.hidden);
+      box.click(); cb.click(); await sleep(100);
+    }
+    // a long split folds: See more shows the rest of the list
+    var fold = $('[data-ds-more]:has(.ds-legend-card)');
+    if (fold) {
+      var hid = function () { return $$('.ds-legend>li', fold).filter(function (li) { return getComputedStyle(li).display === 'none'; }).length; }, was = hid();
+      $('[data-ds-more-btn]', fold).click(); await sleep(100);
+      ok('long split: See more shows every row', was > 0 && hid() === 0);
+      $('[data-ds-more-btn]', fold).click(); await sleep(100);
+    }
     // price mirror
     if ($('#price')) ok('bottom bar copies the price', $('.ds-bottom-bar [data-ds-mirror]').textContent === $('#price').textContent);
     // ---- indices: All indices (filter, sort, row links, Indian / Global tabs, globe) and Other indices on an index page

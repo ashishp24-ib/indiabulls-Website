@@ -40,3 +40,6 @@ Columns grow up from the baseline 70ms apart. `ds-columns--latest` lights the ne
 
 ## Code
 `<li class="ds-column"><b>₹5.5</b><span class="ds-column-bar" style="--r:.55"></span><em>FY25</em></li>`
+
+## Returns compared (`ds-columns--returns`)
+One column for each choice (a fund, its category, a deposit). The column is as tall as the larger of money put in and value; the inner part (`--in`) is what is common to both, grey; the rest is the gain (up colour) or, with `is-loss`, the part lost (down colour). Inside a `ds-returns-graph` figure with a three-part key. Value then percentage above, name below, so nothing rests on colour.
