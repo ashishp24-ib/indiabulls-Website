@@ -40,6 +40,7 @@
 .ds-points li+li{border-top:1px solid var(--border-default)}
 .ds-points b{display:block;font:var(--fw-sb) var(--fs-sm)/var(--lh-sm) var(--font-sans);color:var(--text-primary)}
 .ds-points p{margin:var(--space-1) 0 0;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-secondary)}
+.ds-points li>p:first-child{margin-top:0}   /* a point with no title: the line sits beside its icon */
 }
 @layer ds{
 .ds-card.ds-points{margin:0}

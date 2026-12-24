@@ -653,3 +653,16 @@ import importlib
 for _m in ('calc_content_loans', 'calc_content_basics', 'calc_content_plans', 'calc_content_tax', 'calc_content_income', 'calc_content_trade', 'calc_content_returns', 'calc_content_growth', 'calc_content_schemes', 'calc_content_salary', 'calc_content_trading', 'calc_content_optval', 'calc_content_possize'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), _m + '.py')):
         PAGES.update(importlib.import_module(_m).PAGES)
+
+
+def icon_name(slug):
+    """A calculator's icon, the one its card on the hub shows; a bank's or fund house's page takes the icon of its kind."""
+    kinds = (('sip-calculator', 'calendar_month'), ('fd-calculator', 'lock'), ('rd-calculator', 'event'), ('ppf-calculator', 'shield'))
+    return ICON.get(slug) or next((v for end, v in kinds if slug.endswith(end)), 'bar_chart')
+
+
+def list_name(slug, label):
+    """The icon tile and name of a row in a side list of calculators."""
+    icon = icon_name(slug).replace('_', '-')
+    return (f'<span class="ds-table-name"><span class="ds-avatar ds-avatar--sm" aria-hidden="true"><i class="ds-icon ds-icon--sm ds-icon--{icon}"></i></span>'
+            f'<span>{label}</span></span>')

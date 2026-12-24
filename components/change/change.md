@@ -35,3 +35,6 @@ Percent with 2 decimals, absolute change with 2 decimals, always signed. Indian 
 
 ## Screenshots
 Gallery `docs/components.html`.
+
+## Rating star (`ds-star`)
+A yellow star after a rating number. It is decoration (`aria-hidden`); give the scale in `ds-sr-only` text beside it.

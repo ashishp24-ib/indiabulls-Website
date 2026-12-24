@@ -4,6 +4,7 @@
 .ds-legend{display:grid;gap:var(--space-4);margin:0;padding:0;list-style:none}
 .ds-legend>li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(var(--space-16),auto);align-items:center;gap:var(--space-2) var(--space-3);transition:opacity var(--duration-fast)}
 .ds-legend>li:not(:has(>.ds-change)){grid-template-columns:minmax(0,1fr) auto}   /* no change pill: the value ends the row */
+.ds-legend>li[hidden]{display:none}
 .ds-legend>li>.ds-bar{grid-column:1/-1;--bar-fill:var(--series,var(--chart-1))}
 .ds-legend--1{--series:var(--chart-1)}.ds-legend--2{--series:var(--chart-2)}.ds-legend--3{--series:var(--chart-3)}.ds-legend--4{--series:var(--chart-4)}
 .ds-legend-name{display:flex;align-items:center;gap:var(--space-2);min-width:0;font-size:var(--fs-sm);line-height:var(--lh-data);color:var(--text-primary)}
@@ -15,6 +16,7 @@
 @media (min-width:641px){
   .ds-legend-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-10)}
   .ds-legend-card>.ds-donut--lg{margin:0}
+  .ds-legend-card>.ds-card-foot{grid-column:1/-1}
   .ds-legend>li{grid-template-columns:minmax(var(--space-24),1fr) minmax(0,2fr) auto minmax(var(--space-16),auto)}   /* one line per holder: the bar sits between the name and the value */
   .ds-legend>li>.ds-bar{grid-column:2;grid-row:1}
   .ds-legend>li:not(:has(>.ds-change)){grid-template-columns:minmax(var(--space-24),1fr) minmax(0,2fr) auto}   /* rows with no change pill: no empty column at the end */

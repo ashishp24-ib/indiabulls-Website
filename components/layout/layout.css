@@ -14,6 +14,7 @@
 :is(.ds-section,.ds-cta--no-rail)+.ds-link-list{margin-top:var(--space-6)}   /* a link row after the last section ("Also see") keeps clear of the content above */
 .ds-section{margin-top:var(--sp)}
 .ds-section>h2,.ds-split-intro>h2,.ds-group>h2{text-wrap:balance;margin:0 0 var(--space-4);font:var(--fw-sb) var(--fs-lg)/var(--lh-lg) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
+.ds-section [id]>.ds-chips~div{margin-top:var(--space-4)}   /* a switch inside a switched panel keeps the same 16px above its content */
 .ds-section>h3{margin:var(--sec) 0 var(--space-3);font:var(--fw-sb) var(--fs-h3)/var(--lh-h3) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
 .ds-section>*+:not(h2):not(h3){margin-top:var(--space-4)}
 .ds-layout--spacious .ds-section>h3+:not(h2):not(h3){margin-top:var(--space-4)}   /* spacious pages: a sub-heading sits with its own content (16px), not halfway to the next block; other pages keep their rhythm */

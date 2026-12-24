@@ -55,6 +55,7 @@ Start with sensible numbers so the first view is an answer (₹25,000 a month fo
 
 ## Script hooks
 
+- `data-ds-returns` on `div.ds-returns`: `data-r="mode"` and `data-r="years"` on its chip groups, `data-o` on the figures the script rewrites, `data-y` on the table rows, and the JSON block of values per rupee.
 - `data-tabs` on `div.ds-calculator-cmp` and `data-pane` on each of its `button`s, with `data-pane-body` on the matching pane; `data-bar` on the bars of a pane. They are not inputs: the script shows one pane and hides the rest, and sets the bars' widths and the better option; it does not read them as a choice (`data-seg` is the choice).
 - `data-ds-calc-spec` on a `<script type="application/json">`: that spec. One calculator for each card.
 - `data-ds-calculator="gst|hra|avg|greeks|gratuity|flat|tax|roi|mfret|xirr|irr|fv|elss|salary|tds|mtf|fire|scss|mis|brokerage|margin|optval|possize"` on a breakdown card; its figures are `data-o="tl-N"` (the label, which may change with the choice) and `data-o="t-N"` (the value), the top is `data-o="head-label"` and `data-o="head"`.
@@ -77,3 +78,6 @@ Gallery `docs/components.html`.
 
 ## Colours of the two parts
 The first part (what you put in: invested, principal, deposited, withdrawn, the starting value) is `--chart-1`, blue. The second part takes the colour of what it means to the person: green (`--chart-up`, the financials chart's profit green) when it is a benefit, and orange (`--chart-2`) when it is a cost. Returns, gain, interest earned (FD, RD, PPF) and the balance left (SWP) are green. Interest paid on a loan (EMI and the loan variants) is orange, so is the extra cost of inflation, and so is a loss: the CAGR calculator with a final value below the initial one adds `is-loss` to the card, words the second part as "Loss" (`data-o="n-1"`, `dn`, `th-2`, `kn-b` carry the words the script swaps) and turns it orange. The card sets `--chart-up` for the donut, the legend, the bars and the keys together.
+
+## Past returns (`ds-returns`)
+The fund page's calculator: what an amount put in over a past period would be worth now. `div.ds-returns[data-ds-returns]` holds a card (`ds-returns-calc`, ending in two small buttons, `ds-returns-cta`), then a closed `ds-accordion--card` with the table of periods. The card holds the inputs (`ds-returns-in`: chips `data-r="mode"`, a `ds-slider`, chips `data-r="years"`), the answer (`ds-returns-out`), a table with one row per period (`tr[data-y]`) and a JSON block with the value of each rupee put in, per mode and period, worked out from the NAV history. The script only multiplies. It is not the assumed-rate calculator above.
