@@ -103,3 +103,17 @@ CITIES = [c for c in G.CITIES]
 MAJOR = [c[0] for c in G.CITIES]
 STATES = list(G.STATES)
 STATE_NAME = G.STATE_NAME
+
+# the side column's lists, as on the gold page. Returns from each scheme's NAV (AMFI data, read through api.mfapi.in on 28 Dec 2026), 1 year and 3 years annualised, to NAV_DATE;
+# funds are the Direct plan, growth option. Kotak Silver ETF split its units about 1 to 10 on 27 Feb 2026, so its earlier NAVs are divided by 10.
+# Scheme codes, to refresh: ETFs 149758, 149464, 150556, 150948, 149779; funds 149760, 149775, 150737, 151603, 150615, 149780
+NAV_DATE = '15 Dec 2026'
+ETFS = [('Nippon India Silver ETF', 'SILVERBEES'), ('ICICI Prudential Silver ETF', 'SILVERIETF'), ('HDFC Silver ETF', 'HDFCSILVER'), ('Kotak Silver ETF', 'SILVER1'),
+        ('Aditya Birla SL Silver ETF', 'SILVER')]
+FUNDS = ['Nippon India Silver ETF FOF', 'ICICI Prudential Silver ETF FOF', 'HDFC Silver ETF FOF', 'Kotak Silver ETF FOF', 'Axis Silver FOF', 'Aditya Birla SL Silver ETF FOF']
+RETURNS = {
+    'Nippon India Silver ETF': (-23.27, 24.58), 'ICICI Prudential Silver ETF': (-23.31, 24.83), 'HDFC Silver ETF': (-23.29, 24.97), 'Kotak Silver ETF': (-23.17, 24.82),
+    'Aditya Birla SL Silver ETF': (-23.12, 24.92),
+    'Nippon India Silver ETF FOF': (-24.56, 23.84), 'ICICI Prudential Silver ETF FOF': (-24.25, 24.04), 'HDFC Silver ETF FOF': (-24.13, 24.16), 'Kotak Silver ETF FOF': (-23.72, 24.32),
+    'Axis Silver FOF': (-23.12, 24.4), 'Aditya Birla SL Silver ETF FOF': (-24.35, 23.92),
+}

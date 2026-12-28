@@ -505,13 +505,13 @@ def chrome(p, foot_label, bar_label, source=None):
     stock = open(os.path.join(ROOT, 'pages', 'stock', 'reliance-industries-ltd', 'index.html')).read()
     tab = lambda pid: re.findall(r'<a href="([^"]+)">([^<]+)</a>', re.search(r'id="%s"[^>]*>.*?<ul>(.*?)</ul>' % pid, stock, re.S).group(1))
     hdr = S.header([('/stock/reliance-industries-ltd', 'R', 'Reliance Industries', 'RELIANCE · NSE'), ('/indices/nifty-50', 'N', 'Nifty 50', 'NIFTY · NSE · INDEX')])
-    names = [c for c in dict.fromkeys(list(p['nearby']) + list(V.MAJOR)) if c != p['name'] and c in {r[0] for r in G.CITIES}][:6]
-    cities = S.side_table('Silver rate in other cities', ['City', '1 g', '1 kg'],
-                          [[f'<span class="ds-table-name"><a href="/silver-rates/silver-rate-today-in-{G.SLUG(c)}">{c}</a></span>', rs(V.row(c)[3]), rs(V.row(c)[3] * 1000, 0)] for c in names],
-                          ('#other-cities', 'See more<span class="ds-sr-only"> cities</span>'))
+    ret = lambda n, k: chgc(V.RETURNS[n][k], sgp(V.RETURNS[n][k]))
+    note = f'<p class="ds-asof">NAV returns to {V.NAV_DATE}. 3Y is a yearly average.</p>'
+    lists = (GD.rail_list('Silver ETFs on NSE', ['Fund', '1Y', '3Y'], [[f'{n}<small>{s}</small>', ret(n, 0), ret(n, 1)] for n, s in V.ETFS], ('#invest-silver', 'See more<span class="ds-sr-only"> Silver ETFs</span>'), note) +
+             GD.rail_list('Silver mutual funds', ['Fund', '1Y', '3Y'], [[f'{n}<small>Direct, growth</small>', ret(n, 0), ret(n, 1)] for n in V.FUNDS], ('#invest-silver', 'See more<span class="ds-sr-only"> silver funds</span>'), note))
     rail_of = lambda key: S.rail('Invest in silver with zero making charges', 'Open a demat account', 'Open a Demat account', 'Silver ETFs, silver funds and MCX silver in one account.',
                   ['0% making and wastage charges', 'Buy and sell on NSE and BSE', 'Start with one ETF unit or a SIP', 'Long-term gains after 12 months on ETFs'],
-                  ('#cost-calculator', 'Compare physical silver and ETF cost'), extra=cities.replace('ds-card--flush', 'ds-card--flush ds-calculator-side', 1), legal=False)
+                  ('#cost-calculator', 'Compare physical silver and ETF cost'), extra=lists, legal=False)
     footer = S.footer(S.crumbs([('Home', '/'), ('Markets', '/markets'), ('Silver Rates', HUB), (foot_label, None)]), None, None, tab('ft-2'), tab('ft-3'), V.ASOF,
                       source or f'Silver rates are the spot benchmark for Mumbai{LOCAL(p)}.')
     bar = S.bottom_bar(bar_label, rs(p['T']['999'] * V.DEFAULT_G, 2), 'Open account', mirror='price')
