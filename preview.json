@@ -4,7 +4,7 @@
   "groups": [
     {
       "title": "Product",
-      "note": "The three product pages.",
+      "note": "The two product pages.",
       "pages": [
         {
           "path": "/open-demat-account",
@@ -17,11 +17,65 @@
           "title": "Pricing",
           "note": "Brokerage and charges, with a worked example.",
           "icon": "info"
+        }
+      ]
+    },
+    {
+      "title": "IPO",
+      "note": "The IPO dashboard, its four lists, and the Atomberg page at each stage.",
+      "pages": [
+        {
+          "path": "/ipo/",
+          "title": "IPO dashboard",
+          "note": "",
+          "icon": "event"
         },
         {
-          "path": "/ipo",
-          "title": "IPO",
-          "note": "Live, upcoming and closed IPOs, how to apply, allotment and the FAQs.",
+          "path": "/ipo/current-ipos/",
+          "title": "Current IPOs",
+          "note": "",
+          "icon": "event"
+        },
+        {
+          "path": "/ipo/upcoming-ipos/",
+          "title": "Upcoming IPOs",
+          "note": "",
+          "icon": "event"
+        },
+        {
+          "path": "/ipo/closed-ipos/",
+          "title": "Closed IPOs",
+          "note": "",
+          "icon": "event"
+        },
+        {
+          "path": "/ipo/listed-ipos/",
+          "title": "Listed IPOs",
+          "note": "",
+          "icon": "event"
+        },
+        {
+          "path": "/ipo/atomberg-technologies-ltd-upcoming/",
+          "title": "Atomberg IPO, upcoming",
+          "note": "",
+          "icon": "event"
+        },
+        {
+          "path": "/ipo/atomberg-technologies-ltd-current/",
+          "title": "Atomberg IPO, open",
+          "note": "",
+          "icon": "event"
+        },
+        {
+          "path": "/ipo/atomberg-technologies-ltd-closed/",
+          "title": "Atomberg IPO, closed",
+          "note": "",
+          "icon": "event"
+        },
+        {
+          "path": "/ipo/atomberg-technologies-ltd/",
+          "title": "Atomberg IPO, listed",
+          "note": "",
           "icon": "event"
         }
       ]
@@ -61,11 +115,60 @@
       "page_note": "Share price page"
     },
     {
+      "title": "Market lists",
+      "note": "The six market lists, from one template.",
+      "pages": [
+        {
+          "path": "/market-movers/top-gainers/",
+          "title": "Top gainers",
+          "note": "",
+          "icon": "bar-chart"
+        },
+        {
+          "path": "/market-movers/top-losers/",
+          "title": "Top losers",
+          "note": "",
+          "icon": "bar-chart"
+        },
+        {
+          "path": "/market-movers/volume-shockers/",
+          "title": "Volume shockers",
+          "note": "",
+          "icon": "bar-chart"
+        },
+        {
+          "path": "/market-movers/most-traded/",
+          "title": "Most traded",
+          "note": "",
+          "icon": "bar-chart"
+        },
+        {
+          "path": "/market-movers/52-week-high/",
+          "title": "52-week high",
+          "note": "",
+          "icon": "bar-chart"
+        },
+        {
+          "path": "/market-movers/52-week-low/",
+          "title": "52-week low",
+          "note": "",
+          "icon": "bar-chart"
+        }
+      ]
+    },
+    {
       "title": "Indices",
       "note": "All indices, and Nifty 50 with its tabs.",
       "auto": "/indices",
       "icon": "bar-chart",
       "page_note": "Indian and global indices"
+    },
+    {
+      "title": "Mutual funds",
+      "note": "The mutual fund details page.",
+      "auto": "/mutual-funds",
+      "icon": "pie-chart",
+      "page_note": "Fund details page"
     }
   ],
   "subtitle": "pages built so far",

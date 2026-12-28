@@ -42,6 +42,7 @@ As on the old pages: the page switcher is plain text, not a bordered pill, and s
 
 ## Code
 `<div class="ds-secbar" data-ds-watch="#pagetabs"><div class="ds-wrap ds-secbar-in"><div class="ds-secbar-id">…</div><div class="ds-secbar-pgw">…</div><nav class="ds-secbar-list">…</nav></div></div>` (see `section-bar.html`).
+A bar may hold page links (tabs or link pills) in place of the section list, where every sibling page should show (the market lists): no arrows; a narrow screen swipes.
 
 ## Screenshots
 Gallery `docs/patterns.html`.
