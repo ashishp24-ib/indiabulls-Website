@@ -883,6 +883,18 @@ def fin_card(i, fy):
             f'<p class="ds-card-part ds-bar-chart-foot">{len(yrs) - 1}-year CAGR, {labels[0]} to {labels[-1]}{growth}</p>')
 
 
+def open_list(i, shown=5):
+    """A side card of the other IPOs open for bidding, soonest to close first: company, closing date, times subscribed. Nothing when no other is open."""
+    rows = [x for x in buckets(DATA.ISSUES)[0] if x['name'] != i['name']][:shown]
+    if not rows: return ''
+    name = lambda x: (f'<span class="ds-table-name"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">{E(x["name"][0])}</span>'
+                      f'<a href="{href(x)}">{E(x["name"])}</a></span>')
+    body = ''.join(f'<tr><th scope="row">{name(x)}</th><td>{short(x["close"]) if x.get("close") else "—"}</td><td>{sub_c(x.get("subscription"))}</td></tr>' for x in rows)
+    return ('<div class="ds-card ds-card--flush"><div class="ds-card-head"><h3>Other open IPOs</h3></div><div class="ds-table" role="region" aria-label="Other open IPOs" tabindex="0">'
+            f'<table data-ds-rowlink><caption class="ds-sr-only">Other IPOs open for bidding</caption><thead><tr><th scope="col">Company</th><th scope="col">Closes</th><th scope="col">Subscribed</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div><a class="ds-card-foot" href="/ipo/{LISTS["open"]["slug"]}">See more<span class="ds-sr-only"> current IPOs</span></a></div>')
+
+
 def detail_page(i):
     """The page of one issue (/ipo/<slug>): one layout for an upcoming, open, closed and listed issue (owner, 23 Dec 2026, approved on the listed page).
     The price block with four stage tiles, IPO details, subscription, schedule, about, financials, strengths and risks, application details,
@@ -1143,9 +1155,11 @@ def detail_page(i):
     rt, rb = {'open': ('Want to apply for this IPO?', 'Apply now'), 'upcoming': ('Want to apply for this IPO?', 'Open a Demat account'),
               'closed': ('Want to apply for the next IPO?', 'Open a Demat account'), 'listed': ('Want to invest in this stock?', 'Buy now')}[phase]
     rail = S.rail(rt, 'Open a demat account', rb, 'Open a free Demat account in minutes.',
-                  ['Flat ₹11 per executed order' if phase == 'listed' else 'Bid with your UPI ID', '100% digital, paperless onboarding', 'SEBI registered stock broker'], ('/ipo', 'See all IPOs'))
+                  ['Flat ₹11 per executed order' if phase == 'listed' else 'Bid with your UPI ID', '100% digital, paperless onboarding', 'SEBI registered stock broker'], ('/ipo', 'See all IPOs'),
+                  extra=open_list(i).replace('ds-card--flush', 'ds-card--flush ds-calculator-side', 1))
     crumbs = [('Home', S.DOMAIN + '/'), ('IPOs', URL), (f'{n} IPO', url)]
     main = overview + subs + schedule + about + financials + case + price + similar + takeaways + how + faq + also
+    if open_list(i): main += f'<div class="ds-calculator-more">{open_list(i)}</div>\n'
     # the phone's bottom bar says the same figure as the headline
     bar = {'listed': (E(n), bar_text, 'Buy now') if bar_text else None, 'open': (E(n), f'Closes {short(i["close"])}', 'Apply now') if i.get('close') else None,
            'upcoming': (E(n), f'Opens {short(i["open"])}', 'Open account') if i.get('open') else None, 'closed': (E(n), f'Lists {short(i["listing"])}', 'Open account') if i.get('listing') else None}[phase]
