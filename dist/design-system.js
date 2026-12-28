@@ -596,6 +596,9 @@
   }
 
 
+  /* a scrolling pill list opens with the current page's pill in view */
+  $$('.ds-link-list--scroll>[aria-current]').forEach(function (a) { var n = a.parentNode, d = a.getBoundingClientRect().right - n.getBoundingClientRect().right; if (d > 0) n.scrollLeft += d + 24; });
+
   /* ---------- chip filter: <div class="ds-chips" data-ds-chipfilter="#list"> chips with data-value; rows in #list carry data-filter="value" (or "a b"); "all" shows everything.
      A [data-ds-filter-group] with no visible row hides; [data-ds-empty] shows when nothing matches. A <select data-ds-chipfilter> does the same with its chosen value ---------- */
   function chipFilter(g, v) {
