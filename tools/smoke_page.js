@@ -132,15 +132,17 @@
     }
     // section bar: appears under the header once the element it watches (the page tabs, or the first section on a plain bar) has scrolled away; sections and page menu match this page
     var sbar = $('.ds-secbar'), watch = sbar && D.querySelector(sbar.getAttribute('data-ds-watch')), plain = sbar && sbar.classList.contains('ds-secbar--plain');
+    var pages = sbar && !$('.ds-secbar-list', sbar) && $('.ds-link-list', sbar);   /* a bar of links to sibling pages (the market lists) in place of this page's sections */
     if (sbar) {
-    ok('section bar: one link per section, all pointing at real sections', $$('.ds-secbar-list a').length >= 2 && $$('.ds-secbar-list a').every(function (a) { return D.getElementById(a.getAttribute('href').slice(1)); }));
+    if (pages) ok('section bar (page links): at least two links, all to pages, and one marks this page', $$('a', pages).length >= 2 && $$('a', pages).every(function (a) { return a.getAttribute('href').charAt(0) !== '#'; }) && $$('a[aria-current="page"]', pages).length === 1);
+    else ok('section bar: one link per section, all pointing at real sections', $$('.ds-secbar-list a').length >= 2 && $$('.ds-secbar-list a').every(function (a) { return D.getElementById(a.getAttribute('href').slice(1)); }));
     if (plain) ok('section bar (plain): no page menu, and it watches an element on the page', !$('.ds-secbar-pg', sbar) && !!watch);
     else ok('section bar: page menu lists the same pages as the page tabs and marks this one', $$('.ds-secbar-menu a').length === ptl.length && $$('.ds-secbar-menu a[aria-current="page"]').length === 1 && $('.ds-secbar-pg').textContent.trim() === $('#pagetabs [aria-current="page"]').textContent.trim());
     ok('section bar: hidden at the top of the page', !sbar.classList.contains('is-on'));
     window.scrollTo(0, watch.getBoundingClientRect().top + window.pageYOffset + 300); window.dispatchEvent(new Event('scroll')); await sleep(300);
     var reached = watch.getBoundingClientRect().top <= parseFloat(getComputedStyle(sbar).top);   /* a short page may not scroll far enough to take the watched element under the header */
     ok('section bar: shows once the watched element scrolls away (stays hidden if it never does)', reached ? (sbar.classList.contains('is-on') && getComputedStyle(sbar).position === 'fixed') : !sbar.classList.contains('is-on'));
-    ok('section bar: marks one section', $$('.ds-secbar-list a[aria-current]').length === 1);
+    if (!pages) ok('section bar: marks one section',$$('.ds-secbar-list a[aria-current]').length === 1);
     window.scrollTo(0, 0); window.dispatchEvent(new Event('scroll')); await sleep(300);
     }
     // past returns: a new amount and the one-time mode change the answer
