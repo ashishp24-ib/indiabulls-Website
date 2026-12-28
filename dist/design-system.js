@@ -552,6 +552,11 @@
     $$('.ds-secbar').forEach(function (bar) {
       var watch = bar.getAttribute('data-ds-watch') && D.querySelector(bar.getAttribute('data-ds-watch'));
       var list = $('.ds-secbar-list', bar), arrows = $$('.ds-secbar-arrow', bar), pg = $('.ds-secbar-pg', bar), menu = $('.ds-secbar-menu', bar);
+      if (!list) {   /* a bar of page tabs (the market lists): no section list, so only the slide-in */
+        var show = function () { if (watch) bar.classList.toggle('is-on', watch.getBoundingClientRect().top <= (parseFloat(getComputedStyle(bar).top) || 0)); };
+        window.addEventListener('scroll', show, { passive: true }); window.addEventListener('resize', show); show(); bar.__upd = show;
+        return;
+      }
       var links = $$('a[href^="#"]', list).filter(function (a) { return a.getAttribute('href').length > 1 && D.getElementById(a.getAttribute('href').slice(1)); });
       var cur = -1;
       function edges() {
@@ -592,15 +597,19 @@
 
 
   /* ---------- chip filter: <div class="ds-chips" data-ds-chipfilter="#list"> chips with data-value; rows in #list carry data-filter="value" (or "a b"); "all" shows everything.
-     A [data-ds-filter-group] with no visible row hides; [data-ds-empty] shows when nothing matches ---------- */
-  D.addEventListener('ds:change', function (e) {
-    var g = e.target.closest && e.target.closest('[data-ds-chipfilter]'); if (!g) return;
-    var box = D.querySelector(g.getAttribute('data-ds-chipfilter')), on = $('[aria-pressed="true"]', g), v = on && on.getAttribute('data-value') || 'all'; if (!box) return;
+     A [data-ds-filter-group] with no visible row hides; [data-ds-empty] shows when nothing matches. A <select data-ds-chipfilter> does the same with its chosen value ---------- */
+  function chipFilter(g, v) {
+    var box = D.querySelector(g.getAttribute('data-ds-chipfilter')); if (!box) return;
     var n = 0;
     $$('[data-filter]', box).forEach(function (r) { var show = v === 'all' || (' ' + r.getAttribute('data-filter') + ' ').indexOf(' ' + v + ' ') > -1; r.hidden = !show; if (show) n++; });
     $$('[data-ds-filter-group]', box).forEach(function (grp) { grp.hidden = !$('[data-filter]:not([hidden])', grp); });
     var em = $('[data-ds-empty]', box.parentNode); if (em) em.hidden = n > 0;
+  }
+  D.addEventListener('ds:change', function (e) {
+    var g = e.target.closest && e.target.closest('[data-ds-chipfilter]'); if (!g) return;
+    var on = $('[aria-pressed="true"]', g); chipFilter(g, on && on.getAttribute('data-value') || 'all');
   });
+  D.addEventListener('change', function (e) { if (e.target.matches && e.target.matches('select[data-ds-chipfilter]')) chipFilter(e.target, e.target.value); });
 
   /* ---------- sortable table: <table data-ds-sort>; header cells th[aria-sort] hold a button[data-key]; rows carry data-<key> values. A number column sorts high to low on the
      first click, a text column (names) A to Z; a second click flips it. In a See more card that is still closed, the first rows after the sort are the ones shown ---------- */

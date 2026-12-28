@@ -39,6 +39,7 @@ Label names the thing ("Mobile number"); the placeholder shows the shape ("10-di
 - Do: one field and one button for a quick start. Don't: show an error before the visitor has typed.
 
 ## Script hooks
+- `data-ds-chipfilter="#list"` on a `select` (in the `--chip` box): choosing an option shows the rows of #list whose `data-filter` holds its value; `all` shows everything. The same rows rule as the chip filter, for a list of choices too long for chips.
 - `data-ds-go` on a `select`: choosing an option opens the page in its `value` (the gold page's city list; each option is also a real page, so a search engine can follow it).
 
 ## Code
