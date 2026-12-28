@@ -2,7 +2,8 @@
 
 Nothing has to be listed by hand: every .html file of site/ is read and grouped by the first part of its address (/ipo/..., /gold-rates/...), so a new page or a new
 section appears on the next build. preview.json only gives nicer names: a page listed there keeps its title and note. The page reuses the header of a built page, and prints
-the title block, the totals, a table of sections with their page counts and links, and one table of every page that sorts by name, section or address and filters by section.
+the title block, the totals, a table of sections with their page counts and links, and every page in groups (by section, then by category or folder), each a table that
+sorts by name or address; one dropdown filters by section.
 Nothing here is styled by hand: every class is the system's."""
 import glob, html, os, re
 
@@ -46,11 +47,33 @@ def sections(site):
 def stat(label, value): return f'<div class="ds-stat"><dt>{E(label)}</dt><dd><span>{value}</span></dd></div>'
 
 
-def row(gid, area, path, title, note):
-    """One table row: the name (a real link: the whole row opens it), the section, the address (web only) and an Open link. A note sits under the name only where the name alone does not tell pages apart (a place's tabs)."""
+def row(gid, path, title, note):
+    """One table row: the name (a real link: the whole row opens it), the address (web only) and an Open link. A note sits under the name only where the name alone does not tell pages apart (a place's tabs)."""
     sub = f'<small>{E(note)}</small>' if note else ''
-    return (f'<tr data-filter="{gid}" data-n="{E(title)}" data-a="{E(area)}" data-u="{E(path)}"><td><span class="ds-table-name"><span><a class="ds-link" href="{E(path)}">{E(title)}</a>{sub}</span></span></td>'
-            f'<td>{E(area)}</td><td class="ds-web-only">{E(path)}</td><td><a class="ds-link" href="{E(path)}" aria-label="Open {E(title)}">Open</a></td></tr>')
+    return (f'<tr data-filter="{gid}" data-n="{E(title)}" data-u="{E(path)}"><td><span class="ds-table-name"><span><a class="ds-link" href="{E(path)}">{E(title)}</a>{sub}</span></span></td>'
+            f'<td class="ds-web-only">{E(path)}</td><td><a class="ds-link" href="{E(path)}" aria-label="Open {E(title)}">Open</a></td></tr>')
+
+
+DOCS = {'component': 'Components', 'pattern': 'Patterns', 'foundation': 'Foundations'}   # a documentation page's kind is the first word of its file name
+
+
+def group_of(site, key, f, shared, cat, cats):
+    """The group a page is listed under inside its section: a calculator by its category on the hub, a documentation page by its kind,
+    and any other page by its folder when that folder holds several pages (a stock or a city with its tabs). '' is the section's own group."""
+    if key == 'calculators': return cats.get(cat.get(f), '')
+    if key == 'docs': return DOCS.get(os.path.basename(f).split('-')[0], '')
+    folder = os.path.relpath(os.path.dirname(f), site).split(os.sep)
+    if len(folder) < 2 or shared[os.path.dirname(f)] < 2: return ''
+    return re.sub(r'^(gold|silver) rate today in ', '', folder[1].replace('-', ' ')).title().replace(' Ltd', '')
+
+
+def listing(gid, label, path, rows):
+    """One group of the page list: its heading and its own sortable table. The section filter hides a group with no row left."""
+    return (f'<div data-ds-filter-group><h3>{E(label)} <span>({len(rows)})</span></h3>'
+            f'<div class="ds-card ds-card--flush"><div class="ds-table ds-table--text ds-table--compact" role="region" aria-label="{E(label)}" tabindex="0"><table data-ds-sort data-ds-rowlink><caption class="ds-sr-only">{E(label)}: pages under {E(path)}</caption>'
+            '<thead><tr><th scope="col" aria-sort="none"><button type="button" data-key="n">Page</button></th>'
+            '<th scope="col" aria-sort="none" class="ds-web-only"><button type="button" data-key="u">Address</button></th><th scope="col"><span class="ds-sr-only">Open</span></th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div></div></div>')
 
 
 def build(root, site, cfg, page_file, version):
@@ -62,25 +85,32 @@ def build(root, site, cfg, page_file, version):
     missing = [p['path'] for p in named if not page_file(p['path'])]
     given = {page_file(p['path']): p for p in named if page_file(p['path'])}
     hub = os.path.join(site, 'calculators', 'index.html')   # a calculator's name as the hub's card says it: the page's own h1 is the long search title
-    cards = re.findall(r'<li data-filter="\w+"><a href="([^"]+)">.*?<h3>(.*?)</h3>', open(hub, encoding='utf-8').read(), re.S)
-    calc = {page_file(h): html.unescape(n) for h, n in cards if page_file(h)}
-    rows = ''; summary = ''; options = ''; found = ''; total = 0
+    page = open(hub, encoding='utf-8').read()
+    cards = re.findall(r'<li data-filter="(\w+)"><a href="([^"]+)">.*?<h3>(.*?)</h3>', page, re.S)
+    calc = {page_file(h): html.unescape(n) for _, h, n in cards if page_file(h)}
+    cat = {page_file(h): c for c, h, _ in cards if page_file(h)}
+    cats = {c: html.unescape(n).strip() for c, n in re.findall(r'data-value="(\w+)"[^>]*>([^<]+)<', page) if c != 'all'}   # the hub's own category names
+    lists = ''; summary = ''; options = ''; found = ''; total = 0
     for key, files in sections(site).items():
         area = NAMES.get(key, key.replace('-', ' ').capitalize())
         per_folder = {}
         for f in files: per_folder[os.path.dirname(f)] = per_folder.get(os.path.dirname(f), 0) + 1
+        groups = {'': []}
         for f in files:
             p = given.get(f, {}); stem = os.path.basename(f)[:-5]
             note = p.get('note', '') if f in given else ''
             if not note and key != 'docs' and per_folder[os.path.dirname(f)] > 1 and stem != 'index': note = 'Tab: ' + TABS.get(stem, stem.replace('-', ' ').capitalize())
             title = p.get('title') or calc.get(f) or heading(f); url = address(site, f)
-            rows += row(key, area, url, title, note)
+            groups.setdefault(group_of(site, key, f, per_folder, cat, cats), []).append(row(key, url, title, note))
             found += f'<li role="option"><a href="{E(url)}"><span><b>{E(title)}</b><small>{E(area)} · {E(url)}</small></span></a></li>'
         front = next((f for f in files if os.path.relpath(f, site).replace(os.sep, '/') in (f'{key}/index.html', f'{key}.html', FRONT.get(key))), files[0])   # the section's own front page, or its first
         summary += (f'<tr><th scope="row"><span class="ds-table-name"><a href="{E(address(site, front))}">{E(area)}</a></span></th>'
                     f'<td class="ds-web-only">/{E(key)}/</td><td>{len(files)}</td></tr>')
         options += f'<option value="{E(key)}">{E(area)} ({len(files)})</option>'
         total += len(files)
+        order = list(cats.values()) if key == 'calculators' else list(DOCS.values()) if key == 'docs' else []
+        for g in sorted(groups, key=lambda g: (g != '', order.index(g) if g in order else len(order), g)):
+            if groups[g]: lists += listing(key, f'{area}: {g}' if g else area, f'/{key}/', groups[g])
     n_sections = len(sections(site))
     docs = len(sections(site).get('docs', []))
     stats = ('<dl class="ds-stats ds-stats--tiles ds-stats--read ds-stats--phone-3 ds-stats--web-3">'
@@ -93,10 +123,6 @@ def build(root, site, cfg, page_file, version):
                   f'<tbody>{summary}<tr class="is-key"><th scope="row">Total</th><td class="ds-web-only"></td><td>{total}</td></tr></tbody></table></div></div>')
     pick = ('<div class="ds-field-control ds-field-control--select ds-field-control--chip"><select data-ds-chipfilter="#preview-list" autocomplete="off" aria-label="Filter pages by section">'
             f'<option value="all" selected>All sections ({total})</option>{options}</select></div>')
-    table = ('<div class="ds-card ds-card--flush"><div class="ds-table ds-table--text ds-table--compact" role="region" aria-label="Every page in this preview" tabindex="0"><table data-ds-sort data-ds-rowlink><caption class="ds-sr-only">Every page in this preview, with its section and address</caption>'
-             '<thead><tr><th scope="col" aria-sort="none"><button type="button" data-key="n">Page</button></th><th scope="col" aria-sort="none"><button type="button" data-key="a">Section</button></th>'
-             '<th scope="col" aria-sort="none" class="ds-web-only"><button type="button" data-key="u">Address</button></th><th scope="col"><span class="ds-sr-only">Open</span></th></tr></thead>'
-             f'<tbody>{rows}</tbody></table></div></div>')
     foot_note = 'Preview' + (f' of commit {version}' if version else '') + '. Figures are estimates for the inputs entered, not advice. Investments in the securities market are subject to market risks.'
     doc = ('<!DOCTYPE html>\n<html lang="en-IN" data-theme="light">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n'
            f'<title>{E(cfg["title"])} | Indiabulls Securities</title>\n<meta name="robots" content="noindex, nofollow">\n'
@@ -109,7 +135,7 @@ def build(root, site, cfg, page_file, version):
            f'<section class="ds-section" id="overview"><h2 class="ds-sr-only">Search and totals</h2>{search}{stats}</section>\n'
            f'<section class="ds-section" id="sections"><h2>Sections</h2>{by_section}</section>\n'
            f'<section class="ds-section" id="pages"><div class="ds-section-head"><h2>All pages</h2>{pick}</div>\n'
-           f'<div id="preview-list">{table}</div>\n<p class="ds-asof" data-ds-empty hidden>No pages match this filter.</p></section>\n'
+           f'<div id="preview-list">{lists}</div>\n<p class="ds-asof" data-ds-empty hidden>No pages match this filter.</p></section>\n'
            f'<p class="ds-asof">{E(foot_note)}</p>\n</main>\n</div></div>\n'
            f'{totop}\n<script src="/dist/design-system.js"></script>\n</body>\n</html>\n')
     return doc, missing
