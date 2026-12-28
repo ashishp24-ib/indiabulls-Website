@@ -190,6 +190,14 @@ def rail(title, label='Open a demat account', button='Buy now', sub='Open a free
 {legal_line}</div>{extra}</aside>'''
 
 
+def side_table(title, head, rows, more):
+    """A side card under the offer, a short table of pages like this one: head the column names, rows lists of cells (the first names the row and holds its link), more (address, text)."""
+    th = ''.join(f'<th scope="col">{h}</th>' for h in head)
+    tr = ''.join(f'<tr><th scope="row">{r[0]}</th>' + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>' for r in rows)
+    return (f'<div class="ds-card ds-card--flush"><div class="ds-card-head"><h3>{title}</h3></div><div class="ds-table ds-table--compact" role="region" aria-label="{title}" tabindex="0">'
+            f'<table data-ds-rowlink><caption class="ds-sr-only">{title}</caption><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div><a class="ds-card-foot" href="{more[0]}">{more[1]}</a></div>')
+
+
 def cta_card(title, text='Open a free Demat account in minutes · flat ₹11 per executed order', button='Open a Demat account'):
     """The account card for phone and tablet, where the side card is hidden (cta --no-rail)."""
     return (f'<aside class="ds-cta ds-cta--inline ds-cta--no-rail" aria-label="Open a demat account"><div><h3>{title}</h3><p>{text}</p></div>'

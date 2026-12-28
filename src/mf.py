@@ -184,20 +184,6 @@ def rated(stars):
             '<span class="ds-sr-only"> out of 5 stars</span>')
 
 
-def icon_row(icon, label):
-    """An icon tile and a name, the row of a side list."""
-    return (f'<span class="ds-table-name"><span class="ds-avatar ds-avatar--sm" aria-hidden="true"><i class="ds-icon ds-icon--sm ds-icon--{icon.replace("_", "-")}"></i></span>'
-            f'<span>{E(label)}</span></span>')
-
-
-def side_list(title, links, more=None, sticky=False):
-    """A side card of links, the design system's calculator list: links [(address, logo or icon with the name)], more: the (address, text) at its foot."""
-    li = ''.join(f'<li><a href="{h}">{mark}</a></li>' for h, mark in links)
-    foot = f'<a class="ds-card-foot" href="{more[0]}">{more[1]}</a>' if more else ''
-    side = ' ds-calculator-side' if sticky else ''
-    return f'<div class="ds-card ds-card--flush{side}"><div class="ds-card-head"><h3>{title}</h3></div><ul class="ds-calculator-list">{li}</ul>{foot}</div>'
-
-
 def side_rank(title, funds, more):
     """A side card ranking funds by 3-year return: funds [(name, logo, 3Y or None, address)], the address None for the page's own fund.
     The rank is among the funds listed; one without a 3-year figure goes last, unranked."""
@@ -432,15 +418,12 @@ def build():
     cr = lambda: S.crumbs(crumbs)
     similar = side_rank('PSU funds by 3Y returns', [(short, 'sbin', ret[3], None)] + [(x[0], x[1], x[3], f'/mutual-funds/{slug(x[0])}') for x in f['peers']],
                         ('/mutual-funds/category/psu', 'See more<span class="ds-sr-only"> PSU funds</span>'))
-    kinds = (('Large Cap', 'apartment'), ('Mid Cap', 'bar_chart'), ('Small Cap', 'show_chart'), ('Flexi Cap', 'tune'), ('ELSS Tax Saver', 'shield'), ('Index', 'monitoring'))
-    tools = side_list('Other fund categories', [(f'/mutual-funds/category/{slug(k)}', icon_row(icon, f'{k} funds')) for k, icon in kinds], ('/mutual-funds/category', 'See more<span class="ds-sr-only"> fund categories</span>'), sticky=True)
-    # phone and tablet have no side column, so the two lists close the page there, as on the calculator pages
-    more_lists = f'<div class="ds-calculator-more">{similar}{tools}</div>'
+    more_lists = f'<div class="ds-calculator-more">{similar}</div>'
     main = overview + calc + holdings + analysis + ranking + costs + compare + manager + about + proscons + explore + takeaways + how + faq + closing + more_lists
     # not indexed until the NAV and portfolio feeds are connected: the figures stop at AS_OF and some are stand-ins
     head = S.head(title, desc, url, ld, base, None, '', iso, title).replace('content="index, follow, max-image-preview:large, max-snippet:-1"', 'content="noindex, follow"', 1)
     rail = S.rail('Invest in this fund', button='Start SIP', bullets=[f'SIP from {rs(f["min_sip"])} a month', '100% digital, paperless onboarding', 'SEBI registered stock broker'],
-                  more=('/calculators/sip-calculator', 'Plan your SIP'), extra=similar + tools, legal=False)
+                  more=('/calculators/sip-calculator', 'Plan your SIP'), extra=similar.replace('ds-card--flush', 'ds-card--flush ds-calculator-side', 1), legal=False)
     # both ways to invest in the side card; a phone has them in the bar at the bottom
     one_time = lambda cls: f'<a class="ds-button ds-button--secondary{cls}" href="{S.ONB}" rel="noopener">Invest one-time</a>'
     assert '>Start SIP</a>' in rail

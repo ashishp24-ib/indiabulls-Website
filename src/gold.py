@@ -729,27 +729,19 @@ def ret(name, i):
     return chgc(v, sgp(v)) if v is not None else '<span class="ds-asof">New</span>'
 
 
-def rail_list(title, head, rows, more, note=''):
-    """A list card in the side column: a title, a compact table, a link to the full section."""
-    tr = ''.join('<tr><th scope="row">' + r[0] + '</th>' + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>' for r in rows)
-    th = ''.join(f'<th scope="col">{h}</th>' for h in head)
-    return (f'<div class="ds-card ds-card--flush"><div class="ds-card-head"><h3>{title}</h3>{note}</div><div class="ds-table ds-table--compact" role="region" aria-label="{title}" tabindex="0"><table>'
-            f'<caption class="ds-sr-only">{title}</caption><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div><a class="ds-card-foot" href="{more[0]}">{more[1]}</a></div>')
-
-
-RAIL_NOTE = f'<p class="ds-asof">NAV returns to {G.NAV_DATE}. 3Y is a yearly average.</p>'
-RAIL_LISTS = (rail_list('Gold ETFs on NSE', ['Fund', '1Y', '3Y'], [[f'{n}<small>{s}</small>', ret(n, 0), ret(n, 1)] for n, s in G.ETFS[:6]], ('#invest-gold', 'Compare Gold ETFs'), RAIL_NOTE) +
-              rail_list('Gold mutual funds', ['Fund', '1Y', '3Y'], [[f'{n}<small>Direct, growth</small>', ret(n, 0), ret(n, 1)] for n, _ in G.GOLD_FUNDS], ('#invest-gold', 'Ways to invest in gold'), RAIL_NOTE))
-
-
 def chrome(foot_label, bar_label, source=None):
     """The header, side card, footer and bottom bar every gold page shares. foot_label: the last breadcrumb in the footer."""
     stock = open(os.path.join(ROOT, 'pages', 'stock', 'reliance-industries-ltd', 'index.html')).read()
     tab = lambda pid: re.findall(r'<a href="([^"]+)">([^<]+)</a>', re.search(r'id="%s"[^>]*>.*?<ul>(.*?)</ul>' % pid, stock, re.S).group(1))
     hdr = S.header([('/stock/reliance-industries-ltd', 'R', 'Reliance Industries', 'RELIANCE · NSE'), ('/indices/nifty-50', 'N', 'Nifty 50', 'NIFTY · NSE · INDEX')])
+    rate = {r[0]: r for r in G.CITIES}
+    names = [c for c in dict.fromkeys(list(PL['nearby']) + list(G.MAJOR)) if c != CN and c in rate][:6]
+    cities = S.side_table('Gold rate in other cities', ['City', '24K / g', '22K / g'],
+                          [[f'<span class="ds-table-name"><a href="/gold-rates/gold-rate-today-in-{G.SLUG(c)}">{c}</a></span>', rs(rate[c][3], 0), rs(rate[c][4], 0)] for c in names],
+                          ('#other-cities', 'See more<span class="ds-sr-only"> cities</span>'))
     rail_of = lambda key: S.rail('Invest in gold with zero making charges', 'Open a demat account', 'Open a Demat account', 'Gold ETFs, gold funds and MCX gold in one account.',
                   ['0% making and wastage charges', 'Buy and sell on NSE and BSE', 'Start with one ETF unit or a SIP', 'Long-term gains after 12 months on ETFs'],
-                  ('#cost-calculator', 'Compare physical gold and ETF cost'), extra='' if key == 'invest' else RAIL_LISTS, legal=False)
+                  ('#cost-calculator', 'Compare physical gold and ETF cost'), extra=cities.replace('ds-card--flush', 'ds-card--flush ds-calculator-side', 1), legal=False)
     footer = S.footer(S.crumbs([('Home', '/'), ('Markets', '/markets'), ('Gold Rates', '/gold-rates'), (foot_label, None)]), None, None, tab('ft-2'), tab('ft-3'), G.ASOF,
                       source or f'Gold rates are the IBJA and MCX spot benchmark for Mumbai{LOCAL}.')
     bar = S.bottom_bar(bar_label, rs(T[24] * 10, 2), 'Open account', mirror='price')
