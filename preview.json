@@ -1,6 +1,6 @@
 {
   "title": "Preview dashboard",
-  "intro": "Every page built so far. Sort by page or area, filter by area, and open any page.",
+  "intro": "Every page built so far. Search for a page, or open a section to see its pages.",
   "groups": [
     {
       "title": "Product",
