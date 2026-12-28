@@ -97,7 +97,7 @@
 .ds-slider>input[type="range"]:focus-visible{outline:2px solid transparent}
 .ds-slider>input[type="range"]:is(:focus-visible,:active)::-webkit-slider-thumb{box-shadow:var(--shadow-sm),0 0 0 4px var(--focus-halo);border-color:var(--border-focus)}   /* the handle is what is selected or held: a glow round it, not a box round the whole track */
 .ds-slider>input[type="range"]:is(:focus-visible,:active)::-moz-range-thumb{box-shadow:var(--shadow-sm),0 0 0 4px var(--focus-halo);border-color:var(--border-focus)}
-.ds-slider-ends{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:calc(-1 * var(--space-2));font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.ds-slider-ends{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:calc(-1 * var(--space-2));font-size:var(--fs-label);line-height:var(--lh-label);color:var(--text-muted)}
 .ds-card.ds-returns-calc{padding:0;overflow:hidden;container-type:inline-size}
 .ds-returns-cta{display:flex;justify-content:center;gap:var(--space-3);padding:var(--space-4);border-top:1px solid var(--border-default)}
 .ds-returns>.ds-accordion{margin-top:var(--space-4);overflow:hidden}
