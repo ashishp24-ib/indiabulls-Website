@@ -445,7 +445,7 @@ def dash_stats(counts, issues=None):
     pr_ = [i for i in (DATA.ISSUES if issues is None else issues) if i['status'] == 'closed' and i.get('listing') and i['listing'] <= asof_d and i.get('listing_price') and i.get('issue_price')]
     up_, down_ = sum(1 for i in pr_ if i['listing_price'] >= i['issue_price']), sum(1 for i in pr_ if i['listing_price'] < i['issue_price'])
     tone = lambda n, k: f'<span class="ds-change ds-change--plain ds-change--{k}">{n}</span>'
-    return ('<dl class="ds-stats ds-stats--tiles ds-stats--read ds-stats--five ds-stats--web-5" aria-label="IPO count by status">' + S.stat('Current IPOs', n_open) + S.stat('Upcoming IPOs', n_soon) + S.stat('Closed IPOs', n_wait)
+    return ('<dl class="ds-stats ds-stats--tiles ds-stats--read ds-stats--scroll ds-stats--web-5" aria-label="IPO count by status">' + S.stat('Current IPOs', n_open) + S.stat('Upcoming IPOs', n_soon) + S.stat('Closed IPOs', n_wait)
             + S.stat('Listed in gains', tone(up_, 'up')) + S.stat('Listed in loss', tone(down_, 'down')) + '</dl>')
 
 
@@ -796,7 +796,7 @@ def about_split(sid, h2, intro_html, body_html, guides):
 
 
 def list_page(key):
-    """One full list (current, upcoming, closed or listed) as a page of its own, laid out like the hub's dashboard: its heading and count, the tiles, the lists as page tabs, the chips and the table; then a short explainer and its own FAQs."""
+    """One full list (current, upcoming, closed or listed) as a page of its own, laid out like the hub's dashboard: its heading and count, the tiles, the lists as pills, the chips and the table; then a short explainer and its own FAQs."""
     c = LISTS[key]; url = URL + '/' + c['slug']
     b = buckets(DATA.ISSUES)
     n = dict(zip(('open', 'upcoming', 'closed', 'listed'), (len(x) for x in b)))
@@ -807,9 +807,9 @@ def list_page(key):
     chips = ('<div class="ds-chips" data-ds-chipfilter="#ipo-rows" role="group" aria-label="Filter IPOs by type"><button type="button" aria-pressed="true" data-value="all">All</button>'
              '<button type="button" aria-pressed="false" data-value="mainboard">Mainboard</button><button type="button" aria-pressed="false" data-value="sme">SME</button></div>')
     others = [('open', 'Current'), ('upcoming', 'Upcoming'), ('closed', 'Closed'), ('listed', 'Listed')]
-    cur = lambda k: ' aria-current="page"' if k == key else ''   # this page's tab is marked
-    nav = ('<nav class="ds-tabs" aria-label="IPO lists">' + ''.join(f'<a href="/ipo/{LISTS[k]["slug"]}"{cur(k)}>{t} ({n[k]})</a>' for k, t in others if n[k] or k == key)
-           + '<a href="/ipo">All IPOs</a></nav>')   # the lists as page tabs (the calculators' related-tools tabs), this one underlined
+    cur = lambda k: ' aria-current="page"' if k == key else ''   # this page's pill is marked
+    nav = ('<nav class="ds-link-list ds-link-list--pills ds-link-list--scroll" aria-label="IPO lists">' + ''.join(f'<a class="ds-link" href="/ipo/{LISTS[k]["slug"]}"{cur(k)}>{t} ({n[k]})</a>' for k, t in others if n[k] or k == key)
+           + '<a class="ds-link" href="/ipo">All IPOs</a></nav>')   # the lists as the pills of the main IPO page
     if blocks:
         body = f'{dash_stats(counts)}<div class="ds-section-head">{nav}{chips}</div><div id="ipo-rows">{blocks}</div><p class="ds-asof" data-ds-empty hidden>No IPOs of this type right now.</p>'
     else:

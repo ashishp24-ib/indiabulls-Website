@@ -29,7 +29,7 @@ Colour `--text-brand` (brand green in light, plain text in dark, per direction p
 Link list changes layout at 641px. Inline links wrap with the text.
 
 ## Changed in 0.34.0
-`ds-link-list--scroll` (with `--pills`): on a phone the pills stay on one line that scrolls sideways (scrollbar hidden); web wraps as before.
+`ds-link-list--scroll` (with `--pills`): on a phone the pills stay on one line that scrolls sideways (scrollbar hidden); web wraps as before. `aria-current="page"` on a pill marks the one for this page (brand border and text), as on the IPO lists.
 
 ## Changed in 0.25.0
 `ds-link-list--pills`: a wrapping set of outlined pill links for many short links of one kind (the gold page's Maharashtra cities). 36px pill, 44px tap area, 8px gaps; 12/16 text on a phone, 14/20 from 641px. Put it in a `<nav>` with an `aria-label`.
