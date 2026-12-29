@@ -3,6 +3,7 @@
 Same chrome, price block, chart, tabs, tables, calculators and side card as the gold pages (src/gold.py): the printers are gold.py's, the copy and the numbers are silver's (src/silver_data.py).
 Silver is priced per gram and per kg in three purities: 999 fine silver, 925 sterling and 800. Built from components and patterns only: no page-only classes, no inline style except custom properties.
 python3 src/silver.py writes the reference pages; SILVER_ALL=1 writes a page for every place (src/silver_pages.py)."""
+import logos as LG
 import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -507,8 +508,8 @@ def chrome(p, foot_label, bar_label, source=None):
     hdr = S.header([('/stock/reliance-industries-ltd', 'R', 'Reliance Industries', 'RELIANCE · NSE'), ('/indices/nifty-50', 'N', 'Nifty 50', 'NIFTY · NSE · INDEX')])
     ret = lambda n, k: chgc(V.RETURNS[n][k], sgp(V.RETURNS[n][k]))
     note = f'<p class="ds-asof">NAV returns to {V.NAV_DATE}. 3Y is a yearly average.</p>'
-    lists = (GD.rail_list('Silver ETFs on NSE', ['Fund', '1Y', '3Y'], [[f'{n}<small>{s}</small>', ret(n, 0), ret(n, 1)] for n, s in V.ETFS], ('#invest-silver', 'See more<span class="ds-sr-only"> Silver ETFs</span>'), note) +
-             GD.rail_list('Silver mutual funds', ['Fund', '1Y', '3Y'], [[f'{n}<small>Direct, growth</small>', ret(n, 0), ret(n, 1)] for n in V.FUNDS], ('#invest-silver', 'See more<span class="ds-sr-only"> silver funds</span>'), note))
+    lists = (GD.rail_list('Silver ETFs on NSE', ['Fund', '1Y', '3Y'], [[LG.named(n, f'{n}<small>{s}</small>'), ret(n, 0), ret(n, 1)] for n, s in V.ETFS], ('#invest-silver', 'See more<span class="ds-sr-only"> Silver ETFs</span>'), note) +
+             GD.rail_list('Silver mutual funds', ['Fund', '1Y', '3Y'], [[LG.named(n, f'{n}<small>Direct, growth</small>'), ret(n, 0), ret(n, 1)] for n in V.FUNDS], ('#invest-silver', 'See more<span class="ds-sr-only"> silver funds</span>'), note))
     rail_of = lambda key: S.rail('Invest in silver with zero making charges', 'Open a demat account', 'Open a Demat account', 'Silver ETFs, silver funds and MCX silver in one account.',
                   ['0% making and wastage charges', 'Buy and sell on NSE and BSE', 'Start with one ETF unit or a SIP', 'Long-term gains after 12 months on ETFs'],
                   ('#cost-calculator', 'Compare physical silver and ETF cost'), extra=lists, legal=False)

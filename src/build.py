@@ -5,6 +5,7 @@ Content and numbers come from the previous version's generator (../Website/pages
 so the quote, ratios, returns, financials, shareholding, FAQ answers and JSON-LD are the same as the live page. This file only prints v2 markup.
 Page rule: built from components and patterns only, no page-only classes, no inline style except custom properties.
 Output: pages/stock/reliance-industries-ltd/index.html"""
+import logos as LG
 import glob, html, json, os, random, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -218,7 +219,7 @@ def build():
 </section>
 '''
     mf = EX.get('mf') or []
-    mfrows = ''.join(f'<tr><td><span class="ds-table-name"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">{E(f["name"][0])}</span><span>{E(f["name"])}</span></span></td><td>{f["aum"]:.2f}</td></tr>' for f in mf)
+    mfrows = ''.join(f'<tr><td><span class="ds-table-name">{LG.tile(f["name"])}<span>{E(f["name"])}</span></span></td><td>{f["aum"]:.2f}</td></tr>' for f in mf)
     mfs = (f'''<section class="ds-section" id="mf"><h2>Mutual funds holding Reliance ({len(mf)})</h2>
 <div class="ds-card ds-card--flush" data-ds-more="4"><div class="ds-table" role="region" aria-label="Mutual funds that hold Reliance Industries" tabindex="0"><table><caption class="ds-sr-only">Mutual funds that hold Reliance Industries</caption><thead><tr><th scope="col">Fund name</th><th scope="col">AUM %</th></tr></thead><tbody>{mfrows}</tbody></table></div>
 <button class="ds-card-foot" type="button" data-ds-more-btn>See more</button></div></section>
