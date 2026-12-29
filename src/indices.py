@@ -153,7 +153,8 @@ def build():
             ini = E(name[0])
             pic = (f'<span class="ds-avatar ds-avatar--sm ds-avatar--logo"><img src="https://image.ibullssecurities.com/company-logos/80/{quote(logo.lower())}.webp" alt="" width="32" height="32" loading="lazy" '
                    f'onerror="this.replaceWith(document.createTextNode(\'{ini}\'))"></span>')
-        pic = pic or LG.tile(name, LG.index_symbol(name))
+        country = str(sub).rsplit(' · ', 1)[-1]
+        pic = pic or (LG.flag(country, '../../../') if country in LG.FLAGS and not LG.index_symbol(name) else LG.tile(name, LG.index_symbol(name)))
         nm = f'<a class="ds-link" href="{href}">{E(name)}</a>' if href else E(name)
         return f'<span class="ds-table-name">{pic}<span>{nm}<small>{sub}</small></span></span>'
 

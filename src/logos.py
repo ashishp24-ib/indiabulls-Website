@@ -29,6 +29,16 @@ def index_symbol(name):
     if name.startswith('India VIX'): return 'nse'
 
 
+# an index of another country shows its flag (foundations/images/flags: flag-icons 7.2.3, MIT)
+FLAGS = {'Australia': 'au', 'Brazil': 'br', 'Canada': 'ca', 'China': 'cn', 'France': 'fr', 'Germany': 'de', 'Hong Kong': 'hk', 'India': 'in', 'Italy': 'it', 'Japan': 'jp', 'Mexico': 'mx',
+         'Singapore': 'sg', 'South Africa': 'za', 'South Korea': 'kr', 'Taiwan': 'tw', 'United Kingdom': 'gb', 'United States': 'us'}
+
+
+def flag(country, base):
+    """The flag tile beside a global index's name (the country is in the text under it). base: the page's climb to the site root, as its stylesheet link."""
+    return (f'<span class="ds-avatar ds-avatar--sm ds-avatar--logo"><img src="{base}dist/images/flags/{FLAGS[country]}.svg" alt="" width="32" height="32" loading="lazy"></span>')
+
+
 def tile(name, sym=None, size='sm'):
     """The avatar beside a name (the name is in the text, so the tile is decorative). sym: a listed company's; without it the name's start is looked up."""
     sym = sym or symbol(name)
