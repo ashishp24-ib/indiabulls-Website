@@ -2,8 +2,8 @@
 
 Nothing has to be listed by hand: every .html file of site/ is read and grouped by the first part of its address (/ipo/..., /gold-rates/...), so a new page or a new
 section appears on the next build. preview.json only gives nicer names: a page listed there keeps its title and note. The page reuses the header of a built page, and prints
-the title block, a search of every page, the totals, and one row per section that is closed until opened; inside is that section's table, sortable by name, status or address.
-Chips show only the existing or only the new pages, and change the order of the sections.
+the title block with the total, a search of every page, and three tabs shown one at a time: the built website pages (one row per section, closed until opened, with chips for
+existing or new and a menu for the order), the list of pages still wanted, and the design system's pages.
 Two files beside preview.json add what the built pages cannot tell: live_pages.json lists our addresses that the current website already has (the rest count as new), and
 page_plan.tsv is the list of pages still wanted, shown under the built ones.
 Nothing here is styled by hand: every class is the system's."""
@@ -84,10 +84,18 @@ def chips(label, items, attrs=''):
             ''.join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-value="{v}">{x}</button>' for i, (v, x) in enumerate(items)) + '</div>')
 
 
+def tiles(items):
+    return '<dl class="ds-stats ds-stats--tiles ds-stats--read ds-stats--phone-3 ds-stats--web-3">' + ''.join(stat(a, b) for a, b in items) + '</dl>'
+
+
+def head_row(title, control=''):
+    return f'<div class="ds-section-head"><h2>{title}</h2>{control}</div>'
+
+
 def plan(root, site_address):
-    """The wanted pages of page_plan.tsv as (stats, section html), or two empty strings. Only the name and whether it is new are shown, not the list's search notes."""
+    """The wanted pages of page_plan.tsv as (how many, panel html), or (0, ''). Only the name and whether it is new are shown, not the list's search notes."""
     f = os.path.join(root, 'page_plan.tsv')
-    if not os.path.isfile(f): return ''
+    if not os.path.isfile(f): return 0, ''
     groups = {g: [] for g in PLAN_GROUPS}; n = {'existing': 0, 'new': 0}; built = 0; total = 0
     for r in list(csv.reader(open(f, encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE))[1:]:
         number, name, category, status, _, url, bucket = (r + [''] * 7)[:7]
@@ -106,15 +114,13 @@ def plan(root, site_address):
     for g, rows in groups.items():
         old = sum('data-filter="existing"' in x for x in rows)
         if rows: folds += fold(g, f'{count(len(rows))} · {old} existing, {len(rows) - old} new', head, rows)
-    stats = ('<dl class="ds-stats ds-stats--tiles ds-stats--read ds-stats--phone-3 ds-stats--web-3">' + stat('In your list', total) + stat('Existing pages', n["existing"]) +
-             stat('New pages', n["new"]) + '</dl>')
     pick = chips('Show pages in the list', [('all', f'All ({total})'), ('existing', f'Existing ({n["existing"]})'), ('new', f'New ({n["new"]})')], ' data-ds-chipfilter="#plan-list"')
-    return (f'<section class="ds-section" id="plan"><h2>Pages to build</h2>{stats}<p class="ds-asof">{built} of these are already built in this preview.</p>{pick}'
-            f'<div class="ds-card ds-card--flush" id="plan-list">{folds}</div></section>\n')
+    return total, (tiles([('In your list', total), ('Built so far', built), ('Left to build', total - built)]) + head_row('Pages by priority') + pick +
+                   f'<div class="ds-card ds-card--flush" id="plan-list">{folds}</div>')
 
 
-# the order of the section rows: the chips of #sec-sort move them (the system has no hook for reordering folds; a table's own headings sort its rows)
-ORDER_JS = ('<script>document.addEventListener("ds:change",function(e){if(!e.target.closest||!e.target.closest("#sec-sort"))return;var v=e.detail.value,box=document.getElementById("built-list");'
+# the order of the section rows: the menu #sec-sort moves them (the system has no hook for reordering folds; a table's own headings sort its rows)
+ORDER_JS = ('<script>document.addEventListener("change",function(e){if(e.target.id!=="sec-sort")return;var v=e.target.value,box=document.getElementById("built-list");'
             '[].slice.call(box.children).sort(function(a,b){var i=a.dataset.i-b.dataset.i;return v==="size"?(b.dataset.c-a.dataset.c)||i:v==="name"?a.dataset.name.localeCompare(b.dataset.name):i})'
             '.forEach(function(d){box.appendChild(d)})})</script>\n')
 
@@ -132,7 +138,7 @@ def build(root, site, cfg, page_file, version):
     calc = {page_file(h): html.unescape(n) for h, n in cards if page_file(h)}
     live_file = os.path.join(root, 'live_pages.json')
     live = set(json.load(open(live_file, encoding='utf-8'))['existing']) if os.path.isfile(live_file) else None
-    folds = ''; found = ''; total = 0; docs = 0; kinds = {'existing': 0, 'new': 0}; addresses = set()
+    folds = ''; found = ''; total = 0; docs = 0; sections_built = 0; doc_rows = []; kinds = {'existing': 0, 'new': 0}; addresses = set()
     every = sections(site)
     for i, (key, files) in enumerate(every.items()):
         area = NAMES.get(key, key.replace('-', ' ').capitalize())
@@ -144,23 +150,36 @@ def build(root, site, cfg, page_file, version):
             note = p.get('note', '') if f in given else ''
             if not note and key != 'docs' and per_folder[os.path.dirname(f)] > 1 and stem != 'index': note = 'Tab: ' + TABS.get(stem, stem.replace('-', ' ').capitalize())
             title = p.get('title') or calc.get(f) or heading(f); url = address(site, f)
+            if key == 'docs': title = title[:1].upper() + title[1:]
             kind = '' if key == 'docs' or live is None else 'existing' if url in live else 'new'
             if kind: here[kind] += 1; kinds[kind] += 1
             addresses.add(url); rows.append(row(url, title, note, kind))
             found += f'<li role="option"><a href="{E(url)}"><span><b>{E(title)}</b><small>{E(area)} · {E(url)}</small></span></a></li>'
         split = f' · {here["existing"]} existing, {here["new"]} new' if here["existing"] + here["new"] else ''
+        total += len(files)
+        if key == 'docs': docs = len(files); doc_rows = rows; continue
+        sections_built += 1
         folds += fold(area, f'{count(len(rows))}{split} · /{key}/', th('n', 'Page') + th('s', 'Status') + th('u', 'Address', web=True), rows,
                       f' data-i="{i}" data-c="{len(rows)}" data-name="{E(area)}"')
-        total += len(files)
-        if key == 'docs': docs = len(files)
-    stats = ('<dl class="ds-stats ds-stats--tiles ds-stats--read ds-stats--phone-3 ds-stats--web-3">'
-             + stat('Total pages', total) + stat('Website pages', total - docs) + stat('Sections', len(every))
-             + (stat('Existing pages', kinds["existing"]) + stat('New pages', kinds["new"]) if live is not None else '') + stat('Design system', docs) + '</dl>')
     search = ('<div class="ds-search" role="search"><i class="ds-icon ds-icon--search" aria-hidden="true"></i><input type="search" placeholder="Search pages by name or address" aria-label="Search pages" aria-controls="sr-pages" autocomplete="off">'
               '<button type="button" class="ds-icon-button" aria-label="Clear search"><i class="ds-icon ds-icon--close" aria-hidden="true"></i></button>'
               f'<ul class="ds-search-results" id="sr-pages" role="listbox" aria-label="Matching pages" data-ds-filter hidden>{found}<li data-ds-empty hidden>No pages found. Try part of the name or address.</li></ul></div>')
-    show = chips('Show pages', [('all', f'All ({total})'), ('existing', f'Existing ({kinds["existing"]})'), ('new', f'New ({kinds["new"]})')], ' data-ds-chipfilter="#built-list"') if live is not None else ''
-    controls = show + chips('Order the sections', [('menu', 'Menu order'), ('size', 'Most pages'), ('name', 'A to Z')], ' id="sec-sort"')
+    site_pages = total - docs
+    numbers = [('Website pages', site_pages)] + ([('Existing pages', kinds["existing"]), ('New pages', kinds["new"])] if live is not None else [('Sections', sections_built), ('Design system', docs)])
+    show = chips('Show pages', [('all', f'All ({site_pages})'), ('existing', f'Existing ({kinds["existing"]})'), ('new', f'New ({kinds["new"]})')], ' data-ds-chipfilter="#built-list"') if live is not None else ''
+    order = ('<div class="ds-field-control ds-field-control--select ds-field-control--chip"><select id="sec-sort" autocomplete="off" aria-label="Order the sections">'
+             '<option value="menu" selected>Menu order</option><option value="size">Most pages</option><option value="name">A to Z</option></select></div>')
+    built_panel = tiles(numbers) + head_row('Pages by section', order) + show + f'<div class="ds-card ds-card--flush" id="built-list">{folds}</div>'
+    listed, plan_panel = plan(root, addresses)
+    doc_table = (head_row('Design system') + '<div class="ds-card ds-card--flush" data-ds-more="12"><div class="ds-table ds-table--text ds-table--compact" role="region" aria-label="Design system pages" tabindex="0">'
+                 '<table data-ds-sort data-ds-rowlink><caption class="ds-sr-only">Design system pages</caption><thead><tr>' + th('n', 'Page') + th('u', 'Address', web=True) +
+                 '</tr></thead><tbody>' + ''.join(re.sub(r'<td>—</td>', '', r) for r in doc_rows) + '</tbody></table></div><button class="ds-card-foot" type="button" data-ds-more-btn>See more</button></div>')
+    panels = [p for p in [('built', f'Built ({site_pages})', built_panel), ('plan', f'Your list ({listed})', plan_panel), ('system', f'Design ({docs})', doc_table)] if p[2] and (p[0] != 'plan' or listed)]
+    off = ('', ' tabindex="-1"')
+    bar = ('<div class="ds-tabs" role="tablist" aria-label="Views">' + ''.join(
+        f'<button type="button" role="tab" id="tab-{k}" aria-controls="view-{k}" aria-selected="{"true" if i == 0 else "false"}"{off[i > 0]}>{x}</button>' for i, (k, x, _) in enumerate(panels)) + '</div>')
+    views = ''.join(f'<section class="ds-section" id="view-{k}" role="tabpanel" aria-labelledby="tab-{k}" data-hash="{k}"{"" if i == 0 else " hidden"}>{body}</section>\n' for i, (k, _, body) in enumerate(panels))
+    lead = f'{total} pages in all: {site_pages} website pages and {docs} design system pages. Search for one, or browse by view.'
     foot_note = 'Preview' + (f' of commit {version}' if version else '') + '. Figures are estimates for the inputs entered, not advice. Investments in the securities market are subject to market risks.'
     doc = ('<!DOCTYPE html>\n<html lang="en-IN" data-theme="light">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n'
            f'<title>{E(cfg["title"])} | Indiabulls Securities</title>\n<meta name="robots" content="noindex, nofollow">\n'
@@ -169,10 +188,9 @@ def build(root, site, cfg, page_file, version):
            "<script>document.documentElement.classList.add('ds-js');try{var t=localStorage.getItem('ds-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>\n"
            '<link rel="stylesheet" href="/dist/design-system.css">\n</head>\n<body class="ds-page">\n<a class="ds-skip" href="#main">Skip to main content</a>\n'
            + head.split('</a>', 1)[1] + '\n<div class="ds-wrap"><div class="ds-layout ds-layout--full" style="--sp:var(--space-6)">\n<main id="main">\n'
-           f'<section class="ds-section" id="top" aria-label="Preview"><div class="ds-price-block"><h1 class="ds-price-block-title">{E(cfg["title"])} <span>{E(cfg.get("subtitle", ""))}</span></h1><p class="ds-price-block-lead">{E(cfg["intro"])}</p></div></section>\n'
-           f'<section class="ds-section" id="overview"><h2 class="ds-sr-only">Search and totals</h2>{search}{stats}</section>\n'
-           f'<section class="ds-section" id="pages"><h2>Pages built</h2>\n{controls}<div class="ds-card ds-card--flush" id="built-list">{folds}</div></section>\n'
-           f'{plan(root, addresses)}'
+           f'<section class="ds-section" id="top" aria-label="Preview"><div class="ds-price-block"><h1 class="ds-price-block-title">{E(cfg["title"])} <span>{E(cfg.get("subtitle", ""))}</span></h1><p class="ds-price-block-lead">{E(lead)}</p></div></section>\n'
+           f'<section class="ds-section" id="overview"><h2 class="ds-sr-only">Search</h2>{search}{bar}</section>\n'
+           f'{views}'
            f'<p class="ds-asof">{E(foot_note)}</p>\n</main>\n</div></div>\n'
            f'{totop}\n<script src="/dist/design-system.js"></script>\n{ORDER_JS}</body>\n</html>\n')
     return doc, missing
