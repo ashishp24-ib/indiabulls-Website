@@ -1,6 +1,7 @@
 """Page chrome shared by every page family (stock pages, indices): head and SEO, header, breadcrumbs, page tabs, section bar, side card, footer,
 bottom bar and back-to-top. Markup only, from components and patterns; no page-only classes, no inline style except custom properties.
 `base` is the relative path from the page to the system root (where dist/ lives), e.g. '../../../' for pages/stock/<slug>/."""
+import logos as LG
 import html
 E = html.escape
 
@@ -115,7 +116,7 @@ def _mega():
 def header(search):
     """search: [(href, initial, name, sub)] for the header search list."""
     nav, acc = _mega()
-    results = ''.join(f'<li role="option"><a href="{h}"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">{E(i)}</span><span><b>{E(n)}</b><small>{E(s)}</small></span></a></li>' for h, i, n, s in search)
+    results = ''.join(f'<li role="option"><a href="{h}">{LG.tile(n, {"Reliance Industries": "reliance"}.get(n) or LG.index_symbol(n))}<span><b>{E(n)}</b><small>{E(s)}</small></span></a></li>' for h, i, n, s in search)
     return f'''<a class="ds-skip" href="#main">Skip to main content</a>
 <header class="ds-header"><div class="ds-wrap">
   <a class="ds-header-logo" href="/" aria-label="Indiabulls Securities home"><img src="{LOGO}" data-ds-logo alt="" width="150" height="30"></a>

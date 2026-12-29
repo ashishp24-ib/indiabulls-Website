@@ -5,6 +5,7 @@ Same method as the stock pages: the previous version's generator (../Website/pag
 index values, constituents, ETFs, F&O, technicals, global markets, titles, descriptions, JSON-LD, FAQ answers and paragraph text are exactly the live
 page's. This file only prints v2 markup, from components and patterns: no page-only classes, no inline style except custom properties.
 Output: pages/indices/index.html (all indices), pages/indices/nifty-50/{index,technicals,fno}.html"""
+import logos as LG
 import html, json, os, re, sys
 from urllib.parse import quote
 from datetime import date, timedelta
@@ -152,6 +153,7 @@ def build():
             ini = E(name[0])
             pic = (f'<span class="ds-avatar ds-avatar--sm ds-avatar--logo"><img src="https://image.ibullssecurities.com/company-logos/80/{quote(logo.lower())}.webp" alt="" width="32" height="32" loading="lazy" '
                    f'onerror="this.replaceWith(document.createTextNode(\'{ini}\'))"></span>')
+        pic = pic or LG.tile(name, LG.index_symbol(name))
         nm = f'<a class="ds-link" href="{href}">{E(name)}</a>' if href else E(name)
         return f'<span class="ds-table-name">{pic}<span>{nm}<small>{sub}</small></span></span>'
 

@@ -6,6 +6,7 @@ The draft's companies, prices and counts were layout fillers; none of them is us
 until a real feed fills it, so the page never claims an IPO that is not in the data. The words about how an IPO works are the draft's, checked
 against SEBI's rules as they stand (retail limit ₹2 lakh, UPI up to ₹5 lakh, listing on T+3, 35 / 15 / 50 reservation for profitable companies).
 """
+import logos as LG
 import math, datetime, html, itertools, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import shell as S
@@ -252,7 +253,7 @@ def company(i, meta=''):
     """Logo, name and type tag (web). A phone card has the tag on the line under the name, with one short fact (subscription or listing day) on the right."""
     n = i['name']; ini = re.sub(r'[^A-Za-z0-9]', '', n)[:1].upper() or 'I'
     nm = f'<a href="{href(i)}">{E(n)}</a>'   # plain text, not link-styled: the table's rows are the links (data-ds-rowlink), the name stays a real link for keyboards, screen readers and crawlers
-    return (f'<span class="ds-table-name"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">{E(ini)}</span>{nm}<span class="ds-web-only">{kind_tag(i)}</span></span>'
+    return (f'<span class="ds-table-name">{LG.tile(n)}{nm}<span class="ds-web-only">{kind_tag(i)}</span></span>'
             f'<small class="ds-phone-only">{kind_tag(i)}{f"<span>{meta}</span>" if meta else ""}</small>')
 
 
@@ -887,7 +888,7 @@ def open_list(i, shown=5):
     """A side card of the other IPOs open for bidding, soonest to close first: company, closing date, times subscribed. Nothing when no other is open."""
     rows = [x for x in buckets(DATA.ISSUES)[0] if x['name'] != i['name']][:shown]
     if not rows: return ''
-    name = lambda x: (f'<span class="ds-table-name"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">{E(x["name"][0])}</span>'
+    name = lambda x: (f'<span class="ds-table-name">{LG.tile(x["name"])}'
                       f'<a href="{href(x)}">{E(x["name"])}</a></span>')
     body = ''.join(f'<tr><th scope="row">{name(x)}</th><td>{short(x["close"]) if x.get("close") else "—"}</td><td>{sub_c(x.get("subscription"))}</td></tr>' for x in rows)
     return ('<div class="ds-card ds-card--flush"><div class="ds-card-head"><h3>Other open IPOs</h3></div><div class="ds-table" role="region" aria-label="Other open IPOs" tabindex="0">'
@@ -954,7 +955,7 @@ def detail_page(i):
     else:
         four = [('Opens', when_of('open')), ('Closes', when_of('close')), ('Allotment', when_of('allotment')), ('Listing', when_of('listing'))]
     mark = (f'<span class="ds-avatar ds-avatar--lg ds-avatar--logo"><img src="../../../dist/images/{i["logo"]}" alt="{E(n)} logo" width="44" height="44" fetchpriority="high"></span>'
-            if i.get('logo') else f'<span class="ds-avatar ds-avatar--lg" aria-hidden="true">{E(re.sub(r"[^A-Za-z0-9]", "", n)[:1].upper() or "I")}</span>')
+            if i.get('logo') else LG.tile(n, size='lg'))
     has_case = bool(i.get('strengths') and i.get('risks'))
     secs = ([('overview', 'IPO details'), ('subscription', 'Subscription'), ('schedule', 'Schedule'), ('about', 'About')]
             + ([('financials', 'Financials')] if fin else []) + ([('strengths', 'Strengths and risks')] if has_case else [])
@@ -1078,7 +1079,7 @@ def detail_page(i):
     pg = LISTS[phase]
     def peer(x):
         ini_ = re.sub(r'[^A-Za-z0-9]', '', x['name'])[:1].upper() or 'I'
-        return (f'<span class="ds-table-name"><span class="ds-avatar ds-avatar--sm" aria-hidden="true">{E(ini_)}</span>'
+        return (f'<span class="ds-table-name">{LG.tile(x["name"])}'
                 f'<span><a class="ds-link" href="{href(x)}">{E(x["name"])}</a><small>{KIND[x["kind"]]} IPO</small></span></span>')
     if phase == 'listed':
         heads = ['Company', 'Listed on', 'Issue price', 'Listing gain']

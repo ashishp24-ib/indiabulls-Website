@@ -1,0 +1,45 @@
+"""One logo tile for every list that names a company, a fund house, a bank or an index.
+
+The pictures are the company logos on the image server, by stock symbol; a fund house shows its listed company's (or its parent bank's) logo. A name with no picture there keeps the
+system's letter tile, and so does a picture that fails to load."""
+import html, re
+from urllib.parse import quote
+
+CDN = 'https://image.ibullssecurities.com/company-logos/80/'
+# how a name starts -> the symbol whose logo it shows. Each symbol here has a picture on the server; the longest start wins ('HDFC Bank' before 'HDFC').
+BRANDS = {
+    'HDFC Bank': 'hdfcbank', 'HDFC': 'hdfcamc', 'SBI': 'sbin', 'State Bank': 'sbin', 'ICICI Prudential': 'iciciamc', 'ICICI': 'icicibank', 'Nippon': 'nam-india', 'Axis': 'axisbank',
+    'Kotak': 'kotakbank', 'Aditya Birla': 'abslamc', 'UTI': 'utiamc', 'Tata': 'tatainvest', 'Motilal Oswal': 'motilalofs', 'Edelweiss': 'edelweiss',
+    'PNB': 'pnb', 'Punjab National': 'pnb', 'Bank of Baroda': 'bankbaroda', 'Canara': 'canbk', 'Union Bank': 'unionbank', 'IDBI': 'idbi', 'IDFC First': 'idfcfirstb', 'IndusInd': 'indusindbk',
+    'Yes Bank': 'yesbank', 'RBL': 'rblbank', 'Indian Bank': 'indianb', 'Bank of India': 'bankindia', 'Central Bank': 'centralbk', 'IOB': 'iob', 'Indian Overseas': 'iob',
+    'UCO': 'ucobank', 'Bank of Maharashtra': 'mahabank', 'Equitas': 'equitasbnk', 'NDR InvIT': 'ndrinvit', 'Atomberg': 'atomberg',
+}
+
+
+def symbol(name):
+    """The logo symbol for a fund house's or a bank's name, or None."""
+    for start in sorted(BRANDS, key=len, reverse=True):
+        if re.match(re.escape(start) + r'(?![A-Za-z0-9])', name, re.I): return BRANDS[start]
+
+
+def index_symbol(name):
+    """An Indian index shows its exchange's mark; an index of another country has none on the server."""
+    if name.startswith(('Nifty', 'GIFT Nifty')): return 'nifty'
+    if name.startswith('BSE'): return 'bse'
+    if name.startswith('India VIX'): return 'nse'
+
+
+def tile(name, sym=None, size='sm'):
+    """The avatar beside a name (the name is in the text, so the tile is decorative). sym: a listed company's; without it the name's start is looked up."""
+    sym = sym or symbol(name)
+    letter = (re.sub(r'[^A-Za-z0-9]', '', name)[:1] or 'I').upper()
+    cls = 'ds-avatar' + (f' ds-avatar--{size}' if size else '')
+    if not sym: return f'<span class="{cls}" aria-hidden="true">{letter}</span>'
+    px = {'sm': 32, 'lg': 48}.get(size, 40) - (0 if size == 'sm' else 4)
+    return (f'<span class="{cls} ds-avatar--logo"><img src="{CDN}{quote(sym.lower())}.webp" alt="" width="{px}" height="{px}" loading="lazy" '
+            f'onerror="this.replaceWith(document.createTextNode(\'{letter}\'))"></span>')
+
+
+def named(name, inner, sym=None):
+    """The tile beside a table cell's text: inner is the cell as it was (a name, or a name with its small line)."""
+    return f'<span class="ds-table-name">{tile(html.unescape(name), sym)}<span>{inner}</span></span>'

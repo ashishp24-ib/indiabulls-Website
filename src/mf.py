@@ -1,5 +1,6 @@
 """Mutual fund details page (/mutual-funds/<slug>), laid out like the stock page: price block and chart, then sections, with the account card at the side.
 Facts: src/mf_data.py (the app's fund screen). NAV history: src/mf_nav.json. Run: python3 src/mf.py"""
+import logos as LG
 import datetime, html, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, 'src'), os.path.join(ROOT, 'tools')]
@@ -205,7 +206,7 @@ def manager_card(m, opened):
     initials = ''.join(w[0] for w in m['name'].split()[:2])
     body = f'<p><b>Education</b><br>{m["education"]}</p><p><b>Experience</b><br>{m["experience"]}</p>'
     if m.get('also'):
-        link = lambda x: f'<span class="ds-table-name"><a href="/mutual-funds/{slug(x)}">{E(x)}</a></span>'
+        link = lambda x: f'<span class="ds-table-name">{LG.tile(x)}<a href="/mutual-funds/{slug(x)}">{E(x)}</a></span>'
         rows = ''.join(f'<tr><th scope="row">{link(x)}</th></tr>' for x in m['also'])
         label = f'Other schemes {E(m["name"])} manages'
         body += (f'<div class="ds-card ds-card--flush" data-ds-more="3"><div class="ds-table" role="region" aria-label="{label}" tabindex="0"><table data-ds-rowlink><caption class="ds-sr-only">{label}</caption>'

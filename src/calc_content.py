@@ -7,6 +7,7 @@ comparison tables, Sipculator's "what if" cards and its note on why calculators 
 the examples and every figure are our own. Every number in a table or an answer is worked out by src/calc_engine.py from the same inputs the calculator uses,
 so a table and the calculator cannot disagree. No page says what any fund, bank or scheme will return: rates are assumptions the visitor chooses.
 """
+import logos as LG
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calc_engine as E
@@ -662,7 +663,8 @@ def icon_name(slug):
 
 
 def list_name(slug, label):
-    """The icon tile and name of a row in a side list of calculators."""
+    """The tile and name of a row in a side list of calculators: a bank's or a fund house's logo, else the calculator's icon."""
+    if LG.symbol(label): return LG.named(label, label)
     icon = icon_name(slug).replace('_', '-')
     return (f'<span class="ds-table-name"><span class="ds-avatar ds-avatar--sm" aria-hidden="true"><i class="ds-icon ds-icon--sm ds-icon--{icon}"></i></span>'
             f'<span>{label}</span></span>')

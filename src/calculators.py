@@ -5,6 +5,7 @@ Each calculator page: title and lead, the calculator (components/calculator: sli
 of src/calc_content.py, the FAQs, a card to open an account (a side card on web, an inline card on phone and tablet) and links to the next calculators. The page prints a
 first answer with the arithmetic of src/calc_engine.py; foundations/ds.js repeats it in the browser; tools/calcverify.py checks the two agree.
 The hub lists 114 calculators in nine groups, with a filter: 44 calculators in five groups (the live site's 25, simple and compound interest, and 17 more: returns, savings schemes, salary and tax, trading, option value, position size) and 70 for a bank, the Post Office or a fund house (src/calc_brands.py). A calculator without a page here keeps its address on the live site."""
+import logos as LG
 import html, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -312,7 +313,7 @@ def hub():
     secs = []; groups = ''
     for g, t, blurb in C.GROUPS:
         items = [r for r in C.REG if r[3] == g]
-        li = ''.join(f'<li data-filter="{g}"><a href="/calculators/{s}">{D.icon(C.ICON[s])}<div><h3>{n}</h3><p>{EH(d)}</p></div></a></li>' for s, n, d, _ in items)
+        li = ''.join(f'<li data-filter="{g}"><a href="/calculators/{s}">{LG.tile(n, size="") if LG.symbol(n) else D.icon(C.ICON[s])}<div><h3>{n}</h3><p>{EH(d)}</p></div></a></li>' for s, n, d, _ in items)
         groups += f'<section class="ds-section" id="{g}" data-ds-filter-group><h2>{EH(t)}</h2><p class="ds-prose">{EH(blurb)}</p><ul class="ds-calculator-grid">{li}</ul></section>\n'
         secs.append((g, t.split(' and ')[0]))
     secs.append(('choose', 'Which one'))

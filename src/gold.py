@@ -5,6 +5,7 @@ Research: reference/gold-research/SEO-SERP-RESEARCH.md (16 Dec 2026): topics and
 Rates and history are the owner's own figures (src/gold_data.py, from Gold Price page.html). Every number printed in the text, the tables, the FAQs and the
 schema comes from that one module, so they always agree. Built from components and patterns only: no page-only classes, no inline style except custom properties.
 """
+import logos as LG
 import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -483,8 +484,8 @@ and <b>18 carat gold is {rs(T[18])} per gram</b> ({rs(T[18] * 10)} per 10 grams)
 
     # ---- invest
     crows = [list(r) for r in COMPARE]
-    etf_rows = [[f'{n}<small>{s}</small>', ret(n, 0), ret(n, 1)] for n, s in G.ETFS]
-    fund_rows = [[f'{n}<small>Via {e}</small>', ret(n, 0), ret(n, 1)] for n, e in G.GOLD_FUNDS]
+    etf_rows = [[LG.named(n, f'{n}<small>{s}</small>'), ret(n, 0), ret(n, 1)] for n, s in G.ETFS]
+    fund_rows = [[LG.named(n, f'{n}<small>Via {e}</small>'), ret(n, 0), ret(n, 1)] for n, e in G.GOLD_FUNDS]
     out['invest-gold'] = sec('invest-gold', 'Physical Gold vs Gold ETF, SGB, Mutual Fund and MCX Futures',
             ntable('Ways to own gold compared', ['Feature', 'Physical gold', 'Gold ETFs', 'Sovereign Gold Bonds', 'Gold mutual funds', 'MCX futures'], crows, ' ds-table--text ds-table--wide') +
             '<h3>Popular Gold ETFs on NSE</h3>' + ntable('Gold ETFs listed on NSE, with returns', ['Fund', '1Y return', '3Y return'], etf_rows, ' ds-table--compact') +
@@ -743,8 +744,8 @@ def chrome(foot_label, bar_label, source=None):
     tab = lambda pid: re.findall(r'<a href="([^"]+)">([^<]+)</a>', re.search(r'id="%s"[^>]*>.*?<ul>(.*?)</ul>' % pid, stock, re.S).group(1))
     hdr = S.header([('/stock/reliance-industries-ltd', 'R', 'Reliance Industries', 'RELIANCE · NSE'), ('/indices/nifty-50', 'N', 'Nifty 50', 'NIFTY · NSE · INDEX')])
     note = f'<p class="ds-asof">NAV returns to {G.NAV_DATE}. 3Y is a yearly average.</p>'
-    lists = (rail_list('Gold ETFs on NSE', ['Fund', '1Y', '3Y'], [[f'{n}<small>{s}</small>', ret(n, 0), ret(n, 1)] for n, s in G.ETFS[:6]], ('#invest-gold', 'See more<span class="ds-sr-only"> Gold ETFs</span>'), note) +
-             rail_list('Gold mutual funds', ['Fund', '1Y', '3Y'], [[f'{n}<small>Direct, growth</small>', ret(n, 0), ret(n, 1)] for n, _ in G.GOLD_FUNDS], ('#invest-gold', 'See more<span class="ds-sr-only"> gold funds</span>'), note))
+    lists = (rail_list('Gold ETFs on NSE', ['Fund', '1Y', '3Y'], [[LG.named(n, f'{n}<small>{s}</small>'), ret(n, 0), ret(n, 1)] for n, s in G.ETFS[:6]], ('#invest-gold', 'See more<span class="ds-sr-only"> Gold ETFs</span>'), note) +
+             rail_list('Gold mutual funds', ['Fund', '1Y', '3Y'], [[LG.named(n, f'{n}<small>Direct, growth</small>'), ret(n, 0), ret(n, 1)] for n, _ in G.GOLD_FUNDS], ('#invest-gold', 'See more<span class="ds-sr-only"> gold funds</span>'), note))
     rail_of = lambda key: S.rail('Invest in gold with zero making charges', 'Open a demat account', 'Open a Demat account', 'Gold ETFs, gold funds and MCX gold in one account.',
                   ['0% making and wastage charges', 'Buy and sell on NSE and BSE', 'Start with one ETF unit or a SIP', 'Long-term gains after 12 months on ETFs'],
                   ('#cost-calculator', 'Compare physical gold and ETF cost'), extra='' if key == 'invest' else lists, legal=False)
