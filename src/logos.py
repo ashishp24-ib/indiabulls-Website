@@ -15,11 +15,30 @@ BRANDS = {
     'UCO': 'ucobank', 'Bank of Maharashtra': 'mahabank', 'Equitas': 'equitasbnk', 'NDR InvIT': 'ndrinvit', 'Atomberg': 'atomberg',
 }
 
+# fund houses whose sponsor or parent has a picture on the server. Used only for a scheme or fund house name, so that another company starting with the same word keeps its letter tile.
+HOUSES = {
+    'Bandhan': 'bandhanbnk', 'LIC MF': 'lici', 'LIC Mutual': 'lici', 'Baroda BNP Paribas': 'bankbaroda', 'Mahindra Manulife': 'm&m', 'Bajaj Finserv': 'bajajfinsv', 'JM': 'jmfinancil',
+    'Groww': 'groww', 'Jio BlackRock': 'jiofin', 'Angel One': 'angelone', 'Shriram': 'shriramfin', 'Sundaram': 'sundarmfin', '360 ONE': '360one', 'Choice': 'choicein',
+    'Union': 'unionbank', 'Canara Robeco': 'canbk', 'ITI': 'theinvest',
+}
+HOUSES.update({'Edelweiss ETF': 'edelweiss', 'Bharat Bond': 'edelweiss', 'BHARAT 22': 'iciciamc', 'CPSE': 'nam-india', 'Mahindra': 'm&m', 'Nuvama': 'nuvama', 'Monarch': 'monarch'})
+# fund houses the server has no picture of: their own mark, from their own website, in foundations/images/fund-houses (80 x 80)
+BRANDS['Franklin India'] = 'own:franklin'; HOUSES['MahindraManulife'] = 'm&m'
+OWN = {'Invesco': 'invesco', 'Mirae': 'mirae', 'DSP': 'dsp', 'Franklin': 'franklin', 'Templeton': 'franklin', 'HSBC': 'hsbc', 'Quant': 'quant', 'Quantum': 'quantum', 'Zerodha': 'zerodha', 'PGIM': 'pgim',
+       'WhiteOak': 'whiteoak', 'Jio BlackRock': 'jioblackrock', 'JioBlackRock': 'jioblackrock', 'Samco': 'samco', 'The Wealth Company': 'wealthcompany', 'Navi': 'navi', 'Trust': 'trust', 'TRUSTMF': 'trust',
+       'Taurus': 'taurus', 'Helios': 'helios', 'PPFAS': 'ppfas', 'Parag Parikh': 'ppfas', 'NJ': 'nj', 'Capitalmind': 'capitalmind', 'Abakkus': 'abakkus', 'Old Bridge': 'oldbridge', 'AlphaGrep': 'alphagrep',
+       'Carnelian': 'carnelian', 'ASK': 'ask', 'Unifi': 'unifi'}
+HOUSES.pop('Jio BlackRock')
+HOUSES.update({k: 'own:' + v for k, v in OWN.items()})
+ROOT_MARK = '{{root}}'      # the page's climb to the site root, filled in by shell.body
+FUND_NAME = re.compile(r'\b(Mutual|Fund|ETF|FOF)\b', re.I)
+
 
 def symbol(name):
     """The logo symbol for a fund house's or a bank's name, or None."""
-    for start in sorted(BRANDS, key=len, reverse=True):
-        if re.match(re.escape(start) + r'(?![A-Za-z0-9])', name, re.I): return BRANDS[start]
+    brands = {**BRANDS, **HOUSES} if FUND_NAME.search(name) else BRANDS
+    for start in sorted(brands, key=len, reverse=True):
+        if re.match(re.escape(start) + r'(?![A-Za-z0-9])', name, re.I): return brands[start]
 
 
 def index_symbol(name):
@@ -46,7 +65,8 @@ def tile(name, sym=None, size='sm'):
     cls = 'ds-avatar' + (f' ds-avatar--{size}' if size else '')
     if not sym: return f'<span class="{cls}" aria-hidden="true">{letter}</span>'
     px = {'sm': 32, 'lg': 48}.get(size, 40) - (0 if size == 'sm' else 4)
-    return (f'<span class="{cls} ds-avatar--logo"><img src="{CDN}{quote(sym.lower())}.webp" alt="" width="{px}" height="{px}" loading="lazy" '
+    src = f'{ROOT_MARK}dist/images/fund-houses/{sym[4:]}.png' if sym.startswith('own:') else f'{CDN}{quote(sym.lower())}.webp'
+    return (f'<span class="{cls} ds-avatar--logo"><img src="{src}" alt="" width="{px}" height="{px}" loading="lazy" '
             f'onerror="this.replaceWith(document.createTextNode(\'{letter}\'))"></span>')
 
 

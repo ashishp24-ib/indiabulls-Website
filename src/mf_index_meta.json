@@ -1,0 +1,96 @@
+{
+ "source": "Kuvera fund data via mf.captnemo.in, looked up by ISIN",
+ "funds": {
+  "120716": {
+   "isin": "INF789F01XA0",
+   "risk": "Very High Risk",
+   "expense": 0.25,
+   "expense_date": "2026-11-30",
+   "size_cr": 32931.3
+  },
+  "119063": {
+   "isin": "INF179K01WM1",
+   "risk": "Very High Risk",
+   "expense": 0.29,
+   "expense_date": "2026-11-30",
+   "size_cr": 25666.9
+  },
+  "119827": {
+   "isin": "INF200K01TE8",
+   "risk": "Very High Risk",
+   "expense": 0.23,
+   "expense_date": "2026-11-30",
+   "size_cr": 15310.2
+  },
+  "118741": {
+   "isin": "INF204K01H36",
+   "risk": "Very High Risk",
+   "expense": 0.15,
+   "expense_date": "2026-11-30",
+   "size_cr": 4197.8
+  },
+  "119065": {
+   "isin": "INF179K01WN9",
+   "risk": "Very High Risk",
+   "expense": 0.23,
+   "expense_date": "2026-11-30",
+   "size_cr": 9352.4
+  },
+  "118791": {
+   "isin": "INF204K01K80",
+   "risk": "Very High Risk",
+   "expense": 0.21,
+   "expense_date": "2026-11-30",
+   "size_cr": 1020.7
+  },
+  "143341": {
+   "isin": "INF789FC12T1",
+   "risk": "Very High Risk",
+   "expense": 0.47,
+   "expense_date": "2026-11-30",
+   "size_cr": 7937.0
+  },
+  "120684": {
+   "isin": "INF109K01Y80",
+   "risk": "Very High Risk",
+   "expense": 0.41,
+   "expense_date": "2026-10-31",
+   "size_cr": 10499.2
+  },
+  "147622": {
+   "isin": "INF247L01916",
+   "risk": "Very High Risk",
+   "expense": 0.39,
+   "expense_date": "2026-11-30",
+   "size_cr": 4370.5
+  },
+  "148726": {
+   "isin": "INF204KB18Z7",
+   "risk": "Very High Risk",
+   "expense": 0.41,
+   "expense_date": "2026-11-30",
+   "size_cr": 2886.0
+  },
+  "147623": {
+   "isin": "INF247L01932",
+   "risk": "Very High Risk",
+   "expense": 0.45,
+   "expense_date": "2026-11-30",
+   "size_cr": 1261.3
+  },
+  "148519": {
+   "isin": "INF204KB15W0",
+   "risk": "Very High Risk",
+   "expense": 0.47,
+   "expense_date": "2026-11-30",
+   "size_cr": 3377.3
+  },
+  "147625": {
+   "isin": "INF247L01957",
+   "risk": "Very High Risk",
+   "expense": 0.23,
+   "expense_date": "2026-11-30",
+   "size_cr": 3484.4
+  }
+ }
+}

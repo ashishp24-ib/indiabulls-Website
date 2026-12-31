@@ -1,0 +1,203 @@
+{
+ "source": "AMFI, via api.mfapi.in",
+ "funds": [
+  {
+   "name": "SBI Liquid Fund",
+   "type": "liquid",
+   "code": 119800,
+   "scheme": "SBI LIQUID FUND - Direct Plan - Growth",
+   "nav": 4523.1654,
+   "date": "2026-12-29",
+   "r1": 6.65,
+   "r3": 6.86,
+   "r5": 6.49
+  },
+  {
+   "name": "HDFC Liquid Fund",
+   "type": "liquid",
+   "code": 119091,
+   "scheme": "HDFC Liquid Fund - Direct Plan - Growth Option",
+   "nav": 5681.262,
+   "date": "2026-12-29",
+   "r1": 6.63,
+   "r3": 6.88,
+   "r5": 6.5
+  },
+  {
+   "name": "Axis Liquid Fund",
+   "type": "liquid",
+   "code": 120389,
+   "scheme": "Axis Liquid Fund - Direct Plan - Growth Option",
+   "nav": 3220.9429,
+   "date": "2026-12-29",
+   "r1": 6.74,
+   "r3": 6.96,
+   "r5": 6.58
+  },
+  {
+   "name": "Aditya Birla SL Liquid Fund",
+   "type": "liquid",
+   "code": 119568,
+   "scheme": "Aditya Birla Sun Life Liquid Fund - Direct Plan - GROWTH",
+   "nav": 467.5743,
+   "date": "2026-12-27",
+   "r1": 6.74,
+   "r3": 6.96,
+   "r5": 6.59
+  },
+  {
+   "name": "SBI Overnight Fund",
+   "type": "overnight",
+   "code": 119833,
+   "scheme": "SBI OVERNIGHT FUND - Direct Plan - Growth",
+   "nav": 4554.0784,
+   "date": "2026-12-29",
+   "r1": 5.33,
+   "r3": 5.94,
+   "r5": 5.82
+  },
+  {
+   "name": "HDFC Overnight Fund",
+   "type": "overnight",
+   "code": 119110,
+   "scheme": "HDFC Overnight Fund - Direct Plan - Growth Option",
+   "nav": 4151.464,
+   "date": "2026-12-29",
+   "r1": 5.32,
+   "r3": 5.92,
+   "r5": 5.81
+  },
+  {
+   "name": "Axis Money Market Fund",
+   "type": "money-market",
+   "code": 147567,
+   "scheme": "Axis Money Market Fund - Direct Plan - Growth Option",
+   "nav": 1591.1941,
+   "date": "2026-12-29",
+   "r1": 6.7,
+   "r3": 7.39,
+   "r5": 6.92
+  },
+  {
+   "name": "HDFC Money Market Fund",
+   "type": "money-market",
+   "code": 119092,
+   "scheme": "HDFC Money Market Fund - Direct Plan - Growth Option",
+   "nav": 6414.197,
+   "date": "2026-12-29",
+   "r1": 6.59,
+   "r3": 7.3,
+   "r5": 6.86
+  },
+  {
+   "name": "ICICI Prudential Ultra Short to Short Term Fund",
+   "type": "ultra-short",
+   "code": 120398,
+   "scheme": "ICICI Prudential Ultra Short to Short Term Fund - Direct Plan - Growth",
+   "nav": 603.2597,
+   "date": "2026-12-29",
+   "r1": 5.85,
+   "r3": 7.24,
+   "r5": 6.81
+  },
+  {
+   "name": "HDFC Corporate Bond Fund",
+   "type": "corporate-bond",
+   "code": 118987,
+   "scheme": "HDFC Corporate Bond Fund - Direct Plan - Growth Option",
+   "nav": 35.3371,
+   "date": "2026-12-29",
+   "r1": 3.41,
+   "r3": 6.58,
+   "r5": 6.14
+  },
+  {
+   "name": "Aditya Birla SL Corporate Bond Fund",
+   "type": "corporate-bond",
+   "code": 119533,
+   "scheme": "Aditya Birla Sun Life Corporate Bond Fund - Direct Plan - GROWTH",
+   "nav": 122.3318,
+   "date": "2026-12-24",
+   "r1": 3.73,
+   "r3": 6.68,
+   "r5": 6.33
+  },
+  {
+   "name": "SBI Banking and PSU Fund",
+   "type": "banking-psu",
+   "code": 125503,
+   "scheme": "SBI BANKING & PSU DEBT FUND - Direct Plan - Growth",
+   "nav": 3573.8404,
+   "date": "2026-12-29",
+   "r1": 4.91,
+   "r3": 6.99,
+   "r5": 6.25
+  },
+  {
+   "name": "Kotak Banking and PSU Debt Fund",
+   "type": "banking-psu",
+   "code": 123693,
+   "scheme": "Kotak Banking and PSU Debt Fund - Direct Plan - Growth",
+   "nav": 73.297,
+   "date": "2026-12-29",
+   "r1": 4.3,
+   "r3": 6.92,
+   "r5": 6.38
+  },
+  {
+   "name": "SBI Gilt Fund",
+   "type": "gilt",
+   "code": 119707,
+   "scheme": "SBI GILT FUND - Direct Plan - Growth",
+   "nav": 74.028,
+   "date": "2026-12-29",
+   "r1": 5.09,
+   "r3": 6.56,
+   "r5": 6.47
+  },
+  {
+   "name": "Kotak Gilt Fund",
+   "type": "gilt",
+   "code": 119759,
+   "scheme": "Kotak Gilt Fund - Direct Plan - Growth",
+   "nav": 112.6087,
+   "date": "2026-12-24",
+   "r1": 3.68,
+   "r3": 5.49,
+   "r5": 5.63
+  },
+  {
+   "name": "HDFC Credit Risk Fund",
+   "type": "credit-risk",
+   "code": 128051,
+   "scheme": "HDFC Credit Risk Fund - Direct Plan - Growth Option",
+   "nav": 28.6966,
+   "date": "2026-12-29",
+   "r1": 6.68,
+   "r3": 8.0,
+   "r5": 7.11
+  },
+  {
+   "name": "SBI Credit Risk Fund",
+   "type": "credit-risk",
+   "code": 119798,
+   "scheme": "SBI CREDIT RISK FUND - Direct Plan - Growth",
+   "nav": 54.7938,
+   "date": "2026-12-29",
+   "r1": 7.46,
+   "r3": 8.28,
+   "r5": 7.74
+  },
+  {
+   "name": "Kotak Credit Risk Fund",
+   "type": "credit-risk",
+   "code": 119741,
+   "scheme": "Kotak Credit Risk Fund - Direct Plan - Growth",
+   "nav": 36.7641,
+   "date": "2026-12-29",
+   "r1": 6.53,
+   "r3": 8.19,
+   "r5": 6.76
+  }
+ ]
+}

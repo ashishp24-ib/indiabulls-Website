@@ -492,7 +492,7 @@ and <b>18 carat gold is {rs(T[18])} per gram</b> ({rs(T[18] * 10)} per 10 grams)
             '<h3>Gold mutual funds</h3><p class="ds-prose">A gold mutual fund (a fund of funds) puts your money into a Gold ETF, so you can start a SIP without a Demat account. Its expense ratio comes on top of the ETF\'s.</p>' +
             ntable('Gold mutual funds, with returns', ['Fund', '1Y return', '3Y return'], fund_rows, ' ds-table--compact') +
             f'<p class="ds-asof">NAV returns to {G.NAV_DATE} (AMFI); 3Y is a yearly average; funds are Direct, growth. Past returns do not predict future returns. Examples, not a recommendation.</p>' +
-            S.links('Learn more:', [('/etf', 'ETFs'), ('/mutual-fund', 'Mutual funds'), ('/open-demat-account', 'Demat account')]))
+            S.links('Learn more:', [('/etf', 'ETFs'), ('/mutual-funds', 'Mutual funds'), ('/open-demat-account', 'Demat account')]))
 
     out['buy-gold-etf'] = sec('buy-gold-etf', 'How to Buy a Gold ETF Online',
             '<p class="ds-prose">A Gold ETF gives you gold at the market price with no making charge, held in your Demat account and sold on any market day.</p>' + steps_card(ETF_STEPS) +

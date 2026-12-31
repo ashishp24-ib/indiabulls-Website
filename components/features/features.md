@@ -47,3 +47,6 @@ Gallery `docs/components.html`.
 
 ## ds-points
 A flush card of rows, each a headline plus one fact, split by hairlines, with a thumb: `--up` (strengths) thumbs-up in success colour, `--risk` (risks) thumbs-down in warning colour. Show one list at a time behind a chips switch (`data-ds-switch`) with the count in each chip, on web and phone: lists are often uneven, and two columns would leave a ragged gap.
+
+**1.3.0:** a link inside a tile's `h3` covers the whole tile. It has no underline; the tile's border changes on hover. Give such a tile no second link.
+A compact tile may hold an `h3` (a linked name) and a `small` figure; its heading stays at the small size.

@@ -1,0 +1,38 @@
+{
+ "source": "AMFI, via api.mfapi.in",
+ "funds": [
+  {
+   "name": "Nippon India Liquid Fund",
+   "type": "liquid",
+   "code": 118701,
+   "scheme": "Nippon India Liquid Fund - Direct Plan - Growth Option",
+   "nav": 7087.1676,
+   "date": "2026-12-29",
+   "r1": 6.72,
+   "r3": 6.94,
+   "r5": 6.56
+  },
+  {
+   "name": "Kotak Liquid Fund",
+   "type": "liquid",
+   "code": 119766,
+   "scheme": "Kotak Liquid Fund - Direct Plan - Growth",
+   "nav": 5846.4628,
+   "date": "2026-12-29",
+   "r1": 6.66,
+   "r3": 6.9,
+   "r5": 6.52
+  },
+  {
+   "name": "Tata Liquid Fund",
+   "type": "liquid",
+   "code": 119861,
+   "scheme": "Tata Liquid Fund - Direct Plan - Growth Option",
+   "nav": 4568.252,
+   "date": "2026-12-29",
+   "r1": 6.66,
+   "r3": 6.92,
+   "r5": 6.53
+  }
+ ]
+}

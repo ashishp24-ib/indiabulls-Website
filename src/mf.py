@@ -215,7 +215,7 @@ def manager_card(m, opened):
             f'<span>{E(m["name"])}<small>Since {m["since"]}</small></span></span></summary><div class="ds-accordion-body">{body}</div></details>')
 
 
-def returns_widget(name, amounts, factors, against, first_years=3):
+def returns_widget(name, amounts, factors, against, first_years=3, own='This fund'):
     """The app's return calculator: monthly SIP or one-time, an amount slider, the past period, and what it would be worth; then every period in a table.
     factors: {mode: {years: value of each rupee put in}} from the NAV history; the script (initReturns) does only the multiplication.
     against: [(key, bar label, {mode: {years: value per rupee}})], drawn beside the fund as columns of money put in and gain or loss.
@@ -234,7 +234,7 @@ def returns_widget(name, amounts, factors, against, first_years=3):
                       f'<i style="--w:{worth(y) / biggest:.3f}"></i></span>')
     rows = ''.join(f'<tr data-y="{y}"{on if y == first_years else ""}><th scope="row">{y} year{"s" if y > 1 else ""}</th><td class="ds-web-only" data-o="put">{rs(put(y))}</td><td data-o="worth">{rs(worth(y))}</td><td class="ds-web-only">{pair(y)}</td>'
                    f'<td><span class="ds-change ds-change--plain ds-change--{"up" if factors["sip"][y] >= 1 else "down"}" data-o="pct">{pc(y)}</span></td></tr>' for y in years)
-    bars = [('fund', 'This fund', factors)] + against
+    bars = [('fund', own, factors)] + against
     top_value = max(max(put(first_years), put(first_years) * fx['sip'][first_years]) for _, _, fx in bars)
     def column(key, label, fx):
         inv, val = put(first_years), put(first_years) * fx['sip'][first_years]
@@ -404,7 +404,7 @@ def build():
     faq = S.faq_section(qa, f'{short} FAQs')
     closing = '<p class="ds-asof">Mutual fund investments are subject to market risks. Read all scheme related documents carefully before investing.</p>\n'
 
-    crumbs = [('Home', '/'), ('Mutual funds', '/mutual-funds'), (n, None)]
+    crumbs = [('Home', '/'), ('Mutual Funds', '/mutual-funds'), (n, None)]
     ld = json.dumps({'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': title, 'description': desc, 'inLanguage': 'en-IN', 'dateModified': iso},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': t, 'item': S.DOMAIN + (h or f'/mutual-funds/{f["slug"]}')} for k, (t, h) in enumerate(crumbs)]},
@@ -418,7 +418,7 @@ def build():
     hdr = S.header([('/mutual-funds/' + f['slug'], 'S', n, 'Mutual fund'), ('/stock/reliance-industries-ltd', 'R', 'Reliance Industries', 'RELIANCE · NSE')])
     cr = lambda: S.crumbs(crumbs)
     similar = side_rank('PSU funds by 3Y returns', [(short, 'sbin', ret[3], None)] + [(x[0], x[1], x[3], f'/mutual-funds/{slug(x[0])}') for x in f['peers']],
-                        ('/mutual-funds/category/psu', 'See more<span class="ds-sr-only"> PSU funds</span>'))
+                        ('/mutual-funds/category', 'See all categories'))
     more_lists = f'<div class="ds-calculator-more">{similar}</div>'
     main = overview + calc + holdings + analysis + ranking + costs + compare + manager + about + proscons + explore + takeaways + how + faq + closing + more_lists
     # not indexed until the NAV and portfolio feeds are connected: the figures stop at AS_OF and some are stand-ins

@@ -1,0 +1,26 @@
+{
+ "source": "Kuvera fund data via mf.captnemo.in, looked up by ISIN",
+ "funds": {
+  "118701": {
+   "isin": "INF204K01ZH0",
+   "risk": "Moderate Risk",
+   "expense": 0.2,
+   "expense_date": "2026-11-30",
+   "size_cr": 44504.5
+  },
+  "119766": {
+   "isin": "INF174K01NE8",
+   "risk": "Moderate Risk",
+   "expense": 0.15,
+   "expense_date": "2026-11-30",
+   "size_cr": 51419.0
+  },
+  "119861": {
+   "isin": "INF277K01YE6",
+   "risk": "Low to Moderate Risk",
+   "expense": 0.18,
+   "expense_date": "2026-11-30",
+   "size_cr": 32078.5
+  }
+ }
+}

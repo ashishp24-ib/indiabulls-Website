@@ -348,6 +348,8 @@ def write():
     ip, ipnames = ipo.write()
     import mf   # Mutual fund details page; facts in src/mf_data.py, NAV history in src/mf_nav.json
     mn, mfnames = mf.write()
+    import mf_category   # Mutual fund category pages; returns in src/mf_category_nav.json
+    mc, mcnames = mf_category.write()
     import markets   # Market list pages (top gainers, top losers): one template, lists in src/markets_data.py
     mk, mknames = markets.write()
     import calculators   # Calculators: the hub and a page for each calculator built so far; the arithmetic is src/calc_engine.py, the words src/calc_content.py
@@ -356,7 +358,7 @@ def write():
     g, gnames = gold_pages.write()
     import silver_pages   # Silver Rate Today: the gold pages' layout for silver (the India page, the 15 priced cities and the states)
     sv, snames = silver_pages.write()
-    return n + m + d + pr + ip + mn + mk + c + g + sv, stock_names + ind_names + dnames + pnames + ipnames + mfnames + mknames + cnames + gnames + snames
+    return n + m + d + pr + ip + mn + mc + mk + c + g + sv, stock_names + ind_names + dnames + pnames + ipnames + mfnames + mcnames + mknames + cnames + gnames + snames
 
 
 if __name__ == '__main__':

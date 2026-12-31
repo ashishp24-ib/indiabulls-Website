@@ -1,0 +1,938 @@
+{
+ "/mutual-funds/index-funds": [
+  [
+   "index funds",
+   "22,200"
+  ],
+  [
+   "best index funds",
+   "2,900"
+  ],
+  [
+   "index mutual funds",
+   "2,400"
+  ],
+  [
+   "best index mutual funds",
+   "390"
+  ],
+  [
+   "top index mutual funds",
+   "260"
+  ],
+  [
+   "top performing index funds",
+   "170"
+  ],
+  [
+   "best performing index mutual funds",
+   "20"
+  ]
+ ],
+ "/mutual-funds/equity-funds/elss-funds": [
+  [
+   "elss mutual funds",
+   "6,600"
+  ],
+  [
+   "elss funds",
+   "4,400"
+  ],
+  [
+   "tax saving mutual funds",
+   "1,600"
+  ],
+  [
+   "best elss funds",
+   "880"
+  ],
+  [
+   "best elss mutual funds",
+   "1,600"
+  ],
+  [
+   "elss tax saver fund",
+   "2,400"
+  ],
+  [
+   "top elss mutual funds",
+   "140"
+  ],
+  [
+   "best performing elss mutual funds",
+   "70"
+  ]
+ ],
+ "/mutual-funds/equity-funds/small-cap-funds": [
+  [
+   "best small cap mutual funds",
+   "14,800"
+  ],
+  [
+   "small cap mutual funds",
+   "9,900"
+  ],
+  [
+   "best small cap funds",
+   "5,400"
+  ],
+  [
+   "top small cap mutual funds",
+   "2,400"
+  ],
+  [
+   "small cap funds",
+   "2,400"
+  ],
+  [
+   "small cap mf",
+   "9,900"
+  ],
+  [
+   "best performing small cap mutual funds",
+   "480"
+  ]
+ ],
+ "/mutual-funds/equity-funds/mid-cap-funds": [
+  [
+   "best mid cap mutual funds",
+   "14,800"
+  ],
+  [
+   "mid cap mutual funds",
+   "5,400"
+  ],
+  [
+   "mid cap mf",
+   "5,400"
+  ],
+  [
+   "mid cap funds",
+   "3,600"
+  ],
+  [
+   "top mid cap mutual funds",
+   "2,400"
+  ],
+  [
+   "best mid cap funds",
+   "1,900"
+  ],
+  [
+   "best performing mid cap mutual funds",
+   "390"
+  ]
+ ],
+ "/mutual-funds/debt-funds": [
+  [
+   "debt funds",
+   "9,900"
+  ],
+  [
+   "debt mutual funds",
+   "9,900"
+  ],
+  [
+   "debt mf",
+   "9,900"
+  ],
+  [
+   "best debt mutual funds",
+   "4,400"
+  ],
+  [
+   "best debt funds",
+   "2,400"
+  ],
+  [
+   "best performing debt mutual funds",
+   "140"
+  ],
+  [
+   "top debt mutual funds",
+   "720"
+  ]
+ ],
+ "/mutual-funds/equity-funds/large-cap-funds": [
+  [
+   "large cap mutual funds",
+   "6,600"
+  ],
+  [
+   "large cap mf",
+   "6,600"
+  ],
+  [
+   "best large cap mutual funds",
+   "6,600"
+  ],
+  [
+   "top large cap mutual funds",
+   "1,300"
+  ],
+  [
+   "large cap funds",
+   "880"
+  ],
+  [
+   "best large cap funds",
+   "880"
+  ],
+  [
+   "best performing large cap mutual funds",
+   "260"
+  ]
+ ],
+ "/mutual-funds/hybrid-funds/arbitrage-funds": [
+  [
+   "arbitrage funds",
+   "18,100"
+  ],
+  [
+   "best arbitrage funds",
+   "2,900"
+  ],
+  [
+   "arbitrage mutual funds",
+   "1,300"
+  ],
+  [
+   "best arbitrage mutual funds",
+   "210"
+  ],
+  [
+   "arbitrage mf",
+   "70"
+  ]
+ ],
+ "/mutual-funds/debt-funds/liquid-funds": [
+  [
+   "liquid funds",
+   "14,800"
+  ],
+  [
+   "best liquid funds",
+   "5,400"
+  ],
+  [
+   "liquid mutual funds",
+   "5,400"
+  ],
+  [
+   "liquid mf",
+   "5,400"
+  ],
+  [
+   "best liquid mutual funds",
+   "1,000"
+  ],
+  [
+   "top liquid funds",
+   "590"
+  ],
+  [
+   "top liquid mutual funds",
+   "90"
+  ],
+  [
+   "best performing liquid mutual funds",
+   "30"
+  ]
+ ],
+ "/mutual-funds/equity-funds/multi-cap-funds": [
+  [
+   "multi cap funds",
+   "6,600"
+  ],
+  [
+   "best multi cap funds",
+   "5,400"
+  ],
+  [
+   "best multi cap mutual funds",
+   "2,900"
+  ],
+  [
+   "multi cap mutual funds",
+   "1,600"
+  ],
+  [
+   "multi cap mf",
+   "1,600"
+  ],
+  [
+   "top multi cap mutual funds",
+   "480"
+  ],
+  [
+   "best performing multi cap mutual funds",
+   "70"
+  ]
+ ],
+ "/mutual-funds/hybrid-funds/dynamic-asset-allocation-funds": [
+  [
+   "balanced advantage funds",
+   "4,400"
+  ],
+  [
+   "best balanced advantage funds",
+   "2,400"
+  ],
+  [
+   "dynamic asset allocation funds",
+   "1,300"
+  ],
+  [
+   "best dynamic asset allocation funds",
+   "210"
+  ],
+  [
+   "balanced advantage mutual funds",
+   "90"
+  ],
+  [
+   "dynamic asset allocation mutual funds",
+   "70"
+  ],
+  [
+   "dsp dynamic allocation fund",
+   "10"
+  ]
+ ],
+ "/mutual-funds/equity-funds": [
+  [
+   "equity mutual funds",
+   "4,400"
+  ],
+  [
+   "equity mf",
+   "4,400"
+  ],
+  [
+   "equity funds",
+   "4,400"
+  ],
+  [
+   "best equity mutual funds",
+   "1,900"
+  ],
+  [
+   "top equity mutual funds",
+   "1,900"
+  ],
+  [
+   "best equity funds",
+   "260"
+  ],
+  [
+   "best performing equity mutual funds",
+   "140"
+  ]
+ ],
+ "/mutual-funds/etfs-funds": [
+  [
+   "best etf to invest",
+   "6,600"
+  ],
+  [
+   "best etf funds",
+   "720"
+  ],
+  [
+   "best etf",
+   "3,600"
+  ],
+  [
+   "best etf to buy now",
+   "320"
+  ],
+  [
+   "best etfs to invest in",
+   "170"
+  ]
+ ],
+ "/mutual-funds/hybrid-funds/multi-asset-allocation-funds": [
+  [
+   "multi asset allocation fund",
+   "8,100"
+  ],
+  [
+   "best multi asset mutual funds",
+   "1,300"
+  ],
+  [
+   "multi allocation fund",
+   "320"
+  ],
+  [
+   "multi asset allocation funds",
+   "880"
+  ],
+  [
+   "multi asset allocation mutual funds",
+   "90"
+  ]
+ ],
+ "/mutual-funds/debt-funds/gilt-funds": [
+  [
+   "gilt funds",
+   "2,900"
+  ],
+  [
+   "gilt mutual funds",
+   "260"
+  ],
+  [
+   "best gilt funds",
+   "210"
+  ],
+  [
+   "best gilt mutual funds",
+   "40"
+  ],
+  [
+   "best performing gilt funds",
+   "10"
+  ]
+ ],
+ "/mutual-funds/equity-funds/contra-funds": [
+  [
+   "contra funds",
+   "2,900"
+  ],
+  [
+   "contra mutual funds",
+   "390"
+  ],
+  [
+   "best contra funds",
+   "480"
+  ],
+  [
+   "best contra mutual funds",
+   "110"
+  ],
+  [
+   "contra mf",
+   "30"
+  ]
+ ],
+ "/mutual-funds/equity-funds/thematic-funds": [
+  [
+   "thematic funds",
+   "2,400"
+  ],
+  [
+   "thematic mutual funds",
+   "720"
+  ]
+ ],
+ "/mutual-funds/hybrid-funds": [
+  [
+   "hybrid mutual funds",
+   "3,600"
+  ],
+  [
+   "hybrid funds",
+   "2,900"
+  ],
+  [
+   "best hybrid mutual funds",
+   "2,400"
+  ],
+  [
+   "best hybrid funds",
+   "880"
+  ],
+  [
+   "top hybrid mutual funds",
+   "320"
+  ]
+ ],
+ "/mutual-funds/debt-funds/banking-and-psu-funds": [
+  [
+   "psu mutual funds",
+   "720"
+  ],
+  [
+   "psu funds",
+   "880"
+  ],
+  [
+   "best psu mutual funds",
+   "390"
+  ],
+  [
+   "best banking mutual funds",
+   "260"
+  ],
+  [
+   "best psu funds",
+   "110"
+  ],
+  [
+   "banking funds",
+   "170"
+  ],
+  [
+   "best banking funds",
+   "50"
+  ],
+  [
+   "banking and psu mutual funds",
+   "10"
+  ]
+ ],
+ "/mutual-funds/debt-funds/overnight-funds": [
+  [
+   "overnight funds",
+   "2,900"
+  ],
+  [
+   "best overnight funds",
+   "480"
+  ],
+  [
+   "overnight mutual funds",
+   "590"
+  ],
+  [
+   "best overnight mutual funds",
+   "50"
+  ],
+  [
+   "top overnight mutual funds",
+   "10"
+  ]
+ ],
+ "/mutual-funds/childrens-funds": [
+  [
+   "childrens mutual funds",
+   "4,400"
+  ],
+  [
+   "childrens funds",
+   "90"
+  ],
+  [
+   "best mutual funds for minors",
+   "10"
+  ]
+ ],
+ "/mutual-funds/equity-funds/large-and-midcap-funds": [
+  [
+   "best large and midcap fund",
+   "2,400"
+  ],
+  [
+   "large and mid cap fund",
+   "1,300"
+  ],
+  [
+   "best large and mid cap fund",
+   "480"
+  ],
+  [
+   "large & mid cap funds",
+   "390"
+  ],
+  [
+   "best large & mid cap funds",
+   "210"
+  ],
+  [
+   "best large & mid cap mutual funds",
+   "110"
+  ],
+  [
+   "large & mid cap mutual funds",
+   "90"
+  ]
+ ],
+ "/mutual-funds/hybrid-funds/aggressive-funds": [
+  [
+   "aggressive hybrid funds",
+   "2,400"
+  ],
+  [
+   "best aggressive hybrid funds",
+   "1,000"
+  ],
+  [
+   "aggressive hybrid mutual funds",
+   "590"
+  ],
+  [
+   "best aggressive hybrid mutual funds",
+   "260"
+  ]
+ ],
+ "/mutual-funds/equity-funds/dividend-yield-funds": [
+  [
+   "dividend yield funds",
+   "1,000"
+  ],
+  [
+   "dividend yield mutual funds",
+   "590"
+  ],
+  [
+   "best dividend yield mutual funds",
+   "260"
+  ],
+  [
+   "top dividend yield mutual funds",
+   "110"
+  ],
+  [
+   "best dividend yield funds",
+   "170"
+  ]
+ ],
+ "/mutual-funds/equity-funds/value-funds": [
+  [
+   "value funds",
+   "1,900"
+  ],
+  [
+   "best value funds",
+   "590"
+  ],
+  [
+   "value mutual funds",
+   "720"
+  ],
+  [
+   "best value mutual funds",
+   "390"
+  ],
+  [
+   "top value mutual funds",
+   "390"
+  ],
+  [
+   "best performing value mutual funds",
+   "10"
+  ]
+ ],
+ "/mutual-funds/debt-funds/ultra-short-term-funds": [
+  [
+   "ultra short term funds",
+   "1,000"
+  ],
+  [
+   "best ultra short term funds",
+   "390"
+  ],
+  [
+   "ultra short duration fund",
+   "720"
+  ],
+  [
+   "ultra short term mutual funds",
+   "210"
+  ],
+  [
+   "best ultra short duration fund",
+   "110"
+  ],
+  [
+   "best ultra short term mutual funds",
+   "110"
+  ]
+ ],
+ "/mutual-funds/hybrid-funds/conservative-funds": [
+  [
+   "conservative hybrid funds",
+   "1,600"
+  ],
+  [
+   "best conservative hybrid fund",
+   "480"
+  ],
+  [
+   "conservative mutual funds",
+   "110"
+  ],
+  [
+   "conservative hybrid mutual funds",
+   "210"
+  ],
+  [
+   "best conservative mutual funds",
+   "40"
+  ],
+  [
+   "best conservative hybrid mutual funds",
+   "90"
+  ]
+ ],
+ "/mutual-funds/debt-funds/corporate-bond-funds": [
+  [
+   "corporate bond funds",
+   "1,300"
+  ],
+  [
+   "best corporate bond funds",
+   "390"
+  ],
+  [
+   "corporate bond mutual funds",
+   "590"
+  ],
+  [
+   "best corporate bond mutual funds",
+   "110"
+  ],
+  [
+   "top corporate bond mutual funds",
+   "20"
+  ]
+ ],
+ "/mutual-funds/debt-funds/credit-risk-funds": [
+  [
+   "credit risk funds",
+   "1,300"
+  ],
+  [
+   "credit risk mutual funds",
+   "210"
+  ],
+  [
+   "best credit risk funds",
+   "210"
+  ],
+  [
+   "best credit risk mutual funds",
+   "40"
+  ],
+  [
+   "top credit risk fund",
+   "40"
+  ]
+ ],
+ "/mutual-funds/equity-funds/flexi-cap-funds": [
+  [
+   "flexi cap funds",
+   "18,100"
+  ],
+  [
+   "best flexi cap fund",
+   "9,900"
+  ],
+  [
+   "flexi cap",
+   "2,400"
+  ]
+ ],
+ "/mutual-funds/equity-funds/focused-funds": [
+  [
+   "focused funds",
+   "1,000"
+  ],
+  [
+   "focused mutual fund",
+   "260"
+  ],
+  [
+   "focused mf",
+   "20"
+  ]
+ ],
+ "/mutual-funds/debt-funds/dynamic-funds": [
+  [
+   "dynamic bond funds",
+   "720"
+  ],
+  [
+   "best dynamic bond funds",
+   "110"
+  ],
+  [
+   "dynamic bond mutual funds",
+   "40"
+  ],
+  [
+   "best dynamic bond funds india",
+   "50"
+  ]
+ ],
+ "/mutual-funds/retirement-funds": [
+  [
+   "best retirement mutual fund",
+   "390"
+  ],
+  [
+   "best retirement fund",
+   "170"
+  ],
+  [
+   "best retirement mutual funds in india",
+   "110"
+  ],
+  [
+   "best retirement funds to invest",
+   "10"
+  ]
+ ],
+ "/mutual-funds/debt-funds/low-duration-funds": [
+  [
+   "low duration funds",
+   "720"
+  ],
+  [
+   "best low duration funds",
+   "210"
+  ],
+  [
+   "low duration mutual funds",
+   "90"
+  ],
+  [
+   "top low duration mutual funds",
+   "10"
+  ],
+  [
+   "best low duration mutual funds",
+   "40"
+  ]
+ ],
+ "/mutual-funds/hybrid-funds/equity-savings-funds": [
+  [
+   "equity savings funds",
+   "590"
+  ],
+  [
+   "equity saving scheme",
+   "140"
+  ],
+  [
+   "equity savings mutual funds",
+   "170"
+  ],
+  [
+   "best equity savings funds",
+   "50"
+  ]
+ ],
+ "/mutual-funds/equity-funds/sectoral-funds": [
+  [
+   "sectoral mutual funds",
+   "590"
+  ],
+  [
+   "sectoral funds",
+   "720"
+  ],
+  [
+   "best sectoral mutual funds",
+   "320"
+  ],
+  [
+   "best thematic mutual funds",
+   "480"
+  ]
+ ],
+ "/mutual-funds/debt-funds/money-market-funds": [
+  [
+   "best money market fund",
+   "390"
+  ],
+  [
+   "best money market funds today",
+   "10"
+  ],
+  [
+   "best money market funds in india",
+   "90"
+  ],
+  [
+   "top performing money market funds",
+   "10"
+  ]
+ ],
+ "/mutual-funds/fund-of-funds": [
+  [
+   "best fund of funds in india",
+   "170"
+  ],
+  [
+   "best fund of funds",
+   "40"
+  ],
+  [
+   "top fund of funds",
+   "10"
+  ]
+ ],
+ "/mutual-funds/debt-funds/medium-duration-funds": [
+  [
+   "medium duration funds",
+   "140"
+  ],
+  [
+   "medium duration mutual funds",
+   "50"
+  ]
+ ],
+ "/mutual-funds/debt-funds/floater-funds": [
+  [
+   "floater funds",
+   "70"
+  ],
+  [
+   "floater mutual funds",
+   "10"
+  ],
+  [
+   "best floater fund",
+   "10"
+  ]
+ ],
+ "/mutual-funds/passive-elss-funds": [
+  [
+   "passive elss funds",
+   "10"
+  ],
+  [
+   "passive elss fund",
+   "10"
+  ],
+  [
+   "best passive elss funds",
+   "10"
+  ],
+  [
+   "passive elss mutual funds",
+   "10"
+  ],
+  [
+   "passive elss funds list",
+   "10"
+  ]
+ ],
+ "/mutual-funds/debt-funds/gilt-fund-with-10-year-constant-duration": [
+  [
+   "gilt fund with 10 year constant duration",
+   "20"
+  ],
+  [
+   "10 year constant maturity gilt fund",
+   "10"
+  ]
+ ],
+ "/mutual-funds/debt-funds/long-duration-funds": [
+  [
+   "long duration funds",
+   "90"
+  ],
+  [
+   "long duration mutual funds",
+   "20"
+  ],
+  [
+   "long term mutual funds to invest",
+   "320"
+  ]
+ ]
+}

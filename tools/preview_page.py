@@ -50,8 +50,49 @@ def stat(label, value): return f'<div class="ds-stat"><dt>{E(label)}</dt><dd><sp
 
 KINDS = {'existing': 'Existing', 'new': 'New'}
 # a page of page_plan.tsv that is built here: its priority number in the list -> our address
-BUILT = {'3': '/mutual-funds/sbi-psu-direct-plan-growth/', '45': '/market-movers/top-gainers/', '46': '/market-movers/top-losers/', '47': '/market-movers/most-traded/',
+BUILT = {'2': '/mutual-funds/debt-funds/', '280': '/mutual-funds/debt-funds/liquid-funds/', '273': '/mutual-funds/index-funds/', '3': '/mutual-funds/sbi-psu-direct-plan-growth/', '45': '/market-movers/top-gainers/', '46': '/market-movers/top-losers/', '47': '/market-movers/most-traded/',
          '48': '/market-movers/52-week-high/', '127': '/indices/'}
+# the mutual fund category pages (src/mf_content.py)
+BUILT.update({
+    '274': '/mutual-funds/equity-funds/elss-funds/',
+    '275': '/mutual-funds/equity-funds/small-cap-funds/',
+    '276': '/mutual-funds/equity-funds/mid-cap-funds/',
+    '278': '/mutual-funds/equity-funds/large-cap-funds/',
+    '279': '/mutual-funds/hybrid-funds/arbitrage-funds/',
+    '281': '/mutual-funds/equity-funds/multi-cap-funds/',
+    '282': '/mutual-funds/hybrid-funds/dynamic-asset-allocation-funds/',
+    '283': '/mutual-funds/equity-funds/',
+    '284': '/mutual-funds/etfs-funds/',
+    '285': '/mutual-funds/hybrid-funds/multi-asset-allocation-funds/',
+    '286': '/mutual-funds/debt-funds/gilt-funds/',
+    '287': '/mutual-funds/equity-funds/contra-funds/',
+    '288': '/mutual-funds/equity-funds/thematic-funds/',
+    '289': '/mutual-funds/hybrid-funds/',
+    '290': '/mutual-funds/debt-funds/banking-and-psu-funds/',
+    '291': '/mutual-funds/debt-funds/overnight-funds/',
+    '292': '/mutual-funds/childrens-funds/',
+    '293': '/mutual-funds/equity-funds/large-and-midcap-funds/',
+    '294': '/mutual-funds/hybrid-funds/aggressive-funds/',
+    '295': '/mutual-funds/equity-funds/dividend-yield-funds/',
+    '296': '/mutual-funds/equity-funds/value-funds/',
+    '297': '/mutual-funds/debt-funds/ultra-short-term-funds/',
+    '298': '/mutual-funds/hybrid-funds/conservative-funds/',
+    '299': '/mutual-funds/debt-funds/corporate-bond-funds/',
+    '300': '/mutual-funds/debt-funds/credit-risk-funds/',
+    '301': '/mutual-funds/equity-funds/flexi-cap-funds/',
+    '302': '/mutual-funds/equity-funds/focused-funds/',
+    '303': '/mutual-funds/debt-funds/dynamic-funds/',
+    '304': '/mutual-funds/retirement-funds/',
+    '305': '/mutual-funds/debt-funds/low-duration-funds/',
+    '306': '/mutual-funds/hybrid-funds/equity-savings-funds/',
+    '307': '/mutual-funds/equity-funds/sectoral-funds/',
+    '308': '/mutual-funds/debt-funds/money-market-funds/',
+    '309': '/mutual-funds/fund-of-funds/',
+    '310': '/mutual-funds/debt-funds/medium-duration-funds/',
+    '311': '/mutual-funds/debt-funds/floater-funds/',
+    '312': '/mutual-funds/passive-elss-funds/',
+    '313': '/mutual-funds/debt-funds/gilt-fund-with-10-year-constant-duration/',
+    '314': '/mutual-funds/debt-funds/long-duration-funds/'})
 PLAN_GROUPS = ['High and medium search traffic', 'Low search volume', 'Trust, brand and platform', 'Mutual fund category pages']
 
 
