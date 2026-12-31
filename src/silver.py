@@ -385,7 +385,7 @@ and <b>800 silver is {r2(T['800'])} per gram</b> ({rs(f['kg']['800'])} per kg). 
             '<h3>Silver ETFs on NSE</h3>'
             f'<p class="ds-prose">A Silver ETF is a fund whose units are backed by silver. Several fund houses list one on NSE, such as {ETF_NAMES}. Compare their expense ratios and how closely each tracks the silver price in the fund\'s factsheet. Examples, not a recommendation.</p>'
             '<h3>Silver mutual funds</h3><p class="ds-prose">A silver mutual fund (a fund of funds) puts your money into a Silver ETF, so you can start a SIP without a Demat account. Its expense ratio comes on top of the ETF\'s.</p>' +
-            S.links('Learn more:', [('/etf', 'ETFs'), ('/mutual-fund', 'Mutual funds'), ('/open-demat-account', 'Demat account')]))
+            S.links('Learn more:', [('/etf', 'ETFs'), ('/mutual-funds', 'Mutual funds'), ('/open-demat-account', 'Demat account')]))
     out['buy-silver-etf'] = sec('buy-silver-etf', 'How to Buy a Silver ETF Online',
             '<p class="ds-prose">A Silver ETF gives you silver at the market price with no making charge, held in your Demat account and sold on any market day.</p>' + steps_card(ETF_STEPS) +
             S.links('Next:', [('/open-demat-account', 'Open a free Demat account'), ('#invest-silver', 'Compare ways to own silver')]))

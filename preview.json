@@ -165,10 +165,10 @@
     },
     {
       "title": "Mutual funds",
-      "note": "The mutual fund details page.",
+      "note": "Fund categories, category pages and the fund details page.",
       "auto": "/mutual-funds",
       "icon": "pie-chart",
-      "page_note": "Fund details page"
+      "page_note": "Mutual fund page"
     }
   ],
   "subtitle": "every page",

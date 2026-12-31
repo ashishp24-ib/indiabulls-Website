@@ -1,0 +1,134 @@
+No.,Group,Page,Address,Monthly searches (main keyword),From,Status
+1,Landing and tools,Mutual Funds landing page,/mutual-funds,,Page plan,Not built
+2,Landing and tools,MF screener,/mutual-funds/screener,,Page plan,Not built
+3,Landing and tools,Fund comparison,/mutual-funds/scheme-comparison,,Page plan,Not built
+4,Landing and tools,NFO page,/mutual-funds/nfo,,Page plan,Not built
+5,Landing and tools,Fund house list,/mutual-funds/amc,,Page plan,Not built
+6,Categories list,All mutual fund categories,/mutual-funds/category,,Page plan,"Built, not pushed"
+7,"Index, ETF and others",Index Mutual Funds,/mutual-funds/index-funds,"22,200",Your sheet,"Built, not pushed"
+8,Equity,ELSS Mutual Funds,/mutual-funds/equity-funds/elss-funds,"6,600",Your sheet,"Built, not pushed"
+9,Equity,Small Cap Mutual Funds,/mutual-funds/equity-funds/small-cap-funds,"14,800",Your sheet,"Built, not pushed"
+10,Equity,Mid Cap Mutual Funds,/mutual-funds/equity-funds/mid-cap-funds,"14,800",Your sheet,"Built, not pushed"
+11,Debt,Debt Mutual Funds,/mutual-funds/debt-funds,"9,900",Your sheet,"Built, not pushed"
+12,Equity,Large Cap Mutual Funds,/mutual-funds/equity-funds/large-cap-funds,"6,600",Your sheet,"Built, not pushed"
+13,Hybrid,Arbitrage Mutual Funds,/mutual-funds/hybrid-funds/arbitrage-funds,"18,100",Your sheet,"Built, not pushed"
+14,Debt,Liquid Mutual Funds,/mutual-funds/debt-funds/liquid-funds,"14,800",Your sheet,"Built, not pushed"
+15,Equity,Multi Cap Funds,/mutual-funds/equity-funds/multi-cap-funds,"6,600",Your sheet,"Built, not pushed"
+16,Hybrid,Dynamic Asset Allocation or Balanced Advantage Fund,/mutual-funds/hybrid-funds/dynamic-asset-allocation-funds,"4,400",Your sheet,"Built, not pushed"
+17,Equity,Equity Funds,/mutual-funds/equity-funds,"4,400",Your sheet,"Built, not pushed"
+18,"Index, ETF and others",Best Exchange Traded Funds to Invest,/mutual-funds/etfs-funds,"6,600",Your sheet,"Built, not pushed"
+19,Hybrid,Multi Asset Allocation Mutual Funds,/mutual-funds/hybrid-funds/multi-asset-allocation-funds,"8,100",Your sheet,"Built, not pushed"
+20,Debt,Gilt Mutual Funds,/mutual-funds/debt-funds/gilt-funds,"2,900",Your sheet,"Built, not pushed"
+21,Equity,Contra Mutual Funds,/mutual-funds/equity-funds/contra-funds,"2,900",Your sheet,"Built, not pushed"
+22,Equity,Thematic Mutual Funds,/mutual-funds/equity-funds/thematic-funds,"2,400",Your sheet,"Built, not pushed"
+23,Hybrid,Hybrid Mutual Funds,/mutual-funds/hybrid-funds,"3,600",Your sheet,"Built, not pushed"
+24,Debt,Banking and PSU Mutual Funds,/mutual-funds/debt-funds/banking-and-psu-funds,720,Your sheet,"Built, not pushed"
+25,Debt,Overnight Mutual Funds,/mutual-funds/debt-funds/overnight-funds,"2,900",Your sheet,"Built, not pushed"
+26,"Index, ETF and others",Childrens Mutual Funds List,/mutual-funds/childrens-funds,"4,400",Your sheet,"Built, not pushed"
+27,Equity,Large & Mid Cap Funds,/mutual-funds/equity-funds/large-and-midcap-funds,"2,400",Your sheet,"Built, not pushed"
+28,Hybrid,Aggressive Hybrid Mutual Funds,/mutual-funds/hybrid-funds/aggressive-funds,"2,400",Your sheet,"Built, not pushed"
+29,Equity,Dividend Yield Mutual Funds,/mutual-funds/equity-funds/dividend-yield-funds,"1,000",Your sheet,"Built, not pushed"
+30,Equity,Value Funds,/mutual-funds/equity-funds/value-funds,"1,900",Your sheet,"Built, not pushed"
+31,Debt,Ultra Short Term Mutual Funds,/mutual-funds/debt-funds/ultra-short-term-funds,"1,000",Your sheet,"Built, not pushed"
+32,Hybrid,Conservative Hybrid Mutual Funds,/mutual-funds/hybrid-funds/conservative-funds,"1,600",Your sheet,"Built, not pushed"
+33,Debt,Corporate Bond Mutual Funds,/mutual-funds/debt-funds/corporate-bond-funds,"1,300",Your sheet,"Built, not pushed"
+34,Debt,Credit Risk Debt Mutual Funds,/mutual-funds/debt-funds/credit-risk-funds,"1,300",Your sheet,"Built, not pushed"
+35,Equity,Flexi Cap Funds,/mutual-funds/equity-funds/flexi-cap-funds,"18,100",Your sheet,"Built, not pushed"
+36,Equity,Focused Funds,/mutual-funds/equity-funds/focused-funds,"1,000",Your sheet,"Built, not pushed"
+37,Debt,Dynamic Bond Mutual Funds,/mutual-funds/debt-funds/dynamic-funds,720,Your sheet,"Built, not pushed"
+38,"Index, ETF and others",Best Retirement Mutual Fund,/mutual-funds/retirement-funds,390,Your sheet,"Built, not pushed"
+39,Debt,Low Duration Mutual Funds,/mutual-funds/debt-funds/low-duration-funds,720,Your sheet,"Built, not pushed"
+40,Hybrid,Equity Savings Mutual Funds,/mutual-funds/hybrid-funds/equity-savings-funds,590,Your sheet,"Built, not pushed"
+41,Equity,Sectoral Mutual Funds,/mutual-funds/equity-funds/sectoral-funds,590,Your sheet,"Built, not pushed"
+42,Debt,Best Money Market Mutual Funds,/mutual-funds/debt-funds/money-market-funds,390,Your sheet,"Built, not pushed"
+43,"Index, ETF and others",Best Fund of Funds in India,/mutual-funds/fund-of-funds,170,Your sheet,"Built, not pushed"
+44,Debt,Medium Duration Funds,/mutual-funds/debt-funds/medium-duration-funds,140,Your sheet,"Built, not pushed"
+45,Debt,Floater Mutual Funds,/mutual-funds/debt-funds/floater-funds,70,Your sheet,"Built, not pushed"
+46,"Index, ETF and others",Passive ELSS Funds,/mutual-funds/passive-elss-funds,10,Your sheet,"Built, not pushed"
+47,Debt,Gilt Fund with 10 Year Constant Duration,/mutual-funds/debt-funds/gilt-fund-with-10-year-constant-duration,20,Your sheet,"Built, not pushed"
+48,Debt,Long Duration Funds,/mutual-funds/debt-funds/long-duration-funds,90,Your sheet,"Built, not pushed"
+49,Extra categories,Short Duration Funds,/mutual-funds/debt-funds/short-duration-funds,,Suggested,"Built, not pushed"
+50,Extra categories,Medium to Long Duration Funds,/mutual-funds/debt-funds/medium-to-long-duration-funds,,Suggested,"Built, not pushed"
+51,Extra categories,Target Maturity Funds,/mutual-funds/debt-funds/target-maturity-funds,,Suggested,"Built, not pushed"
+52,Extra categories,Sectoral Debt Funds,/mutual-funds/debt-funds/sectoral-debt-funds,,Suggested,"Built, not pushed"
+53,Extra categories,Gold Funds,/mutual-funds/commodity-funds/gold-funds,,Suggested,"Built, not pushed"
+54,Extra categories,Silver Funds,/mutual-funds/commodity-funds/silver-funds,,Suggested,"Built, not pushed"
+55,Extra categories,Balanced Hybrid Funds,/mutual-funds/hybrid-funds/balanced-hybrid-funds,,Suggested,"Built, not pushed"
+56,Extra categories,International Funds,/mutual-funds/equity-funds/international-funds,,Suggested,"Built, not pushed"
+57,Extra categories,Life Cycle Funds,/mutual-funds/life-cycle-funds,,Suggested,"Built, not pushed"
+58,Extra categories,Infrastructure Funds,/mutual-funds/equity-funds/infrastructure-funds,,Suggested,"Built, not pushed"
+59,Extra categories,PSU Funds,/mutual-funds/equity-funds/psu-funds,,Suggested,"Built, not pushed"
+60,Extra categories,Energy Funds,/mutual-funds/equity-funds/energy-funds,,Suggested,"Built, not pushed"
+61,Extra categories,Consumption Funds,/mutual-funds/equity-funds/consumption-funds,,Suggested,"Built, not pushed"
+62,Extra categories,Banking Funds,/mutual-funds/equity-funds/banking-funds,,Suggested,"Built, not pushed"
+63,Extra categories,Technology Funds,/mutual-funds/equity-funds/technology-funds,,Suggested,"Built, not pushed"
+64,Collections,Best Mutual Funds,/mutual-funds/best-mutual-funds,,Suggested,"Built, not pushed"
+65,Collections,Best SIP Funds,/mutual-funds/best-sip-funds,,Suggested,"Built, not pushed"
+66,Collections,Best Nifty 50 Index Funds,/mutual-funds/index-funds/nifty-50-index-funds,,Suggested,"Built, not pushed"
+67,Collections,SIP from Rs 100 and Rs 500,/mutual-funds/sip-from-500,,Suggested,"Built, not pushed"
+68,Collections,Mutual Funds for Beginners,/mutual-funds/mutual-funds-for-beginners,,Suggested,"Built, not pushed"
+69,Collections,Low Risk Mutual Funds,/mutual-funds/low-risk-funds,,Suggested,"Built, not pushed"
+70,Collections,Moderate Risk Mutual Funds,/mutual-funds/moderate-risk-funds,,Suggested,"Built, not pushed"
+71,Collections,High Risk and High Return Funds,/mutual-funds/high-risk-funds,,Suggested,"Built, not pushed"
+72,Collections,Momentum Funds,/mutual-funds/momentum-funds,,Suggested,"Built, not pushed"
+73,Fund houses,SBI Mutual Fund,/mutual-funds/amc/sbi-mutual-fund,,Page plan,Not built
+74,Fund houses,HDFC Mutual Fund,/mutual-funds/amc/hdfc-mutual-fund,,Page plan,Not built
+75,Fund houses,ICICI Prudential Mutual Fund,/mutual-funds/amc/icici-prudential-mutual-fund,,Page plan,Not built
+76,Fund houses,Nippon India Mutual Fund,/mutual-funds/amc/nippon-india-mutual-fund,,Page plan,Not built
+77,Fund houses,Kotak Mahindra Mutual Fund,/mutual-funds/amc/kotak-mahindra-mutual-fund,,Page plan,Not built
+78,Fund houses,Axis Mutual Fund,/mutual-funds/amc/axis-mutual-fund,,Page plan,Not built
+79,Fund houses,360 ONE Mutual Fund,/mutual-funds/amc/360-one-mutual-fund,,Page plan,Not built
+80,Fund houses,Abakkus Mutual Fund,/mutual-funds/amc/abakkus-mutual-fund,,Page plan,Not built
+81,Fund houses,Aditya Birla Sun Life Mutual Fund,/mutual-funds/amc/aditya-birla-sun-life-mutual-fund,,Page plan,Not built
+82,Fund houses,AlphaGrep Mutual Fund,/mutual-funds/amc/alphagrep-mutual-fund,,Page plan,Not built
+83,Fund houses,ASK Mutual Fund,/mutual-funds/amc/ask-mutual-fund,,Page plan,Not built
+84,Fund houses,Bajaj Finserv Mutual Fund,/mutual-funds/amc/bajaj-finserv-mutual-fund,,Page plan,Not built
+85,Fund houses,Bandhan Mutual Fund,/mutual-funds/amc/bandhan-mutual-fund,,Page plan,Not built
+86,Fund houses,Bank of India Mutual Fund,/mutual-funds/amc/bank-of-india-mutual-fund,,Page plan,Not built
+87,Fund houses,Baroda BNP Paribas Mutual Fund,/mutual-funds/amc/baroda-bnp-paribas-mutual-fund,,Page plan,Not built
+88,Fund houses,Canara Robeco Mutual Fund,/mutual-funds/amc/canara-robeco-mutual-fund,,Page plan,Not built
+89,Fund houses,Capitalmind Mutual Fund,/mutual-funds/amc/capitalmind-mutual-fund,,Page plan,Not built
+90,Fund houses,Carnelian Mutual Fund,/mutual-funds/amc/carnelian-mutual-fund,,Page plan,Not built
+91,Fund houses,Choice Mutual Fund,/mutual-funds/amc/choice-mutual-fund,,Page plan,Not built
+92,Fund houses,DSP Mutual Fund,/mutual-funds/amc/dsp-mutual-fund,,Page plan,Not built
+93,Fund houses,Edelweiss Mutual Fund,/mutual-funds/amc/edelweiss-mutual-fund,,Page plan,Not built
+94,Fund houses,Franklin Templeton Mutual Fund,/mutual-funds/amc/franklin-templeton-mutual-fund,,Page plan,Not built
+95,Fund houses,Groww Mutual Fund,/mutual-funds/amc/groww-mutual-fund,,Page plan,Not built
+96,Fund houses,Helios Mutual Fund,/mutual-funds/amc/helios-mutual-fund,,Page plan,Not built
+97,Fund houses,HSBC Mutual Fund,/mutual-funds/amc/hsbc-mutual-fund,,Page plan,Not built
+98,Fund houses,Invesco Mutual Fund,/mutual-funds/amc/invesco-mutual-fund,,Page plan,Not built
+99,Fund houses,ITI Mutual Fund,/mutual-funds/amc/iti-mutual-fund,,Page plan,Not built
+100,Fund houses,JioBlackRock Mutual Fund,/mutual-funds/amc/jioblackrock-mutual-fund,,Page plan,Not built
+101,Fund houses,JM Financial Mutual Fund,/mutual-funds/amc/jm-financial-mutual-fund,,Page plan,Not built
+102,Fund houses,Lakshya Mutual Fund,/mutual-funds/amc/lakshya-mutual-fund,,Page plan,Not built
+103,Fund houses,LIC Mutual Fund,/mutual-funds/amc/lic-mutual-fund,,Page plan,Not built
+104,Fund houses,Mahindra Manulife Mutual Fund,/mutual-funds/amc/mahindra-manulife-mutual-fund,,Page plan,Not built
+105,Fund houses,Mirae Asset Mutual Fund,/mutual-funds/amc/mirae-asset-mutual-fund,,Page plan,Not built
+106,Fund houses,Monarch Mutual Fund,/mutual-funds/amc/monarch-mutual-fund,,Page plan,Not built
+107,Fund houses,Motilal Oswal Mutual Fund,/mutual-funds/amc/motilal-oswal-mutual-fund,,Page plan,Not built
+108,Fund houses,Navi Mutual Fund,/mutual-funds/amc/navi-mutual-fund,,Page plan,Not built
+109,Fund houses,NJ Mutual Fund,/mutual-funds/amc/nj-mutual-fund,,Page plan,Not built
+110,Fund houses,Nuvama Mutual Fund,/mutual-funds/amc/nuvama-mutual-fund,,Page plan,Not built
+111,Fund houses,PGIM India Mutual Fund,/mutual-funds/amc/pgim-india-mutual-fund,,Page plan,Not built
+112,Fund houses,PPFAS Mutual Fund,/mutual-funds/amc/ppfas-mutual-fund,,Page plan,Not built
+113,Fund houses,Quant Mutual Fund,/mutual-funds/amc/quant-mutual-fund,,Page plan,Not built
+114,Fund houses,Quantum Mutual Fund,/mutual-funds/amc/quantum-mutual-fund,,Page plan,Not built
+115,Fund houses,Samco Mutual Fund,/mutual-funds/amc/samco-mutual-fund,,Page plan,Not built
+116,Fund houses,Shriram Mutual Fund,/mutual-funds/amc/shriram-mutual-fund,,Page plan,Not built
+117,Fund houses,Sundaram Mutual Fund,/mutual-funds/amc/sundaram-mutual-fund,,Page plan,Not built
+118,Fund houses,Tata Mutual Fund,/mutual-funds/amc/tata-mutual-fund,,Page plan,Not built
+119,Fund houses,Taurus Mutual Fund,/mutual-funds/amc/taurus-mutual-fund,,Page plan,Not built
+120,Fund houses,The Wealth Company Mutual Fund,/mutual-funds/amc/the-wealth-company-mutual-fund,,Page plan,Not built
+121,Fund houses,TRUST Mutual Fund,/mutual-funds/amc/trust-mutual-fund,,Page plan,Not built
+122,Fund houses,Unifi Mutual Fund,/mutual-funds/amc/unifi-mutual-fund,,Page plan,Not built
+123,Fund houses,Union Mutual Fund,/mutual-funds/amc/union-mutual-fund,,Page plan,Not built
+124,Fund houses,UTI Mutual Fund,/mutual-funds/amc/uti-mutual-fund,,Page plan,Not built
+125,Fund houses,WhiteOak Capital Mutual Fund,/mutual-funds/amc/whiteoak-capital-mutual-fund,,Page plan,Not built
+126,Fund houses,Zerodha Mutual Fund,/mutual-funds/amc/zerodha-mutual-fund,,Page plan,Not built
+127,Collections,SIP from Rs 100,/mutual-funds/sip-from-100,,Your list,"Built, not pushed"
+128,Collections,Global Brand Funds,/mutual-funds/global-brand-funds,,Your list,"Built, not pushed"
+129,Collections,Buy Low and Sell High Funds,/mutual-funds/buy-low-sell-high-funds,,Your list,"Built, not pushed"
+130,Collections,Top Indian Company Funds,/mutual-funds/top-indian-company-funds,,Your list,"Built, not pushed"
+131,Collections,Mutual Funds Better Than FD,/mutual-funds/mutual-funds-better-than-fd,,Your list,"Built, not pushed"
+132,Collections,Invest Like Warren Buffett,/mutual-funds/warren-buffett-style-funds,,Your list,"Built, not pushed"
+133,Collections,Earn More than a Savings Account,/mutual-funds/earn-more-than-savings-account,,Your list,"Built, not pushed"

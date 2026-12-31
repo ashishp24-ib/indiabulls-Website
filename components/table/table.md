@@ -100,3 +100,6 @@ A name link in a row header (`th`) is plain like one in a cell, and a row link u
 
 ## Compare (`ds-compare`)
 A list of like things with a box before each name (`label.ds-compare-pick`, `input[data-f]`), a card foot button (`data-compare`) and a hidden second table with one column per row of the list, its cells carrying the same `data-f`. The first box is checked and locked (the thing this page is about). Fewer than two chosen: the button is off and says to choose one more.
+
+<!-- 1.17.1 -->
+**1.17.1**: a sortable header is as tall as its 44px button (the button takes up the cell padding), not 60px.

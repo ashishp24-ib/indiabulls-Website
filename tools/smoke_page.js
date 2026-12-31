@@ -154,7 +154,8 @@
       rr.value = 10000; rr.dispatchEvent(new Event('input', { bubbles: true }));
       ok('past returns: the slider changes the value and the invested amount', rv() !== v0 && $('[data-o="invested"]', ret).textContent === '\u20b93,60,000');
       var cols = $$('.ds-column b', ret).map(function (b) { return b.textContent; });
-      ok('past returns: the chart follows the amount and shows fund, category, FD and gold', cols.length === 4 && cols[0] === rv());
+      var series = Object.keys(JSON.parse($('script[type="application/json"]', ret).textContent).against).length + 1;
+      ok('past returns: the chart follows the amount and shows the fund beside each comparison', series > 1 && cols.length === series && cols[0] === rv());
       $('[data-r="mode"] [data-value="once"]', ret).click(); await sleep(100);
       ok('past returns: one-time takes its own amount', $('[data-o="invested"]', ret).textContent === '\u20b950,000');
       $('[data-r="mode"] [data-value="sip"]', ret).click(); await sleep(100);

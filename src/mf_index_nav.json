@@ -1,0 +1,148 @@
+{
+ "source": "AMFI, via api.mfapi.in",
+ "funds": [
+  {
+   "name": "UTI Nifty 50 Index Fund",
+   "type": "nifty50",
+   "code": 120716,
+   "scheme": "UTI Nifty 50 Index Fund - Direct Plan - Growth",
+   "nav": 178.0361,
+   "date": "2026-12-29",
+   "r1": -2.15,
+   "r3": 6.07,
+   "r5": 8.97
+  },
+  {
+   "name": "HDFC Nifty 50 Index Fund",
+   "type": "nifty50",
+   "code": 119063,
+   "scheme": "HDFC Nifty 50 Index Fund - Direct Plan - Growth Option",
+   "nav": 247.3841,
+   "date": "2026-12-29",
+   "r1": -2.23,
+   "r3": 6.0,
+   "r5": 8.92
+  },
+  {
+   "name": "SBI Nifty Index Fund",
+   "type": "nifty50",
+   "code": 119827,
+   "scheme": "SBI NIFTY INDEX FUND - Direct Plan - Growth",
+   "nav": 236.5194,
+   "date": "2026-12-29",
+   "r1": -2.21,
+   "r3": 6.01,
+   "r5": 8.94
+  },
+  {
+   "name": "Nippon India Nifty 50 Index Fund",
+   "type": "nifty50",
+   "code": 118741,
+   "scheme": "Nippon India Index Fund - Nifty 50 Plan - Direct Plan - Growth Option",
+   "nav": 46.7184,
+   "date": "2026-12-29",
+   "r1": -2.06,
+   "r3": 6.11,
+   "r5": 8.99
+  },
+  {
+   "name": "HDFC BSE Sensex Index Fund",
+   "type": "sensex",
+   "code": 119065,
+   "scheme": "HDFC BSE Sensex Index Fund - Direct Plan - Growth Option",
+   "nav": 787.05,
+   "date": "2026-12-29",
+   "r1": -2.67,
+   "r3": 5.22,
+   "r5": 8.28
+  },
+  {
+   "name": "Nippon India Sensex Index Fund",
+   "type": "sensex",
+   "code": 118791,
+   "scheme": "Nippon India Index Fund - BSE Sensex Plan - Direct Plan - Growth Option",
+   "nav": 44.7447,
+   "date": "2026-12-29",
+   "r1": -2.64,
+   "r3": 5.23,
+   "r5": 8.3
+  },
+  {
+   "name": "UTI Nifty Next 50 Index Fund",
+   "type": "next50",
+   "code": 143341,
+   "scheme": "UTI - Nifty Next 50 Index Fund - Direct Plan - Growth",
+   "nav": 26.6258,
+   "date": "2026-12-29",
+   "r1": 4.46,
+   "r3": 11.14,
+   "r5": 11.81
+  },
+  {
+   "name": "ICICI Prudential Nifty Next 50 Index Fund",
+   "type": "next50",
+   "code": 120684,
+   "scheme": "ICICI Prudential Nifty Next 50 Index Fund - Direct Plan - Growth",
+   "nav": 66.6286,
+   "date": "2026-12-29",
+   "r1": 4.24,
+   "r3": 10.9,
+   "r5": 11.66
+  },
+  {
+   "name": "Motilal Oswal Nifty Midcap 150 Index Fund",
+   "type": "midcap150",
+   "code": 147622,
+   "scheme": "Motilal Oswal Nifty Midcap 150 Index Fund - Direct Plan - Growth",
+   "nav": 40.5833,
+   "date": "2026-12-29",
+   "r1": 1.12,
+   "r3": 10.11,
+   "r5": 14.92
+  },
+  {
+   "name": "Nippon India Nifty Midcap 150 Index Fund",
+   "type": "midcap150",
+   "code": 148726,
+   "scheme": "Nippon India Nifty Midcap 150 Index Fund - Direct Plan - Growth Option",
+   "nav": 25.9249,
+   "date": "2026-12-29",
+   "r1": 1.12,
+   "r3": 9.93,
+   "r5": 14.71
+  },
+  {
+   "name": "Motilal Oswal Nifty Smallcap 250 Index Fund",
+   "type": "smallcap250",
+   "code": 147623,
+   "scheme": "Motilal Oswal Nifty Smallcap 250 Index Fund - Direct Plan - Growth",
+   "nav": 39.8985,
+   "date": "2026-12-29",
+   "r1": 7.27,
+   "r3": 8.65,
+   "r5": 13.25
+  },
+  {
+   "name": "Nippon India Nifty Smallcap 250 Index Fund",
+   "type": "smallcap250",
+   "code": 148519,
+   "scheme": "Nippon India Nifty Smallcap 250 Index Fund - Direct Plan - Growth Option",
+   "nav": 35.2977,
+   "date": "2026-12-29",
+   "r1": 7.27,
+   "r3": 8.27,
+   "r5": 12.96
+  },
+  {
+   "name": "Motilal Oswal Nifty 500 Index Fund",
+   "type": "nifty500",
+   "code": 147625,
+   "scheme": "Motilal Oswal Nifty 500 Index Fund - Direct Plan - Growth",
+   "nav": 27.6844,
+   "date": "2026-12-29",
+   "r1": 0.25,
+   "r3": 7.59,
+   "r5": 10.5
+  }
+ ]
+}

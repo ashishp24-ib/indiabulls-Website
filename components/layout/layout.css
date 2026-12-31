@@ -16,6 +16,9 @@
 .ds-section>h2,.ds-split-intro>h2,.ds-group>h2{text-wrap:balance;margin:0 0 var(--space-4);font:var(--fw-sb) var(--fs-lg)/var(--lh-lg) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
 .ds-section [id]>.ds-chips~div{margin-top:var(--space-4)}   /* a switch inside a switched panel keeps the same 16px above its content */
 .ds-section>h3{margin:var(--sec) 0 var(--space-3);font:var(--fw-sb) var(--fs-h3)/var(--lh-h3) var(--font-sans);letter-spacing:var(--ls-h);color:var(--text-primary)}
+.ds-section>h2:has(+.ds-prose){margin-bottom:var(--space-2)}   /* a line of intro belongs to its heading: closer than a block */
+.ds-section>h2+.ds-prose{margin-top:var(--space-2)}
+.ds-price-block+.ds-asof{margin-top:var(--space-3)}
 .ds-section>*+:not(h2):not(h3){margin-top:var(--space-4)}
 .ds-layout--spacious .ds-section>h3+:not(h2):not(h3){margin-top:var(--space-4)}   /* spacious pages: a sub-heading sits with its own content (16px), not halfway to the next block; other pages keep their rhythm */
 .ds-section>h3>small,.ds-section>h2>small,.ds-group>h3>small,.ds-group>h2>small{margin-left:var(--space-3);font-weight:var(--fw-r)}   /* the grey tail after a sub-heading ("to latest price") is not part of the heading */

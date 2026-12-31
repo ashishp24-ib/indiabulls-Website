@@ -39,6 +39,7 @@ parts += sorted(glob.glob(os.path.join(ROOT, 'components', '**', '*.css'), recur
 parts += sorted(glob.glob(os.path.join(ROOT, 'patterns', '**', '*.css'), recursive=True))
 css = '\n'.join(open(p).read() for p in parts if os.path.exists(p))
 css = re.sub(r'\n\s*\n+', '\n', re.sub(r'/\*.*?\*/', '', css, flags=re.S))   # the shipped file has no comments (the sources keep them); the budget measures what ships
+css = re.sub(r'[ \t]+\n', '\n', css)   # nor the spaces those comments leave at the ends of lines
 BUDGET_KB = 38   # gzipped CSS for the whole system (DIRECTION.md: speed). Raised from 37 for the open-in-new icon on the IPO offer document link (owner asked for it, 23 Dec 2026). Raised from 36 in 0.36.0 (IPO list cards and the calendar list scroll cue on the IPO page). Raised from 35 in 0.32.0 (the calendar component for the IPO page). Raised from 30 in 0.16.0 (seven components for the four stock sub-pages) and from 34 in 0.27.0 (the calculators: phone layout, chart colours)
 gz = len(gzip.compress(css.encode(), 9))
 if gz > BUDGET_KB * 1024: sys.exit(f'size budget failed: design-system.css is {gz/1024:.1f} KB gzipped, budget {BUDGET_KB} KB')

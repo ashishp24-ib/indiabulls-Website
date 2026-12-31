@@ -248,5 +248,6 @@ TOTOP = '<a class="ds-icon-button ds-icon-button--floating ds-to-top" href="#top
 def body(base, hdr, crumbs_html, top, main, rail_html, foot, bar, spacious=False):
     """The page body. rail_html None: a full-width page with no side card (layout --full). spacious: a product page's looser rhythm (layout --spacious)."""
     lay = ('ds-layout' if rail_html else 'ds-layout ds-layout--full') + (' ds-layout--spacious' if spacious else '')
-    return (f'<body class="ds-page">\n{hdr}<div class="ds-wrap"><div class="{lay}">\n<main id="main">\n{crumbs_html}{top}{main}</main>\n{rail_html or ""}\n</div></div>\n'
+    page = (f'<body class="ds-page">\n{hdr}<div class="ds-wrap"><div class="{lay}">\n<main id="main">\n{crumbs_html}{top}{main}</main>\n{rail_html or ""}\n</div></div>\n'
             f'{foot}{bar}{TOTOP}<script src="{base}dist/design-system.js"></script>\n</body>\n</html>\n')
+    return page.replace('{{root}}', base)      # pictures kept in this site (logos.py)

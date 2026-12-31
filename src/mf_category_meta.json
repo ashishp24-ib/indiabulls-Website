@@ -1,0 +1,131 @@
+{
+ "source": "Kuvera fund data via mf.captnemo.in, looked up by ISIN",
+ "funds": {
+  "119800": {
+   "isin": "INF200K01UT4",
+   "risk": "Low to Moderate Risk",
+   "expense": 0.2,
+   "expense_date": "2026-11-30",
+   "size_cr": 90912.8
+  },
+  "119091": {
+   "isin": "INF179KB1HP9",
+   "risk": "Low to Moderate Risk",
+   "expense": 0.2,
+   "expense_date": "2026-11-30",
+   "size_cr": 75878.0
+  },
+  "120389": {
+   "isin": "INF846K01CX4",
+   "risk": "Low to Moderate Risk",
+   "expense": 0.15,
+   "expense_date": "2026-11-30",
+   "size_cr": 54037.3
+  },
+  "119568": {
+   "isin": "INF209K01VA3",
+   "risk": "Moderate Risk",
+   "expense": 0.21,
+   "expense_date": "2026-11-30",
+   "size_cr": 74102.5
+  },
+  "119833": {
+   "isin": "INF200K01TK5",
+   "risk": "Low Risk",
+   "expense": 0.09,
+   "expense_date": "2026-11-30",
+   "size_cr": 42855.8
+  },
+  "119110": {
+   "isin": "INF179KB1HT1",
+   "risk": "Low Risk",
+   "expense": 0.11,
+   "expense_date": "2026-11-30",
+   "size_cr": 13382.2
+  },
+  "147567": {
+   "isin": "INF846K01Q62",
+   "risk": "Moderate Risk",
+   "expense": 0.2,
+   "expense_date": "2026-11-30",
+   "size_cr": 18349.5
+  },
+  "119092": {
+   "isin": "INF179KB1HU9",
+   "risk": "Moderate Risk",
+   "expense": 0.22,
+   "expense_date": "2026-11-30",
+   "size_cr": 28465.3
+  },
+  "120398": {
+   "isin": "INF109K01O82",
+   "risk": "Low to Moderate Risk",
+   "expense": 0.42,
+   "expense_date": "2026-11-30",
+   "size_cr": 17690.5
+  },
+  "118987": {
+   "isin": "INF179K01XD8",
+   "risk": "Low to Moderate Risk",
+   "expense": 0.38,
+   "expense_date": "2026-11-30",
+   "size_cr": 28722.2
+  },
+  "119533": {
+   "isin": "INF209K01S38",
+   "risk": "Moderate Risk",
+   "expense": 0.34,
+   "expense_date": "2026-11-30",
+   "size_cr": 24036.6
+  },
+  "125503": {
+   "isin": "INF200K01V08",
+   "risk": "Low to Moderate Risk",
+   "expense": 0.41,
+   "expense_date": "2026-11-30",
+   "size_cr": 7098.1
+  },
+  "123693": {
+   "isin": "INF174K01KH7",
+   "risk": "Low to Moderate Risk",
+   "expense": 0.4,
+   "expense_date": "2026-11-30",
+   "size_cr": 4696.7
+  },
+  "119707": {
+   "isin": "INF200K01SH3",
+   "risk": "Moderate Risk",
+   "expense": 0.5,
+   "expense_date": "2026-11-30",
+   "size_cr": 7922.3
+  },
+  "119759": {
+   "isin": "INF174K01KE4",
+   "risk": "Low to Moderate Risk",
+   "expense": 0.49,
+   "expense_date": "2026-11-30",
+   "size_cr": 1858.8
+  },
+  "128051": {
+   "isin": "INF179KA1FZ3",
+   "risk": "High Risk",
+   "expense": 1.05,
+   "expense_date": "2026-11-30",
+   "size_cr": 7608.6
+  },
+  "119798": {
+   "isin": "INF200K01SV4",
+   "risk": "High Risk",
+   "expense": 0.9,
+   "expense_date": "2026-11-30",
+   "size_cr": 2188.8
+  },
+  "119741": {
+   "isin": "INF174K01LZ7",
+   "risk": "Moderate Risk",
+   "expense": 0.82,
+   "expense_date": "2026-11-30",
+   "size_cr": 755.5
+  }
+ }
+}
