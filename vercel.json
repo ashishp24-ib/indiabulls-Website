@@ -4,7 +4,8 @@
   "cleanUrls": false,
   "trailingSlash": true,
   "redirects": [
-    { "source": "/mutual-fund/:path*", "destination": "/mutual-funds/:path*", "permanent": true }
+    { "source": "/mutual-fund/:path*", "destination": "/mutual-funds/:path*", "permanent": true },
+    { "source": "/mutual-fund/:path*/", "destination": "/mutual-funds/:path*/", "permanent": true }
   ],
   "headers": [
     {
